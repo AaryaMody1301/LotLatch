@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+.forge/
+credentials.json
+*token*.txt
+*.log
+work/
+playwright/.auth/
+test-results/

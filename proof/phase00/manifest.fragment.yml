@@ -1,0 +1,64 @@
+# NOT a manifest or a registered app. Merge into the official forge create result,
+# preserving its real app.id. Then run forge lint; this fragment is not deployment evidence.
+modules:
+  jira:issueContext:
+    - key: lotlatch-phase00-context
+      resource: phase00-ui
+      resolver:
+        function: phase00-resolver
+      render: native
+      title: LotLatch Phase 0
+      label: Development proof
+  jira:projectPage:
+    - key: lotlatch-phase00-project
+      resource: phase00-ui
+      resolver:
+        function: phase00-resolver
+      render: native
+      title: LotLatch Phase 0
+  function:
+    - key: phase00-resolver
+      handler: resolver.handler
+resources:
+  - key: phase00-ui
+    path: src/frontend.tsx
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+  storage:
+    entities:
+      - name: phase00-proof
+        attributes:
+          schemaVersion:
+            type: integer
+          revision:
+            type: integer
+          quantityLimit:
+            type: integer
+          allocatedUnits:
+            type: integer
+          ownerAccountId:
+            type: string
+          parentIssueId:
+            type: string
+          sourceIssueId:
+            type: string
+          journal:
+            type: any
+        indexes:
+          - revision
+      - name: phase00-summary
+        attributes:
+          revision:
+            type: integer
+          quantityLimit:
+            type: integer
+          allocatedUnits:
+            type: integer
+        indexes:
+          - revision

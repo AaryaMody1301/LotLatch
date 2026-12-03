@@ -1,0 +1,29 @@
+{
+  "name": "lotlatch-phase00-proof",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Non-deployable Phase 00 fixture; register the app through forge create before integrating it.",
+  "type": "module",
+  "engines": { "node": ">=24.22.1 <25" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/unit/*.test.ts",
+    "verify": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@forge/api": "8.5.1",
+    "@forge/bridge": "7.4.0",
+    "@forge/kvs": "2.1.3",
+    "@forge/react": "12.6.0",
+    "@forge/resolver": "2.0.2",
+    "react": "18.3.1"
+  },
+  "overrides": {
+    "prosemirror-view": "1.42.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/react": "18.3.32",
+    "typescript": "7.0.2"
+  }
+}
