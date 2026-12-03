@@ -1,0 +1,62 @@
+# API and resolver contracts
+
+Research/design, 2 December 2026. Exact scopes and SDK signatures must be confirmed from current documentation and installed types before coding.
+
+## Selected product APIs
+
+| Purpose | Official reference and endpoint family | Auth/scopes plan | Failure behavior |
+|---|---|---|---|
+| Resolve parent/source/restoration issue | [Issues v3](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/) — GET /rest/api/3/issue/{issueIdOrKey} with selected fields | Forge asUser; read:jira-work | 403/404 -> inaccessible/unknown without revealing cached content |
+| Check current permissions | [Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-permissions/) — current-user permission endpoint | asUser; validate exact chosen endpoint scopes | Missing admin/edit blocks relevant action |
+| Select existing issue by bounded query | [Issue search](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-search/) — enhanced search/jql | asUser; project-constrained, paginated, small result set | Rate-limit/backoff; no unbounded whole-site scan |
+| Create synthetic demo issue | Same Issues reference — POST /rest/api/3/issue | asUser; write:jira-work and real Create Issues privilege | Explicit seed plan; remember created IDs; uncertain result not blindly retried |
+| Persist state | [Custom entities](https://developer.atlassian.com/platform/forge/storage-reference/entities-api/) and [transactions](https://developer.atlassian.com/platform/forge/storage-reference/entities-transactions/) | storage:app; no browser storage access | Conditional failure -> refresh/retry; no partial receipt |
+| Call backend from UI | [Forge bridge invoke](https://developer.atlassian.com/platform/forge/apis-reference/ui-api-bridge/invoke/) | Forge resolver context | Reject user-supplied identity; validate payloads |
+| Optional explanation | [Rovo agent](https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-agent/) | Current user's access plus site's Rovo entitlement | UI path works without agent |
+
+The exact Jira scopes may differ with granular versus classic scope selection. Start with documented classic read:jira-work and storage:app. Add write:jira-work only for the explicit demo issue creation path. Do not add read:jira-user, manage:jira-configuration, Confluence, offline impersonation or graph access merely to suppress a failure.
+
+Issue properties may hold a harmless discovery pointer only if necessary; they are not the authoritative approval, quantity or permission store. No secret is stored in an issue property.
+
+## Application resolver contract
+
+These are design names, not existing callable tools.
+
+| Resolver | Inputs | Successful output | Mutation/privilege |
+|---|---|---|---|
+| getContext | parentIssueId derived/verified | readable summary, observed time, capabilities | Read |
+| listDeviations | verified project ID, bounded cursor | <=10 authorized summaries; no hidden-record counts | Read |
+| saveDraft | parent ID, envelope draft, expected revision, UUID | draft revision | Edit parent |
+| activateDeviation | deviation ID, expected revision, UUID, reviewed-envelope digest | activation receipt | Reviewer + Edit parent |
+| previewAllocation | deviation ID, normalized lot, quantity, part/site | decision, reasons, balance, source observation, record revision | Read + accessible sources |
+| allocateLot | same semantic inputs, expected revision, UUID | durable receipt / typed failure | Edit parent |
+| suspendDeviation | deviation ID, bounded reason, expected revision, UUID | terminal receipt; redacted if original source unavailable | Reviewer + Edit parent; check policy revision |
+| closeDeviation | deviation ID, restoration issue ID, assertion, expected revision, UUID | terminal receipt; redacted if original source unavailable | Reviewer + Edit parent; live restoration read; check policy revision |
+| configureProject | project ID, reviewer IDs, expected revision | new policy revision | Verified project/site admin; first policy reserves registry slot, maximum ten projects |
+| previewDemo / seedDemo | chosen project and seed run ID | exact issue/state plan or created-ID map | Admin/operator with actual creation rights |
+| explainDeviation | deviation ID, optional proposal | authorized read-only deterministic explanation data | Optional Rovo; no mutation |
+
+Opaque cursors, UUIDs, IDs, lengths and integers are validated. Include a version on response schemas. Do not expose any resolver as an anonymous web trigger.
+
+## Evaluation response
+
+Return decision=ELIGIBLE, INELIGIBLE or UNKNOWN; reasonCodes with human text; requestedUnits; remainingUnits when authorized; revision; observedAtUtc; sourceStatus; and allowedActions. ELIGIBLE means a proposed operation fits the recorded constraints at observation time; it is not a durable reservation. A successful allocation requires its own server re-evaluation.
+
+Suggested codes: NOT_ACTIVE, NOT_STARTED, EXPIRED, SUSPENDED, CLOSED, WRONG_PART, WRONG_SITE, QUANTITY_EXCEEDED, SOURCE_CHANGED, SOURCE_UNAVAILABLE, INSUFFICIENT_PERMISSION, ALREADY_ALLOCATED, OPERATION_CONFLICT, REVISION_CONFLICT, RECORD_CAPACITY, INSTALLATION_CAPACITY and PLATFORM_UNAVAILABLE.
+
+For inaccessible evidence, do not return source title/digest, detailed prior contents or a hidden-record count. UNKNOWN takes precedence over any claim of full eligibility. It is acceptable to show a general access-required explanation and non-sensitive checks the caller can legitimately see. The only mutation exception is suspension/closure with current parent access, Edit Issues and reviewer authority; closure also needs readable restoration evidence. Return a redacted terminal receipt marked source UNKNOWN; this does not grant detail/history access or an allocation override.
+
+## Error and retry rules
+
+- Invalid input: reject before platform writes.
+- 401/auth setup: explain the exact required account step; do not request a chat token.
+- 403/404: do not bypass with asApp.
+- 429: respect Retry-After if within the request budget; otherwise return a retry time.
+- Timeout on read: unknown; no guessed cached “pass.”
+- Conflict: at most two rereads/re-evaluations; then show refresh.
+- Timeout after commit: retain the UUID; retry retrieves the original receipt.
+- Uncertain demo issue creation: inspect known run markers/created IDs before any retry; no duplicate bulk seeding.
+- Unexpected schema/API result: fail closed with sanitized diagnostic ID.
+
+No recurring notification, email, Slack post, website publication or real Jira transition is part of the selected API contract.
+

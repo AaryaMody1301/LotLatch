@@ -1,0 +1,26 @@
+# Phase 03 — Connect real Jira evidence and atomic allocations
+
+Implement **Phase 03 only** for LotLatch. It allocates approved temporary allowance to proposed lots; it never records factory consumption or controls production. Read `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/DATA_MODEL.md`, `docs/API_INTEGRATIONS.md`, `docs/SECURITY_THREAT_MODEL.md`, `docs/TEST_PLAN.md`, `docs/COST_BUDGET.md` and `PHASE_STATUS.md`. Inspect actual Phase 02 code/tests/commit, existing Forge identity, development site and Phase 00 concurrency proof. Resolve any failed prior gate first.
+
+Target 8–10 December 2026 IST. Use installed Forge builder/debugger/docs MCP, GitHub and authorized browser tooling. This prompt authorizes this phase's code and development-target integration using established account/site authorization. No production deployment, new paid service, Marketplace submission or unsafe deployment wrapper.
+
+## Implement
+
+1. Build `src/backend/jira.ts` with direct issue GET via `api.asUser().requestJira(route...)`, strict identifiers, selected fields and bounded retries. Enhanced JQL `/rest/api/3/search/jql` may help choose issues, but final evidence comes from direct reads. Fetch the selected description, canonicalize with the domain engine and record observed timestamp. Missing/denied/unparseable evidence becomes unknown/review-required, never a cached green result.
+2. Build server authorization in `src/backend/authorization.ts`: trusted Forge actor/installation, Jira permission and reviewer policy. First configuration needs verified administrator authority. Activation/allocation require readable parent/source. Missing original source permits suspension/closure only with current parent read, reviewer+Edit Issues; closure also needs readable restoration evidence. Terminal receipts redact inaccessible source data and mark UNKNOWN. Never trust client actor IDs or promote denied asUser to asApp. Check permissions before returning stored data.
+3. Build `src/backend/repository.ts` using current Custom Entity SDK signatures. Each mutation conditionally checks record/policy revisions and atomically updates the record plus its ≤1 KiB summary. Deviation creation reserves one of ten total registry slots; closed records retain slots. Separately cap project policies at ten: first creation conditionally updates registry project IDs plus the new policy. Never use get-then-set or issue properties as authority.
+4. Implement durable operation UUID/digest handling from Phase 02, duplicate normalized lot protection, bounded conflict retries and preserved receipts. Re-evaluate time, evidence and limits after a conflict. Preserve final two journal slots and 2 KiB for closure/suspension: ordinary mutations ≤30 KiB, terminal increments ≤1 KiB each, total ≤32 KiB and 50 accepted events. No automatic expiry deletion or TTL authority.
+5. Wire explicit resolvers for allowed view/configure/create/approve/allocate/suspend/close operations. Use the single domain engine. Distinguish historical receipt replay from permission for a new allocation. Do not implement refunds/amendments/extensions. Unknown cross-service response must not falsely report success.
+6. Add an explicit synthetic demo seeder in the chosen owned project using real supported Jira writes. Cap 500/allocated 420 must result from an accepted ledger entry, not a fabricated total. Record created IDs and partial progress for resumability. Do not add a generic delete/reset action. Scope additions must be endpoint-justified and installation upgrades verified.
+
+## Live tests and limits
+
+Run local `npm run verify`, `forge lint`, then authorized development deploy/install or upgrade using exact recorded targets. Use direct safe CLI argument arrays. Add `tests/integration/` mocks plus `tests/live/` real proofs: simultaneous 60 + 60 against 100 permits one; same UUID retries allocate once; different UUID/same normalized lot denies; source edit invalidates a later request; no source access leaks data; lost response then retry preserves quantity; concurrent creation cannot exceed ten slots; closure retains count.
+
+Simulate transient errors in controlled adapters; do not load-test Atlassian. Respect Retry-After and bounded elapsed time. Sources: official Jira REST issue/search pages, Forge shared responsibility, Custom Entity transaction/type docs and https://developer.atlassian.com/cloud/jira/platform/build-an-app-that-respects-rate-limits/. Record limitations when Free-site permissions cannot reproduce all denial cases; no mock result becomes live proof.
+
+## Deliver
+
+Expected files: Jira/store adapters, authorization, resolver wiring, manifest/entity schemas, demo seeder, integration/live tests and `docs/evidence/PHASE_03.md`. Use branch `phase/03-live-integration`, commit and draft PR; preserve tested commit identity.
+
+Exit PASS requires a real source-to-allocation workflow and demonstrated atomicity/idempotency with honest permission evidence. Update API/data/security/decisions/status/changelog. Report commands, site/environment, actual results, cost observations, schema changes, residual Jira-read/Forge-commit freshness boundary and blockers. Only after PASS hand off the full Phase 04 prompt.

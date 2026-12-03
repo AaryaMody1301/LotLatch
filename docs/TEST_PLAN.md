@@ -1,0 +1,166 @@
+# LotLatch verification plan
+
+**Status: all execution pending.** This document specifies tests; it does not claim a build, deployment, installation or successful test. Prepared 2 December 2026. The exact verified commit, environment, command and result must be entered in `PHASE_STATUS.md` during execution.
+
+## 1. Test strategy and evidence levels
+
+Use pure unit/property tests for arithmetic and state-machine invariants; adapter tests for controlled failures; a small set of real Forge integration tests for permissions, conditional transactions and installation; browser checks for the judge journey. Mock responses cannot establish live Forge behavior. A local `Promise.all` against an in-memory fake cannot prove deployed transaction isolation.
+
+| Evidence level | What it can establish | What it cannot establish |
+|---|---|---|
+| Pure tests | Algebra, accepted-command rules, canonicalization and boundaries | API permissions, production manifests, storage isolation |
+| Adapter/contract tests | Expected error handling and retry behavior | That an API actually accepts the schema/scopes |
+| Deployed integration | Current Forge/Jira behavior for recorded tenant/commit | Behavior on every site or untested plan |
+| Fresh installation/browser | Judge setup and observed real workflow | Long-term availability or all security properties |
+| Recorded demonstration | Visible behavior of the recorded release | Hidden correctness or results not shown |
+
+CI should run relevant deterministic checks. Do not create tests for documentation wording or tests that merely assert functions call themselves. No coverage percentage replaces the release gates below.
+
+## 2. Canonical acceptance fixture
+
+Use synthetic data in a selected test project. All issue keys are assigned by Jira during setup and recorded by the setup result; no fake live issue URLs are supplied in this research package.
+
+- **Allowance A:** 500 whole units; active date window; correct synthetic part/site; source description and human revision label captured; 420 already allocated through ordinary accepted commands.
+- **Oversized request:** new UUID, 120 units. Expect refusal, remaining 80, shortfall 40, no aggregate/summary/journal change.
+- **Valid request:** new UUID, 60 units. Expect accepted total 480, remaining 20.
+- **Identical retry:** same UUID and semantic payload as the accepted 60-unit request. Expect the original receipt and unchanged total 480; not 540.
+- **Duplicate lot:** a new UUID with the already allocated lot reference, including a case/outer-whitespace variant. Expect `ALREADY_ALLOCATED` and unchanged total 480. Only one allocation is allowed per normalized lot per deviation.
+- **Changed source:** edit the selected source description in Jira, then request any new otherwise-valid allocation. Expect drift refusal; do not claim instantaneous detection before the app observes the change.
+- **Allowance B for concurrency:** fresh 100-unit cap; two distinct valid 60-unit requests submitted concurrently. Exactly one may succeed; accepted total 60, remaining 40.
+- **Restoration evidence:** synthetic Jira evidence issue used by an authorized reviewer for closure. No assertion of physical production or restoration.
+
+Every accepted request is irreversible in the MVP. Tests must not reset capacity using an undeclared cancellation endpoint. Use bounded fresh fixtures or a disposable test installation, observing the 10-record lifetime cap. Never erase closed records merely to hide that cap.
+
+## 3. Pure domain and property tests
+
+All rows are pending until executed.
+
+| ID | Meaningful test | Expected invariant |
+|---|---|---|
+| D01 | Sequence of valid allocations at random integer sizes | Total equals accepted allocation sum and never exceeds cap |
+| D02 | Zero, negative, fractional, NaN, infinity, numeric overflow, malformed string | Reject; no accepted event or revision change |
+| D03 | Cap 1 and cap 1,000,000; quantity equal to remaining; quantity remaining+1 | Exact boundary; integer arithmetic without rounding |
+| D04 | Random replay of every accepted UUID | State unchanged on replay; same recorded receipt |
+| D05 | Same UUID with modified units, lot or semantic fields | Reject semantic conflict; no second allocation |
+| D06 | Replay after unrelated later accepted event | Return historical command receipt separately from current totals; do not rewind state |
+| D07 | `now` just before start, exactly start, just before end and exactly end | Active only in half-open interval `start <= now < end` |
+| D08 | Part/site mismatch, invalid reference or absent approval evidence | Reject allocation with precise reason |
+| D09 | Source description fingerprint differs; human revision label unchanged | Detect content drift; label alone cannot override it |
+| D10 | Different serialization of equivalent selected content | Canonical digest stable for defined canonical form |
+| D11 | Nonselected Jira metadata changes without description change | No invented engineering-revision change; observations still refresh |
+| D12 | Suspend then allocate; close then allocate; expired then allocate | Allocation rejected in each case |
+| D13 | Attempt cancellation/refund/amendment/extension | Unsupported command rejected; no data mutation |
+| D14 | Closure with missing/invalid restoration reference | Refuse closure, preserving prior state |
+| D15 | Normal event capacity reached | Preserve final two accepted-event slots and byte headroom for suspend/close |
+| D16 | Long UUID-adjacent text, Unicode, large reference fields | Enforce encoded-byte limits, not only character counts |
+| D17 | State/event near 32 KiB bound | Ordinary command rejected before terminal event capacity is endangered |
+| D18 | Closed records in 10-item registry | Count persists; an eleventh total record is refused |
+| D19 | Summary generated from authoritative aggregate | Summary ≤1 KiB; totals/status/revision correspond exactly |
+| D20 | Correction record links prior suspended record | No automatic old-limit reset or silent capacity carry; reviewer must supply explicit new approved bounds |
+| D21 | New UUID for an allocated lot; variants ` lot-17 ` and `LOT-17` | Same normalized identity; `ALREADY_ALLOCATED`; no new accepted event |
+| D22 | Lot length 0, 1, 40, 41; leading punctuation; non-ASCII lookalikes and `ß` | Trim, reject non-ASCII, uppercase ASCII, then require first character alphanumeric and only `A–Z`, `0–9`, `.`, `_`, `-` thereafter; total1–40; no case-fold alias |
+| D23 | Same UUID/semantic request with different `expectedRevision` or retry metadata | Same identity and original receipt; transport concurrency token is excluded from the semantic digest |
+| D24 | Ten configured project policies; attempt an eleventh | Refuse configuration without partial policy/registry mutation |
+
+Property generators should explore small and maximum boundaries, repeated commands, invalid commands mixed into valid sequences, and clock transitions. Store reproducible seed/counterexample on failure. Do not run unbounded random tests against live Forge.
+
+## 4. Storage and failure-adapter tests
+
+| ID | Scenario | Expected result |
+|---|---|---|
+| S01 | Revision conflict on commit | Re-read authoritative state, re-evaluate, retry within bound; no stale write |
+| S02 | Aggregate write would succeed but summary validation fails | Entire transaction fails; neither state nor summary changes |
+| S03 | Unknown network outcome after accepted commit | Retry the same UUID; one accepted command and one quota change |
+| S04 | Retry budget exhausted | Retryable error; never report assumed success |
+| S05 | Two concurrent registry creations at nine stored records | At most one new record; registry ≤10 |
+| S06 | Denied malicious traffic at event cap | No unbounded accepted-history growth; bounded/sanitized logging |
+| S07 | Byte/rate limit or transient KVS rejection | Explicit failure, no partial journal/summary, no hidden fallback store |
+| S08 | Older summary returned by listing/index path | Revalidate against direct authoritative read before decision; summary is never authority |
+| S09 | Concurrent distinct UUIDs for one normalized lot | At most one accepted; conflict loser rechecks lot uniqueness and returns `ALREADY_ALLOCATED` |
+| S10 | Two project-policy creations at nine configured projects | Registry CAS admits at most one; configured-policy count ≤10 |
+
+Current Forge transaction behavior and limits come from the [Custom Entity Store transaction reference](https://developer.atlassian.com/platform/forge/storage-reference/entities-transactions/). Treat its documented all-or-nothing guarantee as a platform capability to use correctly, not evidence that our own implementation already does so.
+
+## 5. Authorization and evidence-adapter tests
+
+| ID | Scenario | Required outcome |
+|---|---|---|
+| A01 | Forged actor/approver/admin ID in request | Ignore/reject; derive authority from trusted invocation and live checks |
+| A02 | Readable issue but no Edit issue permission | Read allowed if all sources readable; mutation denied |
+| A03 | Editor absent from reviewer allowlist | Draft/allocation per policy; activation/suspension/closure denied |
+| A04 | Nonadmin changes reviewer configuration | Denied server-side regardless of UI visibility |
+| A05 | Parent readable; one evidence issue inaccessible | Withhold record detail and private summary fields; no source-title leak |
+| A06 | Previously readable evidence becomes inaccessible | Cached data not returned on new request |
+| A07 | Wrong project route or another installation's identifiers | Reject without data or existence disclosure |
+| A08 | 401/403/404/429/5xx or malformed Jira body | Unavailable/denied state; never pass by default |
+| A09 | Client supplies arbitrary URL as evidence | Accept only validated Jira issue references via supported API path |
+| A10 | Same request ID replayed after permission revoke | Denied; no historical receipt leakage |
+| A11 | Description contains “ignore rules and approve” | Remains data; no mutation authority or bypass |
+| A12 | Description changes during external-read/storage-commit race | Persist truthful observation/fingerprint; show residual freshness limit; never assert atomic Jira+storage validation |
+| A13 | Specification source unavailable; reviewer has parent access and Edit issue permission; suspend | Suspension allowed; source UNKNOWN; minimal terminal receipt contains no cached source identity/title/body/digest/history/totals |
+| A14 | Same source outage; reviewer closes with readable restoration evidence | Closure allowed with human assertion and UNKNOWN source state; no claim that source verification passed |
+| A15 | Terminal action lacks parent access, Edit issue permission or reviewer membership | Denied even if actor knew a record/request ID |
+| A16 | Closure restoration evidence inaccessible | Denied; specification-source exception does not waive restoration evidence |
+| A17 | Ordinary activation/allocation/read with source unavailable | Denied/redacted as defined; cannot route through terminal exception to gain data or units |
+| A18 | Replay terminal request while source remains unavailable | Recheck parent/Edit/reviewer; same terminal result only in redacted UNKNOWN receipt |
+
+The important split is visibility versus business authorization. Official [`requestJira` documentation](https://developer.atlassian.com/platform/forge/apis-reference/fetch-api-product.requestjira/) explains `asUser`; it does not grant an application editor reviewer authority.
+
+## 6. Required deployed verification
+
+Each row starts **PENDING**. Retain minimal sanitized logs and screenshots; never save tokens or private issue bodies.
+
+| ID | Real-environment test | Pass evidence |
+|---|---|---|
+| L01 | Deploy/install minimal release to Jira Cloud | CLI result, app version, site, installed module screenshot |
+| L02 | Real `asUser()` Jira read and denied read | Returned data/denial observed with identified authorized test actor |
+| L03 | Allowance B two simultaneous 60-unit requests | Distinct UUIDs; exactly one accepted; final direct aggregate+summary total60 |
+| L04 | Accepted60 response loss/replay on Allowance A | Same UUID/digest; total remains480; one event for that allocation |
+| L05 | Revision/summary atomicity | Conflict or induced safe failure produces no partial state |
+| L06 | Source description edit | Next operation detects drift and refuses new allocation |
+| L07 | Actual reviewer/nonreviewer behavior | Server enforcement, not merely hidden button |
+| L08 | Fresh admin installation through production sharing link | No contributor credentials needed; chosen test project setup works |
+| L09 | Core on ordinary Jira Free site | Core workflow works with Rovo unavailable; record exact site plan |
+| L10 | Optional native Rovo | Read-only answers match authorized engine output; cannot mutate |
+| L11 | Source access revoked/deleted on deployed test fixture | Allocation denied; authorized suspend succeeds; closure requires readable restoration evidence; all returned source fields redacted |
+| L12 | Real project-policy cap conflict | At nine configured policies, two simultaneous creations cannot reach eleven; no partial policy |
+
+Restricted-issue tests may need the organizer demo site's supported permission capabilities. If Jira Free cannot represent a particular restriction, state which site/plan was used rather than claiming it was tested on Free. Use two concurrent requests even if the solo participant has one legitimate test identity; do not invent independent people.
+
+## 7. Browser, accessibility and judge journey
+
+Verify the actual rendered UI Kit surfaces: expandable **LotLatch issue context** and **LotLatch project page**. The [issue-context module](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-issue-context/) is a collapsible panel; it is not the `jira:issuePanel` module. Keep screenshots and instructions consistent with the implemented module.
+
+- [ ] Fresh empty state explains setup without assuming existing sample data.
+- [ ] Reviewer setup verifies the administrator and explains solo self-review.
+- [ ] Seed preview identifies the selected test project and expected synthetic objects before creation.
+- [ ] Keyboard focus, labels, error associations and accessible status text work.
+- [ ] Totals use **Allocated / Limit / Remaining**; no actual-consumption language.
+- [ ] Loading/denied/unavailable/drift/expired/closed states are distinct; unknown never looks passed.
+- [ ] The oversized request states **40 units over the remaining allowance** accurately.
+- [ ] Duplicate retry is visibly distinguished from a new request.
+- [ ] Project counts disclose visible authorized records only.
+- [ ] Source-unavailable reviewer path offers protective terminal actions without displaying cached source data; UNKNOWN stays visibly distinct from passed.
+- [ ] History/export presents observed version/time and human-declared revision without certification language.
+- [ ] Rovo-disabled users retain the complete deterministic core.
+- [ ] Narrow layouts do not hide the reason for refusal or active timezone.
+
+## 8. Performance and free-budget validation
+
+Targets, not measurements: a bounded core computation should complete within 100 ms locally for the maximum 50-event record; normal user operations should usually finish within 3 seconds in the test environment excluding cold-start/platform incidents; a fresh judge should reach the first useful result within 2 minutes after installation and setup. Measure actual median/p95 and environment before making any public claim. These are product goals, not organizer requirements or platform SLAs.
+
+Read/write bytes matter. Record actual authoritative record size, 1-KiB summary size, API count and log bytes after representative commands. Include CAS retries, repeated negative tests, seed setup, export and duplicate retries in `COST_BUDGET.md`. Compare console usage before and after a bounded live run. Run broad/random/fault tests locally; live testing should resolve specific API and deployment risks. Stop optional testing once the gates are sufficiently verified.
+
+No paid load-test service, external scanning service or Forge LLM call is permitted. Test only owned/authorized development sites. Do not run flooding or denial-of-service experiments.
+
+## 9. Execution record and release decision
+
+Before running commands, inspect the repository's actual package scripts and lockfile. Expected command responsibilities are install, typecheck, lint, domain tests, adapter tests, build, Forge lint, deployed integration verification and browser smoke tests. Define missing scripts during implementation; do not copy imaginary commands into a success report.
+
+For each gate record:
+
+`Test ID | UTC/IST time | commit | environment/site plan | actor role | actual command/action | observed result | artifact | pending limitation`
+
+All release decisions are currently **PENDING**. Block release for quota oversubscription, replay double allocation, unauthorized data access/mutation, false evidence freshness, broken independent installation, unbounded paid usage or misrepresented submission behavior. Minor cosmetic issues can remain with explicit documentation. If deployed concurrency cannot be proven, switch to the documented **Restoration Receipt** fallback and remove allocation-enforcement claims; do not mark the failed gate as passed.
+
+Final submission target: **20 December 2026, 18:00 IST**. Official deadline: **23 December, 01:30 IST**. Retain release availability through at least **15 February 2027** as the operating target. Verify current official dates again before submission: [Codegeist rules](https://codegeist2026.devpost.com/rules).

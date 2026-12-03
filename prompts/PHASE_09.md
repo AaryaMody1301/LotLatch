@@ -1,0 +1,27 @@
+# Phase 09 — Final verification and authorized Codegeist submission
+
+Execute **Phase 09 only** for LotLatch, “Keep temporary exceptions temporary.” Read `AGENTS.md`, `docs/RULES_COMPLIANCE.md`, `docs/SUBMISSION_CHECKLIST.md`, `docs/SUBMISSION_DRAFT.md`, `docs/JUDGE_INSTALLATION_GUIDE.md`, `docs/DEPLOYMENT_GUIDE.md`, `docs/PHASE_STATUS.md` and prior evidence. Require a verified Phase 08 PASS, including public video and every required artifact; otherwise return to that blocked gate before starting Phase 09. Inspect actual repository/commit, production version, installation link, demo media/link and Devpost entry state. Confirm identity is the intended solo participant and do not infer registration/submission from prior assistant statements.
+
+Internal target: 20 December 2026, 18:00 IST; official deadline: 23 December 2026, 01:30 IST, subject to current official verification. The target leaves 55 hours 30 minutes contingency. Do not wait until deadline. This prompt authorizes final preparation and verification; final publication/submission follows the user's existing explicit authorization, or a single concrete final approval after all reviewable work is ready.
+
+## Final audit
+
+1. Use current official web sources, relevant Forge/GitHub/browser skills and actual connected accounts. Reopen https://codegeist2026.devpost.com/rules and official dates/details. Check eligibility, category, build period, original work/third-party rights, AI disclosures if any, required entry fields, install link, video and optional agent evidence. Resolve contradictions with organizer text; do not invent a requirement or an exemption.
+2. Verify release identity and recent relevant CI/local checks. Compare the actual production app with the demo and submission description. No new feature work. If an essential correction is needed, make a small reviewed commit and rerun the affected tests/live workflow before replacing artifacts. Freeze optional features.
+3. Recheck installation link and a fresh/independent session where available. Verify native Jira core works without paid services or Rovo. Check canonical quantity/source/restoration behavior and documented limitations. Confirm no Marketplace/license change invalidated sharing. Inspect current usage for the judging-period cost model.
+4. Reverify video URL in a session that does not rely on creator-only permissions and confirm required public visibility, duration and media rights. If upload or required access has regressed, mark the Phase 08 artifact gate BLOCKED and complete its authorized recovery before resuming Phase 09; do not bypass the gate or fabricate a URL. Check captions/screenshots and all external repository/document links.
+5. Populate every Devpost field from the reviewed draft. Name the specialized-industry/manufacturing category accurately. Select Rovo bonus only if its required proof exists. Do not select MCP, graph or Marketplace. State synthetic data, allocation-not-consumption scope, human decisions, source observation limits and tested platform honestly. Do not claim production certification or guaranteed competition success.
+
+## Final action
+
+6. Prepare a concise review showing the exact project title, category, optional bonus, repository/installation/video links and complete submission text. If explicit submission approval already exists for these final artifacts, proceed without re-asking. Otherwise ask once now, identifying the exact submit/publication action. Do all reversible preparation first; do not stop earlier for routine choices.
+7. With authorization, submit through the supported authenticated site tool/browser. Stop for CAPTCHA/OTP/secure identity handoff if required, using the host's documented process. Do not bypass it. After clicking submit, verify actual confirmation/status and reopen the entry if necessary. Record time in IST, final submission URL/ID and screenshot or equivalent confirmation. A filled form or success toast without final entry state is insufficient.
+8. Create `docs/SUBMISSION_RECORD.md` and sanitized `docs/evidence/PHASE_09.md`, including release commit/version, exact links, submission confirmation, selected categories, final limitations and availability responsibilities. Keep app sharing/hosting available through the verified judging window. Do not promise unattended monitoring unless an actual automation is separately created and authorized.
+
+## Git, verification and handoff
+
+Use `phase/09-submission` for documentation and essential final fixes. Commit and publish under established repository authorization; no force-push or unreviewed merge. Record the exact tested release. Do not rerun expensive broad tests without a concrete risk, and never replace live evidence with mocked passes.
+
+Exit PASS requires actual confirmed authorized submission plus working judge artifacts. Pending approval, missing public video, inaccessible installation or failed confirmation remains BLOCKED; report the exact item and preserve the prepared entry. Update status, checklist, decisions and changelog.
+
+Final report must be self-contained: submission status/time/URL, app name/pitch/category, source release, installation/video links, what was tested, actual costs/allowance limits, residual risks and required judging availability. Do not say “submitted” until verified. There is no next implementation phase; hand off maintenance instructions and only the concrete remaining action, if any.

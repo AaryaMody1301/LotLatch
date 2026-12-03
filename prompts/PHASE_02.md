@@ -1,0 +1,26 @@
+# Phase 02 — Implement LotLatch's deterministic policy engine
+
+Implement **Phase 02 only**. LotLatch, “Keep temporary exceptions temporary,” evaluates allocation of approved manufacturing allowance to proposed lots. Read `AGENTS.md`, `docs/PRODUCT_REQUIREMENTS.md`, `docs/DATA_MODEL.md`, `docs/ARCHITECTURE.md`, `docs/TEST_PLAN.md`, `docs/COST_BUDGET.md`, `docs/DECISIONS.md` and `docs/PHASE_STATUS.md`. Inspect actual code, lockfile, branch and verified Phase 01 commit/CI. Confirm foundation scripts work before changing policy.
+
+Target 5–7 December 2026 IST. This phase implements pure TypeScript behavior and tests; no new live mutations, external integration, machine-control claim or AI model. Use available coding, Forge documentation and debugging skills selectively. Existing branch/push/draft-PR authorization applies to the recorded repository.
+
+## Required domain behavior
+
+1. Define explicit types and validation in `src/domain/types.ts` and `validation.ts`: fixed part/site, whole units, cap and request each positive integers ≤1,000,000, UTC start/expiry, approved description digest, reviewer identity, schemaVersion/revision and accepted journal. Follow existing equivalent paths if already established.
+2. Implement `evaluate.ts` as one pure function with injected server time and typed evidence/permission observations. Eligible interval is `start <= now < expiry`; reject exact expiry, wrong scope, absent approval, stale digest, unknown/inaccessible evidence, suspended/closed state, insufficient allowance, full journal or oversized record. Return precise reason codes and arithmetic, not an AI confidence score.
+3. Implement source ADF canonicalization/digest in `canonicalize.ts` according to the data model. Preserve meaningful array/text order. A changed selected description invalidates the next new allocation; unrelated title/comment/status updates do not. Do not parse engineering meaning or claim an authoritative drawing revision. Malformed/unsupported source data is explicit uncertainty.
+4. Normalize lots: trim; reject non-ASCII; uppercase ASCII; validate length 1–40, initial alphanumeric and remaining `A-Z0-9._-`. Reject `ß`, lookalikes and Unicode before case conversion. One normalized lot has one allocation per deviation. A new UUID for the same lot returns `ALREADY_ALLOCATED` with unchanged quantity. No split, refund, cancellation, amendment, extension or automatic reallocation.
+5. Implement semantic operation digest and immutable receipts. Digest includes deviation ID, operation type, normalized lot, quantity, part/site; excludes expectedRevision and retry metadata. Same UUID/same semantics returns the accepted historical receipt, never another allocation. Same UUID/different semantics conflicts. Current eligibility remains a separate state from historical receipt success.
+6. Define immutable transitions: create/review/approve, allocate, suspend and evidence-based closure. Corrections suspend the original and require a human-reviewed linked successor with justified limits. Preserve the final two of 50 events for terminal actions; ordinary state ≤30 KiB, reserve 2 KiB, terminal increments ≤1 KiB, overall 32 KiB, summary ≤1 KiB. Cap both total deviations and configured project policies at ten each. Missing original source still permits suspension/closure with current parent read, reviewer membership and Edit Issues; closure also needs readable restoration evidence. Return a redacted terminal receipt marked source UNKNOWN. Ordinary activation/allocation require readable sources.
+
+## Meaningful tests
+
+Create `tests/domain/` cases and fixture builders. Prove the canonical scenario: approved cap 500; actual accepted fixture event 420; request 120 denied with 40 short; new lot 60 accepted to 480; identical retry stays 480; duplicate lot with new UUID denied; source description change makes a new 10 request review-required. Use synthetic fixtures and label them as such.
+
+Cover start/expiry boundaries, equivalent IST/UTC instants, negative/fractional/NaN/overflow quantities, scope mismatch, permission unknown, malformed ADF, stable canonical ordering, meaningful source edit, journal slots 48–50, byte-size boundary, idempotency conflicts and closed/suspended states. Add generated/property tests only where they independently verify invariants such as no accepted sequence exceeding a cap. Concurrency here is a command-contract test; live atomicity remains Phase 03.
+
+Run `npm run test:domain`, `npm run typecheck`, `npm run lint` and `npm run verify`. Reference the official Custom Entity transaction and type restrictions in https://developer.atlassian.com/platform/forge/storage-reference/entities-transactions/ and `/entities-api-query/` when refining storage-compatible types. Do not import Forge into pure engine tests.
+
+## Exit and evidence
+
+Use branch `phase/02-domain-engine`, review diffs, commit and draft PR. Update data model/decisions/test plan and `docs/evidence/PHASE_02.md`. Report files, actual commands/outcomes, tested commit/CI, known ambiguities and zero external-service usage. Exit PASS requires implemented deterministic policy and meaningful boundary tests with no unresolved semantic contradiction. Do not claim live Jira integration from mocks. Update `PHASE_STATUS.md`/`CHANGELOG.md`; after PASS provide the full Phase 03 prompt.
