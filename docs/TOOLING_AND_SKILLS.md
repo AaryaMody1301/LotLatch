@@ -6,13 +6,14 @@ The selected Cloud workspace was inspected before edits. It contained attachment
 
 | Capability | Actual observation in this task |
 |---|---|
-| Terminal/files/network | Working Cloud command runner; npm registry HTTP 200, GitHub repository HTTP 200, Atlassian API root HTTP 301 (connectivity only) |
+| Terminal/files/network | Command runner works. Default Node fetch to Atlassian failed ECONNREFUSED; the configured environment proxy reaches its GraphQL endpoint through Node and the CLI's GraphQL library. Launcher opts Node 24 into existing proxy settings without changing CA/TLS policy |
 | Node/npm | Existing Node 24.22.3 and npm 11.19.1 reused; current CLI engine requirements satisfied |
 | Git/GitHub | git 2.56.1, gh 2.46.0; authenticated CLI/connector identity AaryaMody1301; repository reports push/admin access; actual push/PR result recorded in phase evidence |
 | Python/media/browser binaries | Python 3.12.14, FFmpeg 7.1.5, Chromium 156.0.8078.79 installed; no media recording tested |
 | Forge CLI | Missing initially, including the old research prefix. Installed exact @forge/cli 16.0.0 once into `/workspace/work/tooling/forge-cli`; version/help passed, analytics disabled |
-| Forge authentication | Initial whoami and developer-space discovery exit 1. A subsequent user-authorized hidden-prompt login was rejected; post-attempt whoami again exits 1, Not logged in. No unrelated credential stores inspected |
-| Secure CLI route | The official hidden token prompt was reached with the existing Node path. Following the user's explicit instruction after a paste problem, the token was entered there and submitted once; credentials were rejected. Launcher uses supported XDG directories outside the repo, argument arrays and no token argument. Matching account/token/Forge scopes remain unresolved; no value is included in project files or public evidence |
+| Forge authentication | VERIFIED: official login and whoami exit 0 as Aarya Mody after repairing Node proxy use and applying the user-confirmed account email. A prior HTTP 401 with the other email is historical, not a claim that the current token is invalid |
+| Secure CLI route | Hidden input and official --read-token --non-interactive flow verified. Credentials remain in the official protected CLI store outside the project; no token values in shell arguments, project files or public evidence. Existing proxy/CA/TLS settings preserved; no unrelated credential stores inspected |
+| Developer Space | Authenticated developer-spaces list --json exits 0 and returns []; installed CLI exposes only list. Console onboarding remains necessary; no space or billing consent created |
 | Forge skills source | Retrieved official upstream commit d3dfd7c428d85c4f899d5262ccec739a8e13a86e into `/workspace/work/forge-skills`; builder/setup references read. Unsafe deployment helper and tutorial/connector apps not run |
 | Enabled Forge plugin/skills | No Forge skill in the active cloud catalog. Previously saved private package's enablement unverified; local instruction source is a separate fact |
 | Forge/ADS documentation MCP and Context7 | No callable tools attached in the current inventory. Official web pages and installed SDK typings used; no MCP success claimed |
@@ -20,7 +21,7 @@ The selected Cloud workspace was inspected before edits. It contained attachment
 | Browser automation | Shared browser initialized. Opening developer.atlassian.com was rejected by automatic approval review for lack of explicit website-use authorization. No Atlassian page or signed-in account was observed; no bypass or retry attempted |
 | Local proof | Locked SDKs installed; TypeScript and nine local CAS-model/security tests pass. Native UI code is type-checked, not rendered in Jira |
 | Forge app/manifest/lint | No registered identity or root manifest. `forge lint` exits 1 with manifest-file-required. A clearly labeled non-deployable fragment is preparation only |
-| Deployment, installation, live asUser/CES proof | Not run; secure access and actual targets missing |
+| Deployment, installation, live asUser/CES proof | Not run; Developer Space/app registration and owned Jira Free target missing. CLI authentication is now passed |
 
 The initial app-package audit reported eight high and two moderate findings. A pinned `prosemirror-view` 1.42.3 override removes the high XSS advisory and its propagated package findings; the resulting audit has zero high/critical and two moderate findings (`glob`, `minimatch`). A non-force `npm audit fix` did not resolve the remaining findings. Do not downgrade current Forge packages to older major versions just to clear an audit. The affected pattern-matching packages are SDK tooling dependencies; no untrusted glob patterns are accepted by the fixture. Native UI/runtime verification remains pending, including the editor override. Upstream React 16 peer-range warnings remain alongside Forge's React 18 dependency; installation/type checking pass but this is not browser compatibility proof. Optional postinstall scripts were skipped on clean reinstall. The CLI dependency tree was not audited; Semgrep/Gitleaks and live security scans were not run. A limited project-only credential-pattern scan found no matches and is not a security certification.
 

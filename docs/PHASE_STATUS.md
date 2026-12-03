@@ -21,10 +21,11 @@ Updated: 3 December 2026, Asia/Kolkata. Phase 00 preparation is preserved; no re
 - Repository: [AaryaMody1301/LotLatch](https://github.com/AaryaMody1301/LotLatch), verified as the only matching connected repository, initially empty. GitHub connector and CLI identity: AaryaMody1301; actual push/PR outcome is in the evidence report.
 - Branch: `phase/00-foundation`. Imported research baseline: `5f905371074aa294213cb04d78bce03cb34d9596`.
 - Review: [Draft PR #1](https://github.com/AaryaMody1301/LotLatch/pull/1), open and unmerged; main baseline and proof branch pushes succeeded.
-- Tested proof implementation: `7dbe986668763c763a016a5c15f5c5c74d758ef7`. Subsequent report-only edits do not change the tested proof. [Proof and recovery](../proof/phase00/README.md).
+- Tested proof implementation: `7dbe986668763c763a016a5c15f5c5c74d758ef7`. The proof source/tests/lockfile remain unchanged. CLI proxy repair: `c6b8437f2d535c2cb75afaf2341c4e6793218064`, verified with Node syntax checking, CLI version/help, real login/whoami and developer-space discovery. [Proof and recovery](../proof/phase00/README.md).
 - Selected environment: managed Cloud, `/workspace/work/LotLatch`; deployment target is **development only**, with actual app/site/space still unselected.
-- Forge identity: **not authenticated**. One subsequent login through the official hidden token prompt, at the user's specific request, was rejected with a credentials error. Post-attempt `whoami` exits 1, Not logged in; developer-space discovery remains blocked.
-- Forge app ID, developer space, owned Jira Free site/plan, app version, installation, real API/transaction evidence, observed usage/invoice state, CI URL, production link and release: **not established**.
+- Forge identity: **VERIFIED — Aarya Mody**. After the Node proxy repair and the user's account-email correction, official login and `whoami` both exit 0. Token/email values are excluded from public evidence. Early generic failures did not prove a token invalid.
+- `forge developer-spaces list --json`: exit 0, **[]**. No accessible Developer Space exists for this account. CLI 16.0.0 exposes only list under developer-spaces; current documentation describes console onboarding and warns that billing consent/payment setup may appear. No space or billing account was created.
+- Forge app ID, selected developer space, owned Jira Free site/plan, app version, installation, real Jira/transaction evidence, observed usage/invoice state, CI URL, production link and release: **not established**.
 - No 90-day demo/Rovo site was provisioned; no expiry is claimed. No paid feature or payment details were enabled.
 
 ## Phase 00 gate record — 3 December
@@ -33,15 +34,16 @@ Updated: 3 December 2026, Asia/Kolkata. Phase 00 preparation is preserved; no re
 |---|---|---|
 | Environment/repository/tool inventory | PASS (local) | Empty remote/checkout verified; Node/npm reused; missing CLI installed; GitHub access verified |
 | Local proof preparation | PASS (local/mocked) | Clean npm ci; TypeScript; nine tests; committed isolated fixture. Not Forge atomicity evidence |
-| Secure Forge identity and targets | BLOCKED | Hidden-prompt login rejected; post-attempt whoami still Not logged in. Token validity/Forge scopes and matching account must be resolved; space and owned Jira Free site remain unselected |
+| Secure Forge CLI identity | PASS (real authentication) | Official login and whoami exit 0 as Aarya Mody after proxy/account correction. This does not prove app deployment or Jira access |
+| Developer Space and owned Jira Free target | BLOCKED | Authenticated space listing returns []; setup/consent is required. Owned Jira Free hostname/plan still unselected |
 | Registered app and lint | BLOCKED | No generated identity/manifest; lint exits 1, manifest-file-required |
-| Real development deployment/install | BLOCKED | Not run without authenticated identity and verified target |
+| Real development deployment/install | BLOCKED | CLI identity verified, but Developer Space/app registration and site target are missing |
 | Real Jira asUser read / source denial | BLOCKED | No installed app or real issue access. Free permission limitations must be observed and recorded |
 | Live conditional creation/update/race/idempotency | BLOCKED | Only installed typings and model tests verified; deployed CES behavior not exercised |
 | Actual plan/usage/payment state | BLOCKED | Official allowances rechecked; account-specific state not accessible |
 | Phase 00 exit | **BLOCKED** | No live PASS substituted by a local/mock result |
 
-Recovery: securely authenticate the CLI on this Cloud environment, identify the owned Jira Free site and resolve the developer space if multiple exist. Explicit browser authorization is needed for the developer-console/Jira verification after an automatic review denial. Then finish Phase 00's official registration, development deployment/install and live proofs, and update this record. The full Phase 01 handoff is intentionally withheld until PASS.
+Recovery: complete Developer Space onboarding for the verified account and identify the owned Jira Free site. Explicit browser authorization is needed for developer-console/Jira work after an automatic review denial; any actual new terms or billing consent must be reviewed, with no paid enrollment or payment method added. Then finish official registration, development deploy/install and live proofs. The full Phase 01 handoff is withheld until PASS.
 
 ## Archived tooling observations during research
 
