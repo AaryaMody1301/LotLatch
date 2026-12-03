@@ -28,6 +28,18 @@ Research baseline, 2 December 2026. These are selected design decisions; runtime
 
 ## How to amend a decision
 
+### Phase 00 execution decisions — 3 December 2026
+
+| ID | Decision and evidence | Impact / remaining gate |
+|---|---|---|
+| D22 | Use the sole matching connected owned repository, AaryaMody1301/LotLatch. Connector access and empty remote refs were verified; no existing checkout/history or work was replaced. Import research as the initial main baseline, then use phase/00-foundation and a draft PR. | Establishes source location, not an app deployment. No CI/paid service or merge is enabled. |
+| D23 | Preserve official registration as a hard boundary. Since whoami and space discovery return Not logged in, prepare only an isolated proof package and manifest fragment; do not fabricate app.id or claim an unregistered scaffold is deployable. | Registered manifest, native bundle/lint and live proof stay BLOCKED. Use direct structured-argument official CLI creation after secure login and target verification. Do not silently accept new terms. |
+| D24 | Match installed @forge/kvs 2.1.3 typings: transact().set with FilterConditions.equalTo(integer revision), notExists(revision) on initial creation, and one atomic summary write using a distinct key. Read with strict entity get, not eventually consistent query. | Type checking passes; conditional creation/update semantics still require a real deployed race. No invented conflict code: after an error, reauthorize and reread committed state, with at most two conflict retries. Unproven outcomes remain unavailable. |
+| D25 | Keep the feasibility fixture small and guarded: DEVELOPMENT only, server-configured single operator and synthetic parent/source, current asUser reads plus Edit Issues, one fixed record, four events/4 KiB, no deletion, polling, public endpoint or Jira write scope. | No product evaluator, source-digest workflow, registry or restoration is implemented ahead of its phase. Phase 00 fixture is not production policy authority. |
+| D26 | Pin a patched prosemirror-view 1.42.3 within the existing major rather than downgrade Forge React/Bridge as a major audit remedy. | Audit drops from 8 high/2 moderate to 0 high/2 moderate. Remaining glob/minimatch findings and upstream peer warnings are recorded; no claim of full security or live UI compatibility. Revisit with upstream fixes and registered-app validation. |
+| D27 | Automatic approval review denied the developer-console browser origin. Preserve the denial; complete CLI/local/GitHub work and request explicit website authorization only for the blocked live step. | No alternative browser surface or indirect console request was attempted. Account/site/billing UI facts remain unknown. |
+
+
 Record date, evidence, impact on cost/permissions/scope, affected documents and tests. Do not silently alter a completed phase's contract. Routine corrections within authorized work do not need repeated permission; paid changes, new targets or final external submissions follow the user's authorization.
 
 ## Document authority

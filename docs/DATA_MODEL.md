@@ -2,6 +2,8 @@
 
 Proposed schema. Implementers must verify actual manifest entity syntax, SDK typings and live behavior before setting a gate to passed.
 
+Execution note, 3 December: the isolated `phase00-proof`/`phase00-summary` fixture uses typed revision/quantity fields and a four-event/4-KiB bound for feasibility testing only. It does not implement the product registry, policy or deviation entities below. Installed SDK signatures pass type checking; live storage behavior remains BLOCKED.
+
 ## Store entities
 
 | Entity | Key | Indexed/typed fields | Payload and bound |

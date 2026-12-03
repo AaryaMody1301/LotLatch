@@ -2,6 +2,14 @@
 
 Checked 2 December 2026. This is an engineering budget and operating assumption, not a hard platform guarantee or an observed invoice.
 
+## Phase 00 observation — 3 December 2026
+
+Official pricing and billing pages were reopened. The relevant monthly allowances remain 200,000 GB-seconds Functions, 0.1 GB KVS reads, 0.1 GB KVS writes and 1 GB logs. No payment method is a hard spending cap. These are published allowances, not observed remaining balances.
+
+No paid plan, payment details, credit purchase, paid AI, demo/Rovo site, external host or database was enabled. Node/npm and GitHub access were reused; the missing free Forge CLI was installed into a local task-owned prefix. No deploy/install or application runtime invocation occurred in this task. Account-wide consumption, invoice/payment state, Developer Space debts and the intended Jira site's actual plan remain **UNVERIFIED** because authentication/target access is missing. Do not replace those checks with a zero-usage claim.
+
+The prepared proof has one fixed authoritative record (at most 4 KiB/four events) plus one small atomic summary; it has no polling, triggers, reset loop or anonymous endpoint. Its live driver is bounded. Published repository/PR use does not enable Actions; no CI workflow was added during Phase 00. The ₹0 additional-purchase objective is preserved, while actual hosting affordability remains a blocked account gate. See [Phase 00 evidence](evidence/PHASE_00.md).
+
 ## Current basis
 
 Forge pricing supplies monthly allowances per app, with usage across development/staging/production and installations relevant to the total. The relevant limits are 200,000 GB-seconds function duration, 0.1 GB KVS reads, 0.1 GB KVS writes and 1 GB log writes. Forge LLM and Containers have no free allowance. [Official pricing, updated 17 November 2026](https://developer.atlassian.com/platform/forge/forge-platform-pricing/)

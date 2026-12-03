@@ -2,6 +2,8 @@
 
 This is a design specification, not a deployment record. Checked against official Forge documentation on 2 December 2026.
 
+Execution note, 3 December: `proof/phase00/` prepares a disposable development fixture using current SDK types. It is not the product implementation or a registered app. No live architecture claim has passed; see [Phase 00 evidence](evidence/PHASE_00.md).
+
 ## Chosen components
 
 | Layer | Decision | Reason |

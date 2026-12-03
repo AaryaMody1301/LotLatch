@@ -1,6 +1,6 @@
 # LotLatch — Codegeist 2026 research and AI execution package
 
-**Research date:** 2 December 2026, Asia/Kolkata. **Status:** researched proposal; application implementation has not started.
+**Research date:** 2 December 2026, Asia/Kolkata. **Execution update:** 3 December 2026. Phase 00 is **BLOCKED** on secure Forge authentication, target selection and real platform proof. Local proof preparation exists; no registered/deployed/installed app is claimed. See [Phase 00 evidence](docs/evidence/PHASE_00.md).
 
 **Product:** LotLatch  
 **Tagline:** Keep temporary exceptions temporary.  
@@ -39,7 +39,7 @@ The research notebook records explored options. The product requirements, archit
 
 The official deadline is **23 December 2026, 01:30 IST**. Our target is **20 December, 18:00 IST**, a 55.5-hour buffer. Judging ends **4 February 2027, 06:30 IST**; plan to keep the app available through the expected **15 February** announcement.
 
-No application repository, Forge app identity, deployed app, installation link, demo video or Devpost submission is created by this package. Tool setup findings are recorded separately; they do not make Phase 0 complete.
+The connected [AaryaMody1301/LotLatch repository](https://github.com/AaryaMody1301/LotLatch) was verified empty on 3 December, then used for the research baseline and `phase/00-foundation` proof preparation. The [isolated proof](proof/phase00/README.md) is not a registered application. Forge app identity, deployment, installation, live API/transaction proof, demo video and Devpost submission remain unestablished. Local tooling and mock tests do not make Phase 0 complete.
 
 The package includes a proposed MIT license for original project code. Third-party components retain their own licenses. Final release evidence must identify the actual tested commit, app version and installation.
 

@@ -2,6 +2,8 @@
 
 ## Target and feasibility gate
 
+Execution update, 3 December 2026 IST: Phase 00 local preparation is complete but its exit gate is **BLOCKED**. Secure Forge authentication, developer space/owned Free-site selection, deployment, installation and live proof remain outstanding. No later phase has started. The original dates below remain planning targets; revise dependent dates after actual access recovery, without treating elapsed time as completed work. See [current evidence](evidence/PHASE_00.md).
+
 LotLatch helps manufacturing teams keep temporary exceptions bounded by time, units, declared scope and observed Jira specification evidence. The core is an allocation workflow, not physical-consumption measurement. Use ordinary Jira Free work items, UI Kit, Forge functions and conditional Custom Entity Store transactions. Keep optional Rovo read-only and removable.
 
 Dates use **Indian Standard Time (Asia/Kolkata)**. Verified competition deadline: **23 December 2026, 01:30 IST**. Internal target: **20 December, 18:00 IST**, leaving **55 hours 30 minutes**. Time estimates below are planning judgments, not verified productivity or promises. They include human review and AI-assisted engineering but exclude waiting for unavailable accounts/services. If work starts later, recalculate from the real date without pretending elapsed phases happened.

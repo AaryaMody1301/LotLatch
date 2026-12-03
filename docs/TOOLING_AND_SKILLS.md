@@ -1,6 +1,34 @@
 # Tools, skills and environment readiness
 
-Observed 2 December 2026. This records the actual research session. A callable tool, a downloaded package, an enabled plugin and an authenticated service are different states. Recheck them when starting a new session.
+## Current execution audit — 3 December 2026
+
+The selected Cloud workspace was inspected before edits. It contained attachments and no checkout; `/workspace` was not a Git repository. The sole connected matching repository, `AaryaMody1301/LotLatch`, was verified empty (no refs/commits/PRs/manifest/lockfile/CI), cloned without overwriting user work, and initialized with the attached research baseline. Work uses `phase/00-foundation`.
+
+| Capability | Actual observation in this task |
+|---|---|
+| Terminal/files/network | Working Cloud command runner; npm registry HTTP 200, GitHub repository HTTP 200, Atlassian API root HTTP 301 (connectivity only) |
+| Node/npm | Existing Node 24.22.3 and npm 11.19.1 reused; current CLI engine requirements satisfied |
+| Git/GitHub | git 2.56.1, gh 2.46.0; authenticated CLI/connector identity AaryaMody1301; repository reports push/admin access; actual push/PR result recorded in phase evidence |
+| Python/media/browser binaries | Python 3.12.14, FFmpeg 7.1.5, Chromium 156.0.8078.79 installed; no media recording tested |
+| Forge CLI | Missing initially, including the old research prefix. Installed exact @forge/cli 16.0.0 once into `/workspace/work/tooling/forge-cli`; version/help passed, analytics disabled |
+| Forge authentication | `whoami` and `developer-spaces list --json` both exit 1: Not logged in. Environment credential names absent; no unrelated credential stores inspected |
+| Secure CLI route | Current official interactive scoped-token login verified in docs/help; launcher uses supported XDG directories outside the repo, argument arrays and no token argument. User login remains required |
+| Forge skills source | Retrieved official upstream commit d3dfd7c428d85c4f899d5262ccec739a8e13a86e into `/workspace/work/forge-skills`; builder/setup references read. Unsafe deployment helper and tutorial/connector apps not run |
+| Enabled Forge plugin/skills | No Forge skill in the active cloud catalog. Previously saved private package's enablement unverified; local instruction source is a separate fact |
+| Forge/ADS documentation MCP and Context7 | No callable tools attached in the current inventory. Official web pages and installed SDK typings used; no MCP success claimed |
+| Atlassian connector | Directory search found an available, uninstalled plugin; it does not replace Forge registration/deployment. No duplicate/plugin installation requested |
+| Browser automation | Shared browser initialized. Opening developer.atlassian.com was rejected by automatic approval review for lack of explicit website-use authorization. No Atlassian page or signed-in account was observed; no bypass or retry attempted |
+| Local proof | Locked SDKs installed; TypeScript and nine local CAS-model/security tests pass. Native UI code is type-checked, not rendered in Jira |
+| Forge app/manifest/lint | No registered identity or root manifest. `forge lint` exits 1 with manifest-file-required. A clearly labeled non-deployable fragment is preparation only |
+| Deployment, installation, live asUser/CES proof | Not run; secure access and actual targets missing |
+
+The initial app-package audit reported eight high and two moderate findings. A pinned `prosemirror-view` 1.42.3 override removes the high XSS advisory and its propagated package findings; the resulting audit has zero high/critical and two moderate findings (`glob`, `minimatch`). A non-force `npm audit fix` did not resolve the remaining findings. Do not downgrade current Forge packages to older major versions just to clear an audit. The affected pattern-matching packages are SDK tooling dependencies; no untrusted glob patterns are accepted by the fixture. Native UI/runtime verification remains pending, including the editor override. Upstream React 16 peer-range warnings remain alongside Forge's React 18 dependency; installation/type checking pass but this is not browser compatibility proof. Optional postinstall scripts were skipped on clean reinstall. The CLI dependency tree was not audited; Semgrep/Gitleaks and live security scans were not run. A limited project-only credential-pattern scan found no matches and is not a security certification.
+
+See [Phase 00 evidence](evidence/PHASE_00.md) and [secure recovery instructions](../proof/phase00/README.md). No Phase 01 work has begun.
+
+## Archived research observations
+
+Observed 2 December 2026. The remainder records the earlier research session, not the currently verified tool inventory. A callable tool, a downloaded package, an enabled plugin and an authenticated service are different states.
 
 ## What can be done from ChatGPT
 
