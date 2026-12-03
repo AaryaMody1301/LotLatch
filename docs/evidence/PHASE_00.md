@@ -47,6 +47,7 @@ Commands used safe argument lists or fixed shell arguments. The launcher uses `s
 | `forge whoami` | Exit 1: **Not logged in** |
 | `forge developer-spaces list --json` | Exit 1: **Not logged in**. No space chosen |
 | Credential environment presence (names only) | FORGE_EMAIL and FORGE_API_TOKEN absent. No unrelated credential stores inspected |
+| Shared desktop secure-login preparation | Initial terminal launch could not resolve the CLI's Node shebang. Added the existing verified Node bin directory to that terminal command's PATH; official interactive email prompt reached. Awaiting user-only credential entry; authentication still not completed |
 | Public curl checks | npm registry HTTP 200; GitHub repo HTTP 200; Atlassian API root HTTP 301. These prove public connectivity only |
 | Official Forge skills source clone | Verified commit d3dfd7c428d85c4f899d5262ccec739a8e13a86e. Source saved/read; plugin activation/MCP not inferred |
 | Current tool/plugin inventory | No callable Forge/ADS MCP or Context7 tools. Available uninstalled Atlassian connector found; no unnecessary installation requested |

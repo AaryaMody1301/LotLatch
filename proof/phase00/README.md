@@ -21,12 +21,15 @@ npm run verify
 Forge CLI 16.0.0 was installed once at `/workspace/work/tooling/forge-cli`; it was absent from the new workspace. Reuse it. From `/workspace/work/LotLatch` in the **user-controlled terminal**:
 
 ```sh
+export PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:"$PATH"
 export LOTLATCH_FORGE_CLI=/workspace/work/tooling/forge-cli/node_modules/.bin/forge
 export LOTLATCH_FORGE_STATE=/workspace/work/forge-state
 node scripts/forge.mjs login
 ```
 
 Complete the official interactive login yourself. Enter the scoped Forge token only in its hidden CLI prompt. Never put it in chat, source, arguments, a report or a screenshot. The current CLI uses an Atlassian **scoped Forge token**, separately from the app's Jira scopes. Follow [current official token/login instructions](https://developer.atlassian.com/platform/forge/getting-started/#log-in-with-an-atlassian-api-scoped-token). Do not create an unnecessarily broad token.
+
+The shared desktop terminal initially lacked the command runner's Node path. The PATH line above reuses the verified installation and lets the Forge executable's Node shebang resolve. This was verified by reaching the official interactive email prompt; it does not establish completed authentication. The terminal is prepared for the user's secure takeover. No credential was entered by the agent.
 
 The launcher uses argument arrays with `shell: false`. It places Forge's supported XDG directories outside the repository and never changes `HOME`. The CLI protects its credential directory/file with modes 0700/0600. An alternative is binding `FORGE_EMAIL` and `FORGE_API_TOKEN` through the environment's approved secret settings; secret values must be entered there, not supplied in chat. A login on a different computer does not authenticate this Cloud CLI.
 

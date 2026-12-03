@@ -12,7 +12,7 @@ The selected Cloud workspace was inspected before edits. It contained attachment
 | Python/media/browser binaries | Python 3.12.14, FFmpeg 7.1.5, Chromium 156.0.8078.79 installed; no media recording tested |
 | Forge CLI | Missing initially, including the old research prefix. Installed exact @forge/cli 16.0.0 once into `/workspace/work/tooling/forge-cli`; version/help passed, analytics disabled |
 | Forge authentication | `whoami` and `developer-spaces list --json` both exit 1: Not logged in. Environment credential names absent; no unrelated credential stores inspected |
-| Secure CLI route | Current official interactive scoped-token login verified in docs/help; launcher uses supported XDG directories outside the repo, argument arrays and no token argument. User login remains required |
+| Secure CLI route | Official interactive login is prepared at its email prompt in the shared desktop terminal. Its Node path was reconciled with the existing installation. Launcher uses supported XDG directories outside the repo, argument arrays and no token argument. User login remains required; agent entered no credential |
 | Forge skills source | Retrieved official upstream commit d3dfd7c428d85c4f899d5262ccec739a8e13a86e into `/workspace/work/forge-skills`; builder/setup references read. Unsafe deployment helper and tutorial/connector apps not run |
 | Enabled Forge plugin/skills | No Forge skill in the active cloud catalog. Previously saved private package's enablement unverified; local instruction source is a separate fact |
 | Forge/ADS documentation MCP and Context7 | No callable tools attached in the current inventory. Official web pages and installed SDK typings used; no MCP success claimed |
