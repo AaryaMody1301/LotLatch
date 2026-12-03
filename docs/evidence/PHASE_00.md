@@ -47,7 +47,9 @@ Commands used safe argument lists or fixed shell arguments. The launcher uses `s
 | `forge whoami` | Exit 1: **Not logged in** |
 | `forge developer-spaces list --json` | Exit 1: **Not logged in**. No space chosen |
 | Credential environment presence (names only) | FORGE_EMAIL and FORGE_API_TOKEN absent. No unrelated credential stores inspected |
-| Shared desktop secure-login preparation | Initial terminal launch could not resolve the CLI's Node shebang. Added the existing verified Node bin directory to that terminal command's PATH; official interactive email prompt reached. Awaiting user-only credential entry; authentication still not completed |
+| Shared desktop secure-login preparation | Initial terminal launch could not resolve the CLI's Node shebang. Added the existing verified Node bin directory to that terminal command's PATH; official interactive email prompt reached. The user entered the account email before the subsequent attempt below |
+| Subsequent official interactive login, 3 December | At the user's explicit request after a terminal paste problem, the token was entered only into the verified hidden token prompt and submitted once. The CLI displayed: “We couldn't log you in with those credentials. Check your email address and token before rerunning the command.” No successful login or exact failure cause was inferred; token/email values are omitted from this report |
+| Post-attempt `forge whoami` | Exit 1, Not logged in. No authenticated account, app registration, deployment or installation established |
 | Public curl checks | npm registry HTTP 200; GitHub repo HTTP 200; Atlassian API root HTTP 301. These prove public connectivity only |
 | Official Forge skills source clone | Verified commit d3dfd7c428d85c4f899d5262ccec739a8e13a86e. Source saved/read; plugin activation/MCP not inferred |
 | Current tool/plugin inventory | No callable Forge/ADS MCP or Context7 tools. Available uninstalled Atlassian connector found; no unnecessary installation requested |
@@ -74,6 +76,8 @@ Real issue reading, rendered native modules, source-denial behavior and account 
 
 ## Security, dependency and cost findings
 
+Authentication follow-up: the hidden-prompt submission was specifically authorized by the user. The terminal showed the token as hidden; it was not placed in a shell command, project file or public evidence. The login was rejected. No verbose authentication logs, repeated token guesses or raw credential HTTP requests were used. The next necessary check is whether the terminal account owns a valid token created with scopes for the Forge app; the generic error cannot distinguish an account mismatch, expired/revoked/incorrect token or scope problem. Future credential values belong in the official hidden prompt or approved environment secret settings, never in public evidence or ordinary chat.
+
 - No passwords/tokens requested in ordinary chat, credentials committed, arbitrary fetch destinations, raw issue bodies logged, paid services enabled or upstream deployment helper executed. The proof stores only synthetic IDs/receipt metadata, not issue descriptions.
 - Dependencies are exact in package/lockfile. ProseMirror [GHSA-c8x8-7fp4-3x9w](https://github.com/advisories/GHSA-c8x8-7fp4-3x9w) is addressed with 1.42.3. The override still needs native Jira/runtime verification.
 - Two moderate SDK-tooling findings remain: [glob](https://github.com/advisories/GHSA-qxr8-q827-836c), [minimatch amplification](https://github.com/advisories/GHSA-g3hv-75wg-m249) and its [escape advisory](https://github.com/advisories/GHSA-c859-jr93-m5j4). The fixture accepts no untrusted glob patterns. Upstream incompatible peer-range/deprecation warnings remain; a successful install/type check is not full UI compatibility proof. The CLI tree and optional security scanners were not audited/run.
@@ -84,7 +88,7 @@ Real issue reading, rendered native modules, source-denial behavior and account 
 
 | Required gate | Result | Recovery |
 |---|---|---|
-| Secure Forge identity | BLOCKED | User completes current interactive login on this Cloud environment, or approved secret bindings; rerun whoami without exposing values |
+| Secure Forge identity | BLOCKED | Resolve the rejected login: confirm the matching Atlassian account and valid scoped Forge token. Use the official hidden prompt or approved secret bindings, then rerun whoami without exposing values |
 | Developer space and owned Jira Free site | BLOCKED | Identify actual space(s) after login; ask only if multiple/ambiguous. User identifies owned test hostname; verify its actual Free plan/account authority |
 | Official registration and lint | BLOCKED | Run current official forge create with verified space, preserving generated app ID and current scaffold. Merge proof fragment, reconcile dependencies and run root forge lint |
 | Real development deploy/install | BLOCKED | Deploy and install only on the verified owned Jira site; record app/version/environment/scopes and real CLI results |

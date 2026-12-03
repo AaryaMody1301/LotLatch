@@ -2,6 +2,8 @@
 
 ## Phase 00 preparation — 2026-12-03 — BLOCKED
 
+Authentication follow-up: one explicitly user-authorized submission through Forge's hidden token prompt was rejected. Post-attempt whoami remains Not logged in. Updated the status/evidence and recovery facts without including credential values. Application code and local test results are unchanged; all live gates remain blocked.
+
 Verified the real, initially empty GitHub repository and the new Cloud environment. Imported the research baseline and prepared an isolated development proof with native issue-context/project-page wiring, least-privilege scope fragment, typed conditional CES adapter, bounded journal, immutable receipts and an installed-Jira test driver. No registered app ID or root deployable manifest was invented.
 
 Reused Node/npm/GitHub, installed missing Forge CLI 16.0.0 once, disabled analytics, and confirmed unauthenticated Forge state. Type checking and nine local tests pass; they use an in-memory model. Patched a transitive high XSS advisory; two moderate tooling findings remain. Added secure CLI recovery instructions and sanitized phase evidence. Deployment, installation, asUser live read, live concurrency/idempotency, actual billing and Jira Free entitlement remain blocked. Phase 01 is not started.

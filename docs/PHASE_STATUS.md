@@ -23,7 +23,7 @@ Updated: 3 December 2026, Asia/Kolkata. Phase 00 preparation is preserved; no re
 - Review: [Draft PR #1](https://github.com/AaryaMody1301/LotLatch/pull/1), open and unmerged; main baseline and proof branch pushes succeeded.
 - Tested proof implementation: `7dbe986668763c763a016a5c15f5c5c74d758ef7`. Subsequent report-only edits do not change the tested proof. [Proof and recovery](../proof/phase00/README.md).
 - Selected environment: managed Cloud, `/workspace/work/LotLatch`; deployment target is **development only**, with actual app/site/space still unselected.
-- Forge identity: **not authenticated**; `whoami` and developer-space discovery exit 1, Not logged in.
+- Forge identity: **not authenticated**. One subsequent login through the official hidden token prompt, at the user's specific request, was rejected with a credentials error. Post-attempt `whoami` exits 1, Not logged in; developer-space discovery remains blocked.
 - Forge app ID, developer space, owned Jira Free site/plan, app version, installation, real API/transaction evidence, observed usage/invoice state, CI URL, production link and release: **not established**.
 - No 90-day demo/Rovo site was provisioned; no expiry is claimed. No paid feature or payment details were enabled.
 
@@ -33,7 +33,7 @@ Updated: 3 December 2026, Asia/Kolkata. Phase 00 preparation is preserved; no re
 |---|---|---|
 | Environment/repository/tool inventory | PASS (local) | Empty remote/checkout verified; Node/npm reused; missing CLI installed; GitHub access verified |
 | Local proof preparation | PASS (local/mocked) | Clean npm ci; TypeScript; nine tests; committed isolated fixture. Not Forge atomicity evidence |
-| Secure Forge identity and targets | BLOCKED | CLI not logged in; space and owned Jira Free site not selected |
+| Secure Forge identity and targets | BLOCKED | Hidden-prompt login rejected; post-attempt whoami still Not logged in. Token validity/Forge scopes and matching account must be resolved; space and owned Jira Free site remain unselected |
 | Registered app and lint | BLOCKED | No generated identity/manifest; lint exits 1, manifest-file-required |
 | Real development deployment/install | BLOCKED | Not run without authenticated identity and verified target |
 | Real Jira asUser read / source denial | BLOCKED | No installed app or real issue access. Free permission limitations must be observed and recorded |
