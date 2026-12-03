@@ -5,7 +5,7 @@ Updated: 3 December 2026, Asia/Kolkata. Phase 00 preparation is preserved; no re
 | Phase | Status | Required evidence before PASS |
 |---|---|---|
 | Research blueprint | Prepared | Research/source register and selected architecture; live feasibility remains pending |
-| 00 — Environment proof | **BLOCKED** | Local inventory, proof fixture, lockfile/type check and nine mocked tests complete. Secure Forge identity, owned Free-site/space selection, real deploy/install, asUser fetch and live CES/idempotency proof still missing. [Evidence](evidence/PHASE_00.md) |
+| 00 — Environment proof | **BLOCKED** | Local inventory, proof fixture, lockfile/type check, nine mocked tests and real Forge identity complete. Browser identity matches. Space creation awaits the actual usage-charge notice's consent; Jira Free signup reached onboarding but the generated site returns HTTP 503. Real deploy/install, asUser and live CES/idempotency proof remain missing. [Evidence](evidence/PHASE_00.md) |
 | 01 — Foundation | NOT STARTED | Registered manifest, reproducible dependencies, lint/type/build/test commands and verified branch |
 | 02 — Domain engine | NOT STARTED | Deterministic policy and meaningful boundary/property tests |
 | 03 — Live integration | NOT STARTED | Real source reads, permissions, atomic ledger/summary/registry, concurrency proof |
@@ -22,9 +22,10 @@ Updated: 3 December 2026, Asia/Kolkata. Phase 00 preparation is preserved; no re
 - Branch: `phase/00-foundation`. Imported research baseline: `5f905371074aa294213cb04d78bce03cb34d9596`.
 - Review: [Draft PR #1](https://github.com/AaryaMody1301/LotLatch/pull/1), open and unmerged; main baseline and proof branch pushes succeeded.
 - Tested proof implementation: `7dbe986668763c763a016a5c15f5c5c74d758ef7`. The proof source/tests/lockfile remain unchanged. CLI proxy repair: `c6b8437f2d535c2cb75afaf2341c4e6793218064`, verified with Node syntax checking, CLI version/help, real login/whoami and developer-space discovery. [Proof and recovery](../proof/phase00/README.md).
-- Selected environment: managed Cloud, `/workspace/work/LotLatch`; deployment target is **development only**, with actual app/site/space still unselected.
+- Selected environment: managed Cloud, `/workspace/work/LotLatch`; deployment target is **development only**. LotLatch is the prepared Developer Space name; Jira's Free signup supplied a target hostname, but its access/plan and any app/space ID are unverified.
 - Forge identity: **VERIFIED — Aarya Mody**. After the Node proxy repair and the user's account-email correction, official login and `whoami` both exit 0. Token/email values are excluded from public evidence. Early generic failures did not prove a token invalid.
-- `forge developer-spaces list --json`: exit 0, **[]**. No accessible Developer Space exists for this account. CLI 16.0.0 exposes only list under developer-spaces; current documentation describes console onboarding and warns that billing consent/payment setup may appear. No space or billing account was created.
+- `forge developer-spaces list --json`: exit 0, **[]**. CLI 16.0.0 exposes only list. After explicit browser authorization and secure user sign-in, the Developer Console matched the CLI account. The LotLatch creation form is prepared but not submitted: it makes the administrator responsible for applicable usage charges, so the specific consent is pending. No space or billing account was created.
+- User reported no existing Jira site and authorized browser setup. The pricing page's Free ($0, up to ten users, no credit card) flow reached signed-in onboarding; the synthetic space name is LotLatch Phase 0 and invitations were skipped. Both the final identity redirect and the generated site's root show an upstream connection error; browser and terminal observed HTTP 503. This is not proof that the site is usable or its actual subscription is Free.
 - Forge app ID, selected developer space, owned Jira Free site/plan, app version, installation, real Jira/transaction evidence, observed usage/invoice state, CI URL, production link and release: **not established**.
 - No 90-day demo/Rovo site was provisioned; no expiry is claimed. No paid feature or payment details were enabled.
 
@@ -35,7 +36,7 @@ Updated: 3 December 2026, Asia/Kolkata. Phase 00 preparation is preserved; no re
 | Environment/repository/tool inventory | PASS (local) | Empty remote/checkout verified; Node/npm reused; missing CLI installed; GitHub access verified |
 | Local proof preparation | PASS (local/mocked) | Clean npm ci; TypeScript; nine tests; committed isolated fixture. Not Forge atomicity evidence |
 | Secure Forge CLI identity | PASS (real authentication) | Official login and whoami exit 0 as Aarya Mody after proxy/account correction. This does not prove app deployment or Jira access |
-| Developer Space and owned Jira Free target | BLOCKED | Authenticated space listing returns []; setup/consent is required. Owned Jira Free hostname/plan still unselected |
+| Developer Space and owned Jira Free target | BLOCKED | Signed-in console form prepared; usage-charge responsibility consent pending. Free signup generated a hostname, but live site access/plan verification is blocked by HTTP 503 |
 | Registered app and lint | BLOCKED | No generated identity/manifest; lint exits 1, manifest-file-required |
 | Real development deployment/install | BLOCKED | CLI identity verified, but Developer Space/app registration and site target are missing |
 | Real Jira asUser read / source denial | BLOCKED | No installed app or real issue access. Free permission limitations must be observed and recorded |
@@ -43,7 +44,7 @@ Updated: 3 December 2026, Asia/Kolkata. Phase 00 preparation is preserved; no re
 | Actual plan/usage/payment state | BLOCKED | Official allowances rechecked; account-specific state not accessible |
 | Phase 00 exit | **BLOCKED** | No live PASS substituted by a local/mock result |
 
-Recovery: complete Developer Space onboarding for the verified account and identify the owned Jira Free site. Explicit browser authorization is needed for developer-console/Jira work after an automatic review denial; any actual new terms or billing consent must be reviewed, with no paid enrollment or payment method added. Then finish official registration, development deploy/install and live proofs. The full Phase 01 handoff is withheld until PASS.
+Recovery: review the prepared Developer Space's actual usage-charge notice, then verify its returned ID. Browser authorization and secure sign-in are already complete; do not request them again. Recover access to the signup-generated Jira site and verify the account's ownership and Free plan without repeating signup or enabling a trial. Then finish official registration, development deploy/install and live proofs. No paid enrollment/payment method or Phase 01 handoff is authorized by these preparation results.
 
 ## Archived tooling observations during research
 

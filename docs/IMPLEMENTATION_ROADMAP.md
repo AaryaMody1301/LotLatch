@@ -2,7 +2,7 @@
 
 ## Target and feasibility gate
 
-Execution update, 3 December 2026 IST: Phase 00 local preparation and real Forge CLI authentication are verified. Its exit gate remains **BLOCKED**: authenticated Developer Space discovery returns []; space onboarding, owned Free-site selection, registration, deploy/install and live proof remain outstanding. No later phase has started. Dates below remain conditional planning targets. See [current evidence](evidence/PHASE_00.md).
+Execution update, 3 December 2026 IST: Phase 00 local preparation, real Forge CLI authentication and matching browser identity are verified. Its exit gate remains **BLOCKED**: Developer Space creation awaits the actual usage-charge notice's consent; Jira Free signup reached onboarding but the generated site returns HTTP 503. Registration, deploy/install, verified Free entitlement and live proof remain outstanding. No later phase has started. Dates below remain conditional planning targets. See [current evidence](evidence/PHASE_00.md).
 
 LotLatch helps manufacturing teams keep temporary exceptions bounded by time, units, declared scope and observed Jira specification evidence. The core is an allocation workflow, not physical-consumption measurement. Use ordinary Jira Free work items, UI Kit, Forge functions and conditional Custom Entity Store transactions. Keep optional Rovo read-only and removable.
 
