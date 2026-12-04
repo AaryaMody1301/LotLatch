@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import ForgeReconciler, { Button, CodeBlock, Heading, Text } from '@forge/react';
 import { makeInvoke } from '@forge/bridge';
-import type { ProofApi } from './contract.ts';
-import { runPhase00Proof, redactSnapshot, type LiveClient } from '../tests/live/phase00-proof.ts';
+import type { ProofApi } from './contract';
+import { runPhase00Proof, redactSnapshot, type LiveClient } from '../tests/live/phase00-proof';
 
 const invoke = makeInvoke<ProofApi>();
 const client: LiveClient = {

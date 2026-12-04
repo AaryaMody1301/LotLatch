@@ -3,7 +3,7 @@ import {
   CAP, FIXTURE_KEY, MAX_BYTES, MAX_EVENTS, PART, SITE,
   type AllocationRequest, type AllocationResult, type Authorization,
   type ProofRecord, type ProofStore, type ProofSummary, type Snapshot,
-} from './contract.ts';
+} from './contract';
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 

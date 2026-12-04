@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { ProofService, parseRequest, semanticDigest, summaryOf } from '../../src/service.ts';
-import type { Authorization, ProofRecord, ProofStore, ProofSummary } from '../../src/contract.ts';
+import { ProofService, parseRequest, semanticDigest, summaryOf } from '../../src/service';
+import type { Authorization, ProofRecord, ProofStore, ProofSummary } from '../../src/contract';
 
 // This is an in-memory CAS MODEL. It does not test or emulate Forge's implementation.
 class ModelStore implements ProofStore {

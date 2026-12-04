@@ -1,8 +1,8 @@
 import Resolver from '@forge/resolver';
 import { getAppContext } from '@forge/api';
-import { authorize, deniedSource } from './authorization.ts';
-import { ForgeProofStore } from './forge-store.ts';
-import { ProofService } from './service.ts';
+import { authorize, deniedSource } from './authorization';
+import { ForgeProofStore } from './forge-store';
+import { ProofService } from './service';
 
 const resolver = new Resolver();
 const store = new ForgeProofStore();

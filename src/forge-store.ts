@@ -1,6 +1,6 @@
 import { kvs, Filter, FilterConditions } from '@forge/kvs';
-import { FIXTURE_KEY, SUMMARY_KEY, type ProofRecord, type ProofStore, type ProofSummary } from './contract.ts';
-import { assertRecord, summaryOf } from './service.ts';
+import { FIXTURE_KEY, SUMMARY_KEY, type ProofRecord, type ProofStore, type ProofSummary } from './contract';
+import { assertRecord, summaryOf } from './service';
 
 export class ForgeProofStore implements ProofStore {
   async readState(): Promise<ProofRecord | undefined> {

@@ -1,5 +1,5 @@
 // Run through real @forge/bridge invocations in installed Jira. Never run with mocks and call it live.
-import type { AllocationRequest, AllocationResult, ProofApi, Snapshot } from '../../src/contract.ts';
+import type { AllocationRequest, AllocationResult, ProofApi, Snapshot } from '../../src/contract';
 
 export interface LiveClient {
   metadata: ProofApi['phase00.metadata'];

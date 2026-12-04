@@ -1,5 +1,5 @@
 import api, { getAppContext, route } from '@forge/api';
-import type { Authorization } from './contract.ts';
+import type { Authorization } from './contract';
 
 const issueKey = /^[A-Z][A-Z0-9_]{1,31}-[1-9][0-9]{0,9}$/;
 

@@ -9,7 +9,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/unit/*.test.ts",
+    "test": "node --import ./scripts/test-typescript.mjs --experimental-strip-types --test tests/unit/*.test.ts",
     "verify": "npm run typecheck && npm test"
   },
   "dependencies": {
