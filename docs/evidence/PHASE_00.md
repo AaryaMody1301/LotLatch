@@ -1,139 +1,125 @@
-# Phase 00 report — BLOCKED
+# Phase 00 report — PASS
 
-Date: **3 December 2026, Asia/Kolkata**. Work is within the prompt's 2–3 December proof window. The researched competition deadline remains 23 December, 01:30 IST; it was not used to infer completed work. Dependent roadmap dates remain conditional on access recovery.
+Completed **4 December 2026, IST**. Actual execution spanned 3–4 December after a Cloud connection interruption; the original 2–3 December target slipped. **Phase 01 is NOT STARTED.**
 
 ## Outcome
 
-All currently unblocked Phase 00 local preparation is preserved, and **real Forge CLI authentication and the matching signed-in browser identity are verified**. Authenticated Developer Space discovery returns `[]`; its prepared LotLatch creation form awaits specific consent to the actual usage-charge responsibility notice. Jira's official Free flow reached signed-in onboarding, but final redirect/site access returns HTTP 503. No registered Forge app, deployment, installation, live asUser issue read, live source-access denial or real Custom Entity transaction proof exists. Phase 00 exit is **BLOCKED**, and Phase 01 is **NOT STARTED**. Local tests are explicitly mocked. No next-phase prompt is supplied.
+LotLatch is genuinely registered, deployed to Forge development and installed on the owned Jira Free site. Both native modules render. Real asUser reads, conditional Custom Entity Store operations, concurrent quantity requests, UUID replay/conflict checks and actual browser connection recovery passed. This is a bounded development feasibility fixture; the product evaluator, approval/restoration workflow and production release remain future work.
 
-The attached phase prompt was executed as the authorized Phase 00 work specification. Research findings, historical tool claims, embedded examples and later-phase instructions were treated as context rather than proof or authorization to advance. The separate uploaded AGENTS.md and PHASE_00.md were byte-identical to their archive copies.
-
-## Provenance and actual targets
-
-- Archive: `LotLatch_Research_Package.zip`, SHA-256 `5ca2a9df6de9529890b7b1a1cd297c196030ef7dcd14eae56c3c243fd79ece00`. Paths and member types were checked before extraction; no unrelated work was overwritten.
-- Read before edits: AGENTS, README, status, requirements, architecture, data model, tooling, cost, roadmap, security threat model, rules, decisions, technical feasibility and the complete Phase 00 prompt. The official Forge builder instructions and applicable Cloud/browser guidance were read; no tutorial/connector app or unsafe upstream deployment wrapper was run.
-- `/workspace` was not a Git repository. It contained the supplied attachments and no application checkout, manifest, lockfile, history, CI or prior live evidence. The previous research tool prefix was absent.
-- Connected GitHub identity and CLI: **AaryaMody1301**. The only matching connected repository was [AaryaMody1301/LotLatch](https://github.com/AaryaMody1301/LotLatch), with reported admin/push permission. `git ls-remote` returned no refs; clone reported empty; open PR search returned none. The initial main baseline imports the research package. No existing application/branch/user edits were replaced.
-- Working path: `/workspace/work/LotLatch`. Branch: `phase/00-foundation`. Initial research commit: `5f905371074aa294213cb04d78bce03cb34d9596`.
-- **Tested proof implementation:** `7dbe986668763c763a016a5c15f5c5c74d758ef7`; its proof source, tests, package/lockfile and compiler settings remain unchanged. **Tested CLI proxy repair:** `c6b8437f2d535c2cb75afaf2341c4e6793218064`; Node syntax/version and real authentication/space-discovery calls verify the launcher change. Subsequent reporting edits do not change either implementation.
-- Forge identity: **verified as Aarya Mody**, with login and whoami exit 0 after the user's account-email correction. Public evidence excludes email/account-ID/token values. User-authorized Developer Console access separately verifies the same browser account. Authenticated Space discovery returns **[]**; LotLatch is a prepared name, not a created Space/ID. App ID/version, usable owned Jira Free target, installation and actual usage/payment state remain unestablished. Only `development` is intended; no production action occurred.
-- Jira target: user reported no existing site and authorized browser setup. The official Free pricing/signup flow supplied a hostname for that account and reached synthetic LotLatch Phase 0 onboarding. The final identity redirect and the generated site's root both return an upstream connection error (HTTP 503). The hostname is retained in the live setup context; public evidence omits account-derived signup URLs and orchestration identifiers. Usable provisioning, site ownership and actual Free entitlement have not passed.
-- Remote branch/PR evidence is recorded below from actual successful publication. No deployment URL is claimed.
-
-## Completed work and files
-
-The research baseline (43 supplied files) is preserved. Phase 00 adds `.gitignore`, `scripts/forge.mjs`, and `proof/phase00/`: locked package, TypeScript configuration, development-only authorization, typed conditional CES adapter, bounded isolated service, native proof UI, module/entity/scope fragment, nine local tests, installed-Jira test driver and a secure continuation runbook. The fragment is deliberately **not** a root manifest; it has no app ID. Official `forge create` must register the app before integration.
-
-The fixture uses one fixed synthetic authority key plus one summary, cap 100, at most four journal events/4 KiB. It checks server-configured operator identity, trusted DEVELOPMENT context, current parent/source asUser reads and Edit Issues. Each write compares the typed integer revision and updates state/summary together. Replays require current authorization; the semantic digest excludes retry/revision metadata. There is no ordinary get-then-set write, asApp fallback, Jira write scope, external service, reset/delete route, background job or public endpoint.
-
-Updated documents: README, CHANGELOG, ARCHITECTURE, DATA_MODEL, TOOLING_AND_SKILLS, COST_BUDGET, IMPLEMENTATION_ROADMAP, DECISIONS, PHASE_STATUS and this evidence report. The source-digest evaluator, project/installation registries, approval/restoration workflow and product UX are later-phase work and have not been implemented.
-
-## Commands and observed outcomes
-
-Commands used safe argument lists or fixed shell arguments. The launcher uses `shell: false`, a verified executable and task-local supported XDG paths; it never substitutes HOME or puts credentials in arguments. Forge attribution was applied to agent-run commands. Npm used `/workspace/work/npm-cache` because its default home cache was not writable.
-
-| Command / check | Actual outcome |
+| Gate | Actual result |
 |---|---|
-| `git -C /workspace status --short --branch` | Exit 128: not a Git repository. No checkout assumed |
-| GitHub profile / matching installed-repository search / open PR search | Verified identity, one matching empty repository and reported write/admin access; no open PRs |
-| `git ls-remote https://github.com/AaryaMody1301/LotLatch.git` and clone | Exit 0, no refs; clone warning: empty repository |
-| `node --version`, `npm --version` | v24.22.3, 11.19.1; existing installations reused |
-| `git --version`, `gh --version`, `python3 --version` | 2.56.1, 2.46.0, Python 3.12.14 |
-| `gh auth status` | Exit 0, active AaryaMody1301 account; token value not exposed |
-| Forge executable/prefix inventory | No installed executable or old research prefix available. No duplicate installation made |
-| `npm ... view @forge/cli version engines dist.integrity dist.tarball --json` | Current version 16.0.0; existing Node satisfies current supported engines; npm integrity metadata available |
-| `npm ... install --prefix /workspace/work/tooling/forge-cli --save-exact @forge/cli@16.0.0 --no-audit --no-fund` | Exit 0, installed the missing free CLI once. Transitive deprecation warnings observed |
-| `forge --version`, general/login/create/deploy/install/variables/storage help | Exit 0; 16.0.0. Current token-via-stdin/interactive login and target flags checked |
-| `forge settings set usage-analytics false` | Exit 0, successful |
-| Initial `forge whoami` | Exit 1: **Not logged in** |
-| Initial `forge developer-spaces list --json` | Exit 1: **Not logged in**. No space chosen |
-| Credential environment presence (names only) | FORGE_EMAIL and FORGE_API_TOKEN absent. No unrelated credential stores inspected |
-| Shared desktop secure-login preparation | Initial terminal launch could not resolve the CLI's Node shebang. Added the existing verified Node bin directory to that terminal command's PATH; official interactive email prompt reached. The user entered the account email before the subsequent attempt below |
-| Early user-authorized hidden-prompt attempts | CLI displayed a generic credentials error. Later inspection showed its user lookup also converts transport failures into that message, so those initial results did not prove a token invalid |
-| Default Node fetch to api.atlassian.com/graphql, no credentials | Failed with ECONNREFUSED; direct transport was not usable |
-| Node 24 configured-proxy fetch and the CLI's GraphQL library, no credentials | HTTP 200 transport responses using NODE_USE_ENV_PROXY=1 and inherited proxy/CA configuration. These are connectivity checks, not authenticated app proof |
-| CLI launcher proxy repair | Sets NODE_USE_ENV_PROXY=1 only when a host proxy exists and no explicit flag is set; preserves proxy/CA bindings and TLS verification. node --check passes; CLI --version returns 16.0.0 |
-| Official --read-token --non-interactive attempt with the earlier email | A temporary pass-through diagnostic emitted only HTTP status and fixed categories; recorded HTTP 401. No verbose auth logs or raw credential headers were emitted |
-| Official login after the user's email correction | Exit 0: Logged in as Aarya Mody. Token arrived through hidden stdin and the documented CLI stdin option; no token in shell arguments/project files |
-| Current `forge whoami` | **Exit 0, Aarya Mody**. Saved CLI identity verified separately from the login success message |
-| Current `forge developer-spaces list --json` | **Exit 0, []**. No accessible Developer Space for this account |
-| Current developer-spaces/site help | CLI 16.0.0 exposes only developer-space list and demo-site provision. General space docs mention CLI creation, but no such command is available in installed help. No undocumented command, personal fallback or demo provision was used |
-| Public curl checks | npm registry HTTP 200; GitHub repo HTTP 200; Atlassian API root HTTP 301. These prove public connectivity only |
-| Official Forge skills source clone | Verified commit d3dfd7c428d85c4f899d5262ccec739a8e13a86e. Source saved/read; plugin activation/MCP not inferred |
-| Current tool/plugin inventory | No callable Forge/ADS MCP or Context7 tools. Available uninstalled Atlassian connector found; no unnecessary installation requested |
-| Initial developer-console browser navigation | Automatic approval review rejected the origin for lack of explicit website-use authorization; no bypass attempted. This historical blocker was later resolved by the user's explicit Atlassian browser-setup authorization |
-| Authorized browser sign-in / identity | User completed sign-in securely and returned control. Console avatar verifies Aarya Mody with the same account email as the authenticated CLI; no credentials entered/read by browser automation |
-| Developer Space preparation | Supported console form filled with LotLatch; Create is enabled but not clicked. Actual notice makes the administrator responsible for applicable usage charges; specific confirmation requested at that action |
-| Jira Free pricing/signup | Pricing shows Free forever for ten users at $0; signup says no credit card needed. Used edition=free flow, reused existing SSO, synthetic LotLatch Phase 0 workspace and default flow statuses; skipped invitations. No separate new agreement control was shown/clicked and no paid trial/card selected |
-| Jira final navigation | Final identity redirect reports upstream connect error or disconnect/reset before headers, remote connection failure. One reload has the same result; target-site root also fails. Browser issue reports record HTTP 503. This is a connection failure, not evidence of bot detection or verified usable provisioning |
-| `curl --silent --show-error --head --max-time 30` to signup-generated Jira origin | Exit 0 transport command; final HTTP **503**, not an application success. Initial proxy CONNECT 200 does not change that result |
-| Managed environment status / retained diagnostics | Running/connected, unrestricted network policy enforced, no current failure; no retained diagnostic records. This does not establish the cause of the Jira connection failure; no proxy, CA, TLS or network policy was changed |
-| `npm ci --ignore-scripts --cache /workspace/work/npm-cache --no-audit --no-fund` in proof package | Exit 0, lockfile reproduced; dependency integrity hashes present. Optional scripts skipped; upstream React peer warnings recorded |
-| `npm run verify` in proof package | Exit 0: TypeScript including SDK/native UI calls passes; **9/9 local tests pass** |
-| `node --check scripts/forge.mjs`, Git diff whitespace checks | Exit 0 |
-| Limited project-only credential-pattern scan | No matches in candidate project files; not a full scanner/security proof |
-| `npm audit --omit=dev --json` before editor fix | 8 high, 2 moderate, 0 critical; high count includes one underlying editor XSS advisory propagated to dependent packages |
-| Patched prosemirror-view override + subsequent audit | 0 high/critical, 2 moderate (`glob`, `minimatch`) |
-| Non-force `npm audit fix --ignore-scripts --no-fund` | Exit 1: two moderate findings remain. No forced Forge downgrade used |
-| `node scripts/forge.mjs lint` at repository root | Exit 1: **manifest-file-required**. No registered manifest available, so lint is not passed |
-| `forge create`, development deploy/install, runtime variables, real Jira invocations | **NOT RUN**: Space creation consent/ID and usable owned Free-site verification are missing. CLI and browser identity are already verified. No fake app ID/installation proof |
+| Environment/repository/tools and secure identity | PASS; real empty repository inspected; existing tools/login reused |
+| Developer Space and official registration | PASS; explicit consent, official template, real generated identity preserved |
+| Owned Jira Free target | PASS; administration shows Free with one user |
+| Local verification | PASS; strict TypeScript, 9/9 local model tests and Forge lint |
+| Real deployment/installation | PASS; development 2.1.0, installation Up-to-date, indexes ACTIVE |
+| Both native modules / asUser access | PASS; real issue context and project page; current-user issue/project reads plus Edit Issues |
+| Concurrent allocation and deduplication | PASS; one 60 accepted/one denied against 100; stored total 60/revision 1/one event/matching summary |
+| Actual conditional predicates | PASS; current integer revision accepted; stale revision and notExists rejected with HTTP 400 / CONDITIONAL_CHECK_FAILED |
+| Real browser recovery | PASS, scoped; Offline caused a bridge failure; one same-UUID retry after reconnection returned REPLAY with unchanged storage |
+| Negative source | PASS, limited; known-missing key returns 404/UNKNOWN; genuine permission revocation is not established |
+| Actual usage/payment observations | PASS, with watch item; $0 displayed charges/forecast/next bill, no payment method, delayed/rounded meters and January warning recorded |
 
-## Local versus real evidence
+Live captures were read from the installed app, separately from local tests:
 
-The nine tests cover concurrent creation, two revision-zero 60-unit proposals against 100, immutable replay, conflicting UUID, duplicate lot, lost acknowledgement, revoked source before reads, permission loss during uncertain commit, fail-closed storage errors, target rebinding/corrupt totals and invalid Unicode/quantity/actor input. Some tests combine related assertions. Their CAS store is an **in-memory model**, not a Forge emulator or deployed CES test.
+- [Initial live proof, 2.0.0](phase00-live-2.0.0.json): **06:28:47 UTC / 11:58:47 IST**, 4 December.
+- [Conditional controls and real recovery, 2.1.0](phase00-recovery-2.1.0.json): **06:46:41 UTC / 12:16:41 IST**, 4 December.
+- [Scaffold provenance](PHASE_00_SCAFFOLD.md), [cost observation](phase00-cost-2026-12-04.json), [audit summary](phase00-audit-2026-12-04.json).
 
-Installed @forge/kvs 2.1.3 typings confirm `transact().set(key, value, {entityName, conditions})`, `FilterConditions.equalTo(number)` and `notExists()`. The adapter commits distinct authority/summary keys together. Official docs describe entity get as strictly consistent and query as eventual; only get is used. These facts do **not** prove deployed conditional creation or update behavior. No unknown SDK error code was invented to manufacture a test pass.
+## Coordinates and tested commits
 
-The live driver is prepared but **not run**. It will call two independent creation/allocation resolvers in parallel and inspect stored authority/summary after the race, identical UUID retries, conflicting duplicate payload and duplicate lot. It retains UUIDs for one bridge-failure retry and exposes a read-only persisted-proof inspection. Existing used fixtures halt rather than silently reset. A zero observed retry count cannot establish real interrupted-response recovery.
+| Coordinate | Verified value |
+|---|---|
+| Repository / branch | https://github.com/AaryaMody1301/LotLatch / phase/00-foundation |
+| Review | [Draft PR #1](https://github.com/AaryaMody1301/LotLatch/pull/1); no merge/force push |
+| Research baseline | 5f905371074aa294213cb04d78bce03cb34d9596 |
+| Developer Space | LotLatch — 0d072640-c92c-4258-9851-c5083d276046 |
+| Generated app | ari:cloud:ecosystem::app/400d2e6b-d33d-46a2-8864-6c7850abfd2a |
+| Environment | DEVELOPMENT — f0bc6d98-81ad-4fe2-9087-cc6077114f9d |
+| Installed target | aaryamody0113.atlassian.net, Jira Free, one user |
+| Installation | dd2cf62c-3216-4429-9a64-c98c585aad80; development, major 2, Up-to-date |
+| Synthetic project/issue | My Kanban Space (KAN), KAN-1; parent and source share this issue for the narrow proof |
+| Negative lookup | KAN-999999, known missing |
+| Initial deployed/tested source | f7020b26edbfe3a16e4dd2677e8619463fc49f9b — 2.0.0 |
+| Latest deployed/tested source | 0d83111083a3bace218144fa92d1495137975879 — 2.1.0 |
 
-Real issue reading, rendered native modules, source-denial behavior and Jira-site access are absent. A planned 403/404 check distinguishes unavailable-source handling from a genuine permission-revoke test: a missing issue cannot establish revocation. Jira Free permission/issue-security restrictions must be verified at the chosen site; no plan limitation was bypassed by enabling a trial.
+Runtime source, manifest and locked dependencies match these commits; subsequent reporting edits are documentation only. Account email/ID, credential values, billing-account identifiers and private logs are excluded from public artifacts.
 
-## Security, dependency and cost findings
+Live project page: https://aaryamody0113.atlassian.net/jira/software/projects/KAN/apps/400d2e6b-d33d-46a2-8864-6c7850abfd2a/f0bc6d98-81ad-4fe2-9087-cc6077114f9d
 
-Authentication follow-up: the user authorized token testing and later corrected the account email. Initial generic errors could also represent connection failures: the installed CLI catches any failed user lookup and converts it to the same message. A credential-free transport test established the Node proxy defect. After the launcher repair, a fixed-status diagnostic recorded HTTP 401 with the mismatched account. **The same latest token succeeded with the corrected user-confirmed email**, and current whoami exits 0. Earlier conclusions about token rejection are superseded by these narrower, verified facts.
+## Provenance, scope and files
 
-Credentials were entered only through hidden input and the official stdin flow, without token values in shell commands, source, public evidence or verbose logs. The temporary diagnostic passed requests unchanged and printed only status/fixed categories; it was outside the project and is not loaded persistently. Existing proxy/CA bindings and TLS verification were preserved. No random credentials were guessed. Future secrets belong in supported hidden input or environment secret settings, never ordinary chat.
+Archive SHA-256: `5ca2a9df6de9529890b7b1a1cd297c196030ef7dcd14eae56c3c243fd79ece00`. Member paths/types were checked before extraction. Standalone AGENTS.md and PHASE_00.md matched the archive. Required README/status/requirements/architecture/data/tooling/cost/roadmap documents were read before edits, alongside security, rules, decisions, feasibility and the complete active prompt.
 
-Developer Space discovery now works but returns empty. The installed CLI help has no create-space command. After the user's explicit browser authorization and secure sign-in, the supported console form was prepared as LotLatch. Its actual notice states: “You will be the administrator of this new developer space and be responsible for any applicable usage charges.” Create remains unsubmitted pending specific informed confirmation. No space, billing account, payment method or paid enrollment was created.
+The package supplied context and the user-authorized Phase 00 workflow. Historical claims, examples and later-phase prompts were not proof of an existing app or authorization to implement later phases. `/workspace` was not initially a checkout. Connected GitHub identity AaryaMody1301 and the sole matching repository were verified; refs/history/PRs were initially empty. No unrelated work was overwritten.
 
-Jira's official pricing page showed Free forever for ten users at $0; the signup said no credit card was needed. Reusing the existing signed-in account returned a confirmation/onboarding flow with edition=free without a separate new terms control being shown or clicked. Software-development/continuous-flow defaults and the synthetic name LotLatch Phase 0 were entered; invitations were skipped. The final identity redirect and generated site root return HTTP 503 from the connection path, also observed by terminal. There is no evidence of a bot denial, a completed usable site or its actual subscription plan. No repeat signup, Standard/Premium trial or demo provisioning was used.
+Official Forge builder source was read at upstream commit `d3dfd7c428d85c4f899d5262ccec739a8e13a86e`, with relevant setup/native UI/backend/storage/release references. The unsafe Python deployment wrapper was never run. Saved source, enabled skill, callable MCP, installed CLI, authentication and live app remain separate facts in TOOLING_AND_SKILLS.md.
 
-- No passwords/tokens requested in ordinary chat, credentials committed, arbitrary fetch destinations, raw issue bodies logged, paid services enabled or upstream deployment helper executed. The proof stores only synthetic IDs/receipt metadata, not issue descriptions.
-- Dependencies are exact in package/lockfile. ProseMirror [GHSA-c8x8-7fp4-3x9w](https://github.com/advisories/GHSA-c8x8-7fp4-3x9w) is addressed with 1.42.3. The override still needs native Jira/runtime verification.
-- Two moderate SDK-tooling findings remain: [glob](https://github.com/advisories/GHSA-qxr8-q827-836c), [minimatch amplification](https://github.com/advisories/GHSA-g3hv-75wg-m249) and its [escape advisory](https://github.com/advisories/GHSA-c859-jr93-m5j4). The fixture accepts no untrusted glob patterns. Upstream incompatible peer-range/deprecation warnings remain; a successful install/type check is not full UI compatibility proof. The CLI tree and optional security scanners were not audited/run.
-- Official Forge prices/allowances were reopened on 3 December: 200,000 GB-seconds Functions; 0.1 GB KVS reads; 0.1 GB writes; 1 GB logs monthly. No-card status is not a hard ₹0 cap. Account consumption, invoice/debt/payment state and actual Jira Free entitlement are unknown.
-- No added purchase, billing enrollment, card, subscription, paid AI, external hosting/database, Rovo or 90-day demo site was enabled. No app runtime was invoked. This preserves the **₹0 additional-purchase objective**, without claiming a verified zero account bill or permanent free infrastructure.
+Completed files: real root manifest, package/lockfile, TypeScript config, guarded proof source, CES adapter, native UI, local/live tests and safe CLI/test launchers. The isolated proof moved to root `src/` and `tests/`; its historical fragment/runbook remain in `proof/phase00/`. README, status, decisions, changelog, tooling, costs, architecture/data/feasibility and roadmap are updated. AGENTS.md's factual status paragraph now points to the verified outcome; its behavioral/security/phase rules are preserved. No full evaluator, source-description pinning, policy/installation registries, approval/restoration, product UX, CI foundation, production sharing or submission was implemented.
 
-## Blocked exit gates and exact recovery
+## Commands and actual outcomes
 
-| Required gate | Result | Recovery |
-|---|---|---|
-| Secure Forge CLI identity | **PASS** | Official login and whoami exit 0 as Aarya Mody. Reuse the protected CLI login; do not ask for another token |
-| Developer Space and owned Jira Free site | BLOCKED | Explicit browser authorization and matching identity are complete. Review the prepared Space's actual usage-charge notice; after creation verify its real ID. Recover the signup-generated Jira site's HTTP 503 failure, then verify ownership/Free plan. Do not repeat signup or ask for another hostname/account choice |
-| Official registration and lint | BLOCKED | Run current official forge create with verified space, preserving generated app ID and current scaffold. Merge proof fragment, reconcile dependencies and run root forge lint |
-| Real development deploy/install | BLOCKED | Deploy and install only on the verified owned Jira site; record app/version/environment/scopes and real CLI results |
-| Native Jira/asUser/denied-source proof | BLOCKED | Browser permission/sign-in are already complete. After site access, deployment and installation, open both modules, fetch chosen synthetic issue asUser and record actual denial limits |
-| Live typed CAS creation/race/dedup | BLOCKED | Run installed-Jira driver on fresh fixed fixture; inspect persisted totals/journal/summary. Record genuine transport recovery. Failure/uncertainty stays blocked |
-| Plan, usage/payment state | BLOCKED | Inspect actual plan, developer-space billing and usage after the first limited live slice. Stop rather than enroll in paid service |
+Forge used the existing executable through the argument-array `scripts/forge.mjs`, development targets, skill attribution and protected XDG state outside the repository. The inherited proxy/CA and TLS verification are preserved. Npm used `/workspace/work/npm-cache`.
 
-The verified CLI route/current paths are in [proof/phase00/README.md](../../proof/phase00/README.md). CLI and browser authentication are separately established; neither proves Jira-site access. The necessary user action is the prepared Space's actual usage-charge responsibility consent. Jira's HTTP 503 connection failure is a separate unresolved blocker, not a request for another token or repeat signup. After those gates clear, resume the existing official registration/live-proof workflow and do not advance to Phase 01 until PASS.
+| Command / action | Actual outcome |
+|---|---|
+| Repository/remote/history/PR inspection | Initially empty; imported research; preserved existing work and draft PR |
+| node / npm / forge version | 24.22.3 / 11.19.1 / 16.0.0; installations reused on 4 December |
+| Official hidden-input/stdin login; forge whoami | Exit 0 as Aarya Mody after account-email correction; saved identity reverified after startup |
+| forge developer-spaces list --json | Initially []; after real creation, exit 0 lists verified LotLatch Space/ID |
+| Official forge create, jira-issue-panel-ui-kit, verified Space, --skip-dependencies --accept-terms --non-interactive | Prior server failure; 4 December retry exits 0 and creates real app/environments. Exact terms flag had explicit user approval |
+| npm install --package-lock-only --ignore-scripts | Exit 0; reused installed SDK tree/reconciled root metadata; upstream React peer warnings remain |
+| npm run verify | Exit 0; strict TypeScript and 9/9 local model/security tests at latest source commit |
+| forge lint | Exit 0, No issues found, on registered root; also passes during successful deployments |
+| First development deploy | Exit 1: tsconfig noEmit prevented bundler output; no deployment claimed for this attempt |
+| Corrected TypeScript config/imports and native Node test resolver | Tests pass without new dependencies. Type check uses --noEmit; Forge can emit/bundle extensionless imports |
+| Five forge variables set commands, development, non-interactive | Exit 0; enabled flag, verified operator, synthetic parent/source and negative keys; no secret/production variable |
+| forge deploy -e development --non-interactive | Exit 0 for 2.0.0 and 2.1.0; packaging/upload/platform validation/deployment completed |
+| forge storage entities indexes list -e development | Exit 0; both revision and default key indexes ACTIVE |
+| forge install --site aaryamody0113.atlassian.net --product jira -e development --confirm-scopes --non-interactive | Exit 0; displayed scopes storage:app and read:jira-work |
+| forge install list | Exit 0; real target/installation/development/major 2, Up-to-date |
+| forge deploy list -e development | Exit 1, unsupported option; inspected help. Correct deploy list --json exits 0 with successful deployment metadata |
+| Native initial test driver | Real creation, parallel proposals, replay/conflict/duplicate checks and strict persisted authority/summary assertions pass |
+| Native condition/recovery driver | Current revision succeeds; stale/notExists return actual provider failures. Real Offline/online retry preserves exact UUID/receipt and stored state |
+| npm audit --omit=dev --json, 4 December | Exit 1; 0 high/critical, 7 moderate package findings; no advertised fix |
+| Project-only credential-pattern scan / git diff --check / evidence links | Exit 0; 67 project files, no token/private-key pattern matches; no missing local evidence links or whitespace errors. Credential-store metadata verifies directory 0700/file 0600 without reading content. This limited scan is not a full security audit |
 
-**Exit: BLOCKED. Phase 01 remains NOT STARTED.** No production release, merge, competition submission or next-phase handoff is authorized by this report.
+## Live test interpretation and limits
 
-## Official platform sources used
+The fixture is cap 100, one fixed authority and summary, at most four events/4 KiB. Writes use one conditional transaction with distinct keys. Reads use strict entity gets, rereading authority around summary to detect intervening changes.
 
-- [Forge setup / secure scoped-token login](https://developer.atlassian.com/platform/forge/getting-started/) and [current login command](https://developer.atlassian.com/platform/forge/cli-reference/login/).
-- [CLI create](https://developer.atlassian.com/platform/forge/cli-reference/create/), [deploy](https://developer.atlassian.com/platform/forge/cli-reference/deploy/), [install](https://developer.atlassian.com/platform/forge/cli-reference/install/); matching installed help inspected.
-- [Official Jira UI Kit template tutorial](https://developer.atlassian.com/platform/forge/build-a-hello-world-app-in-jira/), [issue context](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-issue-context/), [project page](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-project-page/).
-- [Conditional entity transactions](https://developer.atlassian.com/platform/forge/storage-reference/entities-transactions/), [entity definition](https://developer.atlassian.com/platform/forge/storage-reference/entities-manifest/), [entity API](https://developer.atlassian.com/platform/forge/storage-reference/entities-api/).
-- [Jira Get issue](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-issueIdOrKey-get), [my permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-permissions/#api-rest-api-3-mypermissions-get): current classic read:jira-work scope verified for both, plus storage:app for CES.
-- [asUser requestJira](https://developer.atlassian.com/platform/forge/apis-reference/fetch-api-product.requestjira/), [trusted resolver context](https://developer.atlassian.com/platform/forge/app-context-security/), [getAppContext](https://developer.atlassian.com/platform/forge/runtime-reference/app-context-api/), [bridge invoke](https://developer.atlassian.com/platform/forge/apis-reference/ui-api-bridge/invoke/), [shared responsibility](https://developer.atlassian.com/platform/forge/shared-responsibility-model/).
-- [Current pricing](https://developer.atlassian.com/platform/forge/forge-platform-pricing/), [Developer Space billing](https://developer.atlassian.com/platform/forge/developer-space/billing-for-developer-spaces/), [Jira Free permission limits](https://support.atlassian.com/jira-cloud-administration/docs/permissions-and-issue-level-security-in-free-plans/).
-- [Create a Developer Space](https://developer.atlassian.com/platform/forge/developer-space/create-developer-space/), reopened after authenticated CLI discovery returned empty; installed CLI help was checked rather than assuming an undocumented creation command.
-- [Official Forge builder SKILL.md](https://github.com/atlassian/forge-skills/blob/d3dfd7c428d85c4f899d5262ccec739a8e13a86e/skills/forge-app-builder/SKILL.md), read with relevant create/setup/UI/backend/storage/release references. This is used source guidance, not proof that its ChatGPT plugin is active.
+The initial race returned CAPACITY_EXCEEDED and ACCEPTED, both on attempt 1. It does not establish both writes contended at storage. Additional current-revision and stale/notExists controls directly exercise the deployed predicates using the identical saved value. Both invalid conditions returned **CONDITIONAL_CHECK_FAILED**, HTTP 400, with full persisted state equal before/after. No reset/new allocation was requested.
 
-## Remote publication
+Winner UUID `e88f0bd1-6949-4639-8843-568965bdf739`, lot RACE-B, quantity 60: identical UUIDs with differing expectedRevision metadata return REPLAY; quantity 61 conflicts; a new UUID for the same lot returns ALREADY_ALLOCATED. Total 60, revision 1, one event and matching summary survive all checks.
 
-`git push origin main` succeeded, creating the initial research baseline branch at `5f905371074aa294213cb04d78bce03cb34d9596`. `git push --set-upstream origin phase/00-foundation` succeeded with tested implementation `7dbe986668763c763a016a5c15f5c5c74d758ef7`.
+Backend authorization requires DEVELOPMENT, enabled server flag, configured operator from trusted resolver context, fresh parent/source asUser reads and Edit Issues. There is no Jira asApp fallback, browser actor authority, Jira write scope, source-body logging, external backend, public endpoint, reset or polling. The deployed proof reads issue/project metadata; product source-description digest enforcement is later work.
 
-[Draft PR #1](https://github.com/AaryaMody1301/LotLatch/pull/1) was created successfully and verified open, draft and unmerged. Its base is the research baseline; tested proof commit is [7dbe986](https://github.com/AaryaMody1301/LotLatch/commit/7dbe986668763c763a016a5c15f5c5c74d758ef7), and the later CLI proxy repair is c6b8437f2d535c2cb75afaf2341c4e6793218064. The PR head identifies subsequent report/status revisions. No force push, merge or production release was performed.
+For real recovery, Chromium's tab-scoped Network Offline control caused a failed request and an observed bridge failure. After restoring No throttling, one exact original UUID/lot/quantity retry returned the historical receipt and unchanged strict stored reads. An earlier online control correctly reported transport loss NOT observed. This proves offline/reconnect replay of an already acknowledged operation. **Dropped original post-commit acknowledgement is locally modeled, not claimed as live.**
+
+The negative key returned 404/UNKNOWN. A known-missing source is not a revoked-permission test. One-account Jira Free and its permission/issue-security limitations prevent enterprise separation/revocation claims. Local tests simulate revocation before reads and permission loss during uncertain commit; later security phases retain those gaps.
+
+## Security and cost findings
+
+Credentials used official hidden input/stdin and protected CLI storage, not source/arguments/evidence/verbose logs. Initial generic login errors had masked a Node proxy defect; later HTTP 401 used a mismatched account email. The same latest authorized token succeeded after the user's correction. Current identity and approvals persist; no new token/consent is needed.
+
+ProseMirror 1.42.3 addresses the earlier high XSS advisory. Current audit reports seven moderate package findings propagated from glob/minimatch and three advisories, with no advertised fix; no forced SDK downgrade was applied. The fixture accepts no untrusted glob patterns. Native rendering is now verified, while peer warnings and wider security coverage remain limits. CLI-tree audit, Gitleaks and Semgrep were not run.
+
+Jira is **Free, one user**. Forge app/Space show **$0 extra charges/$0 forecast**, Dec 1–4. The app grid displays **7.717 GB-seconds of 200,000 included**; KVS read/write and log values display rounded 0 GB. Writes did occur: rounded zeros are not zero-operation evidence. Meters may lag by one hour; new-app forecasts may be incomplete.
+
+Forge billing lists the consumption-based **Standard** hosting subscription, monthly, **USD 0.00 next bill on 1 January 2027**. Payment methods explicitly says none; invoices says No tax invoices yet. This does not establish a final invoice or global account balance. No card, credits, paid AI, external hosting/database, Rovo/demo site or paid Jira upgrade was added. Space/app registration used explicit usage-billing consent. Current additional purchases are ₹0; card absence is not a hard spending cap.
+
+**Billing continuity watch:** the account warns payment details are needed before 1 January or hosting may be deactivated. Specific official Developer Space policy says within-free apps with no outstanding balance need no payment method and face no enforcement. Preserve both observations; recheck before January/judge access and never add a card automatically. Current proof remains within observed free allowances; permanent availability is not promised.
+
+## Publication and handoff
+
+Reporting commit `14bb9509b8b49f000c89eb61351cf7b29d5a1ae7` was preserved when direct Git returned HTTP 503 on 3 December. A connected GitHub tree was prepared, but no API commit/ref publication occurred. On 4 December connectivity/Git access recovered; normal non-forced branch publication is used. Draft PR #1 identifies the final report revision. No merge, production deployment or submission occurred.
+
+**Exit: PASS for Phase 00 development feasibility.** No current sign-in/consent/target blocker remains. Billing continuity, genuine revocation, original-commit acknowledgement loss, full product invariants and fresh judge installation retain the limits above. The complete actual Phase 01 prompt is a handoff only; Phase 01 was not executed.
+
+## Official references
+
+- [Setup/authentication](https://developer.atlassian.com/platform/forge/getting-started/), [CLI](https://developer.atlassian.com/platform/forge/cli-reference/), [shared responsibility](https://developer.atlassian.com/platform/forge/shared-responsibility-model/).
+- [Issue context](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-issue-context/), [project page](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-project-page/), [trusted context](https://developer.atlassian.com/platform/forge/app-context-security/).
+- [Transactions](https://developer.atlassian.com/platform/forge/storage-reference/entities-transactions/), [strict entity API](https://developer.atlassian.com/platform/forge/storage-reference/entities-api/), [error handling](https://developer.atlassian.com/platform/forge/storage-reference/entities-errorhandling/); installed SDK inspected and provider code observed live.
+- [Pricing](https://developer.atlassian.com/platform/forge/forge-platform-pricing/), [billing without a payment method](https://developer.atlassian.com/platform/forge/developer-space/billing-for-developer-spaces/), [Free permissions](https://support.atlassian.com/jira-cloud-administration/docs/permissions-and-issue-level-security-in-free-plans/).
+- [Applied Forge builder SKILL.md](https://github.com/atlassian/forge-skills/blob/d3dfd7c428d85c4f899d5262ccec739a8e13a86e/skills/forge-app-builder/SKILL.md); source guidance, not an active MCP/plugin claim.

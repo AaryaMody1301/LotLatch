@@ -4,7 +4,7 @@
 
 Build LotLatch: **Keep temporary exceptions temporary.** It is a Jira-native register that evaluates whether an authorized temporary manufacturing deviation still permits allocating a proposed lot. The app combines a bounded unit allowance, a UTC validity interval, one part/site scope, a pinned Jira description digest, explicit human approval, and recorded restoration evidence.
 
-This repository package is a researched specification. **No application implementation, authenticated Forge deployment, installation, concurrent-transaction proof or Codegeist submission is complete.** Do not infer completion from the presence of these documents. The participant is Aarya, a solo India-based developer using AI assistance, with ₹0 additional spending.
+The supplied package began as a researched specification. **Execution update, 4 December 2026: Phase 00 real development deployment, installation, asUser access and conditional-storage proof have passed. The full product and Codegeist submission remain unfinished.** Verify current claims in `docs/PHASE_STATUS.md` and its evidence; never infer completion from documents alone. The participant is Aarya, a solo India-based developer using AI assistance, with ₹0 additional spending. The behavioral, security and phase boundaries below remain in force.
 
 The application allocates an approved allowance to proposed lots. It does not measure physical consumption, operate machinery, stop production, detect unreported usage, or certify compliance. A rejected allocation is not a claim that actual production did not occur. Preserve these distinctions in code, labels, documentation and video.
 

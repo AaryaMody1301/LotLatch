@@ -1,0 +1,60 @@
+{
+  "observedOnIST": "2026-12-04",
+  "period": "Dec 01 to Dec 04",
+  "appId": "400d2e6b-d33d-46a2-8864-6c7850abfd2a",
+  "jira": {
+    "plan": "Free",
+    "users": 1
+  },
+  "forge": {
+    "extraUsageChargesUSD": "0",
+    "forecastedChargesUSD": "0",
+    "hostingPlanLabel": "Standard",
+    "billingCycle": "Monthly",
+    "nextBillEstimateUSD": "0.00",
+    "nextBillDate": "2027-01-01"
+  },
+  "displayedResourceRows": [
+    {
+      "type": "Functions - compute",
+      "included": "200,000 GB-seconds",
+      "used": "7.717 GB-seconds",
+      "extraUsage": "0 GB-seconds",
+      "chargeUSD": "0"
+    },
+    {
+      "type": "Key-value store reads",
+      "included": "0.1 GB",
+      "used": "0 GB",
+      "extraUsage": "0 GB",
+      "chargeUSD": "0"
+    },
+    {
+      "type": "Key-value store writes",
+      "included": "0.1 GB",
+      "used": "0 GB",
+      "extraUsage": "0 GB",
+      "chargeUSD": "0"
+    },
+    {
+      "type": "Logs written",
+      "included": "1 GB",
+      "used": "0 GB",
+      "extraUsage": "0 GB",
+      "chargeUSD": "0"
+    }
+  ],
+  "paymentMethodsPresent": false,
+  "invoiceViewText": "No tax invoices yet",
+  "globalAccountBalanceVerified": false,
+  "observedWarning": "Payment method needed before Jan 1, 2027 for an upcoming bill, otherwise subscription will be deactivated",
+  "specificPolicyURL": "https://developer.atlassian.com/platform/forge/developer-space/billing-for-developer-spaces/",
+  "watch": "Account warning remains unresolved against specific policy allowing within-free usage with no outstanding balance and no payment method/enforcement; recheck before January/judge access",
+  "limits": [
+    "Up to one-hour meter delay",
+    "KVS/log display is rounded; actual writes occurred",
+    "Cost-estimator link contains projections, not raw measured usage",
+    "No final invoice or hard zero-spend cap is established",
+    "No payment method, paid Jira upgrade, credits, paid AI or demo site added"
+  ]
+}

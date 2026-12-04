@@ -1,6 +1,6 @@
 # LotLatch — Codegeist 2026 research and AI execution package
 
-**Research date:** 2 December 2026, Asia/Kolkata. **Execution update:** 3 December 2026. Forge CLI and matching browser identity are verified. Phase 00 remains **BLOCKED** on the prepared Developer Space's usage-charge consent, Jira site's HTTP 503 connection failure and real platform proof. Local proof preparation exists; no registered/deployed/installed app is claimed. See [Phase 00 evidence](docs/evidence/PHASE_00.md).
+**Research date:** 2 December 2026. **Execution update:** 4 December 2026, IST. **Phase 00 PASS:** real Forge development deployment/installation, Jira Free access, conditional transactions, deduplication and browser recovery verified. Current runtime is **2.1.0**; Phase 01 remains **NOT STARTED**. See the [full report](docs/evidence/PHASE_00.md) and [status](docs/PHASE_STATUS.md).
 
 **Product:** LotLatch  
 **Tagline:** Keep temporary exceptions temporary.  
@@ -8,7 +8,7 @@
 
 ## Decision
 
-Proceed to Phase 0 proof work. The primary category is Apps for Specialized Industries (manufacturing). The only planned optional bonus is Best Agents, using a read-only native Rovo agent. There is no promise of winning, enterprise validation or unconditional free hosting.
+Phase 0 development feasibility is proven. The current app is a guarded synthetic proof, while the full product workflow below remains planned. The primary category is Apps for Specialized Industries (manufacturing); read-only Rovo remains optional and unimplemented. No enterprise validation, winning outcome or unconditional free hosting is promised.
 
 Aarya's manufacturing-company analytics background is relevant domain context. No employer data, drawings, customer information or proprietary workflow is included.
 
@@ -39,7 +39,11 @@ The research notebook records explored options. The product requirements, archit
 
 The official deadline is **23 December 2026, 01:30 IST**. Our target is **20 December, 18:00 IST**, a 55.5-hour buffer. Judging ends **4 February 2027, 06:30 IST**; plan to keep the app available through the expected **15 February** announcement.
 
-The connected [AaryaMody1301/LotLatch repository](https://github.com/AaryaMody1301/LotLatch) was verified empty on 3 December, then used for the research baseline and `phase/00-foundation` proof preparation. The [isolated proof](proof/phase00/README.md) is not a registered application. Forge app identity, deployment, installation, live API/transaction proof, demo video and Devpost submission remain unestablished. Local tooling and mock tests do not make Phase 0 complete.
+The connected [repository](https://github.com/AaryaMody1301/LotLatch) was initially empty. Branch `phase/00-foundation` now contains the official registered app, real `manifest.yml`, root package/lockfile, `src/` proof and `tests/` harness. Development **2.1.0** is deployed and installed on the owned Jira Free site. Live evidence proves one concurrent 60-unit acceptance against 100, stored total 60/revision 1/one event, immutable replay, conflicting duplicates, actual stale/notExists rejection and one real offline/reconnect retry. [Draft PR #1](https://github.com/AaryaMody1301/LotLatch/pull/1) remains unmerged.
+
+From the repository root, `npm run verify` runs strict TypeScript and nine local model tests. The [current runbook](proof/phase00/README.md) documents the existing Forge CLI/login and live controls. The fixed fixture is already used; preserve it rather than reset it to repeat the creation race. Product evaluator, source pinning, approval/restoration, CI, production sharing, demo video and submission are future phases.
+
+Observed Forge charges/forecast/next estimate are $0, with no payment method. Meter lag/rounding and an unresolved January billing notice are recorded in [COST_BUDGET.md](docs/COST_BUDGET.md); recheck continuity before January/judge access. Phase 00 closed on 4 December after the connection interruption; subsequent target dates remain conditional.
 
 The package includes a proposed MIT license for original project code. Third-party components retain their own licenses. Final release evidence must identify the actual tested commit, app version and installation.
 

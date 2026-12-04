@@ -1,32 +1,31 @@
 # Tools, skills and environment readiness
 
-## Current execution audit — 3 December 2026
+## Current execution audit — 4 December 2026
 
-The selected Cloud workspace was inspected before edits. It contained attachments and no checkout; `/workspace` was not a Git repository. The sole connected matching repository, `AaryaMody1301/LotLatch`, was verified empty (no refs/commits/PRs/manifest/lockfile/CI), cloned without overwriting user work, and initialized with the attached research baseline. Work uses `phase/00-foundation`.
+The actual workspace/repository were inspected before edits. The sole matching connected repository was initially empty, cloned without replacing unrelated work and initialized with the research baseline. Phase 00 now has a real registered/deployed/installed development proof; source lives at the root. Phase 01 has not started.
 
-| Capability | Actual observation in this task |
+| Capability | Verified observation |
 |---|---|
-| Terminal/files/network | Command runner works. Default Node fetch to Atlassian failed ECONNREFUSED; the configured environment proxy reaches its GraphQL endpoint through Node and the CLI's GraphQL library. Launcher opts Node 24 into existing proxy settings without changing CA/TLS policy |
-| Node/npm | Existing Node 24.22.3 and npm 11.19.1 reused; current CLI engine requirements satisfied |
-| Git/GitHub | git 2.56.1, gh 2.46.0; authenticated CLI/connector identity AaryaMody1301; repository reports push/admin access; actual push/PR result recorded in phase evidence |
-| Python/media/browser binaries | Python 3.12.14, FFmpeg 7.1.5, Chromium 156.0.8078.79 installed; no media recording tested |
-| Forge CLI | Missing initially, including the old research prefix. Installed exact @forge/cli 16.0.0 once into `/workspace/work/tooling/forge-cli`; version/help passed, analytics disabled |
-| Forge authentication | VERIFIED: official login and whoami exit 0 as Aarya Mody after repairing Node proxy use and applying the user-confirmed account email. A prior HTTP 401 with the other email is historical, not a claim that the current token is invalid |
-| Secure CLI route | Hidden input and official --read-token --non-interactive flow verified. Credentials remain in the official protected CLI store outside the project; no token values in shell arguments, project files or public evidence. Existing proxy/CA/TLS settings preserved; no unrelated credential stores inspected |
-| Developer Space | Authenticated list returns []; CLI exposes only list. Signed-in console form prepared as LotLatch; Create assigns responsibility for applicable usage charges and awaits specific consent. No space created |
-| Forge skills source | Retrieved official upstream commit d3dfd7c428d85c4f899d5262ccec739a8e13a86e into `/workspace/work/forge-skills`; builder/setup references read. Unsafe deployment helper and tutorial/connector apps not run |
-| Enabled Forge plugin/skills | No Forge skill in the active cloud catalog. Previously saved private package's enablement unverified; local instruction source is a separate fact |
-| Forge/ADS documentation MCP and Context7 | No callable tools attached in the current inventory. Official web pages and installed SDK typings used; no MCP success claimed |
-| Atlassian connector | Directory search found an available, uninstalled plugin; it does not replace Forge registration/deployment. No duplicate/plugin installation requested |
-| Browser automation | An earlier origin-review denial was resolved by explicit user authorization for Atlassian browser setup. User completed secure sign-in; Developer Console account matches CLI. Free Jira signup reached onboarding, but final redirect/site access returns HTTP 503 after one reload; no bot block inferred |
-| Jira target | User has no existing site. Official Free pricing flow supplied a target hostname and synthetic LotLatch Phase 0 space name. No invitations/card/trial selected. Site access, ownership and actual plan remain unverified because of the connection failure; no repeat signup attempted |
-| Local proof | Locked SDKs installed; TypeScript and nine local CAS-model/security tests pass. Native UI code is type-checked, not rendered in Jira |
-| Forge app/manifest/lint | No registered identity or root manifest. `forge lint` exits 1 with manifest-file-required. A clearly labeled non-deployable fragment is preparation only |
-| Deployment, installation, live asUser/CES proof | Not run; Developer Space/app registration and owned Jira Free target missing. CLI authentication is now passed |
+| Terminal/files/network | Existing Cloud workspace reused after startup. Prior direct Node transport needed the host's configured proxy; launcher preserves proxy/CA/TLS bindings. The 3 December cross-service HTTP 503 failure cleared on 4 December; root cause is not asserted |
+| Node/npm | Existing 24.22.3 / 11.19.1 reused. New npm-version notices were not treated as a reason to install duplicates |
+| Git/GitHub | git 2.56.1 / gh 2.46.0, authenticated AaryaMody1301, matching owned repository and draft PR #1; normal non-forced publication |
+| Other installed tools | Python 3.12.14, FFmpeg 7.1.5, Chromium 156.0.8078.79 inventoried during execution; no media recording claimed |
+| Forge CLI | Missing initially; exact 16.0.0 installed once under /workspace/work/tooling/forge-cli. Reused version/help/analytics settings; no deployment wrapper |
+| Secure authentication | Official hidden input/stdin login and whoami pass as Aarya Mody, reverified on 4 December. Saved protected XDG credential store stays outside source; no secret arguments/raw headers/verbose auth logs |
+| Developer Space | Real LotLatch creation confirmed admin/billing-admin role. Current authenticated CLI list verifies ID 0d072640-c92c-4258-9851-c5083d276046 |
+| Forge builder source | Official source at d3dfd7c428d85c4f899d5262ccec739a8e13a86e, relevant setup/create/UI/backend/storage/release references read. Source is not proof of enabled plugin/skill |
+| Active Forge skill/MCP | No Forge skill in active catalog; saved private package activation unverified; no callable Forge/ADS docs MCP or Context7. Current official web docs/installed SDK declarations used |
+| Atlassian connector | Available uninstalled plugin was inspected; it does not replace Forge registration/deployment. No unnecessary installation |
+| Browser/native tools | Explicit Atlassian browser authorization and matching secure sign-in reused. Both native modules render in real Jira. Actual Chromium Offline/online bridge recovery observed; normal network setting restored |
+| Owned Jira target | Existing signup resumed, not repeated. Jira administration confirms Free/one user; synthetic KAN-1 created on sole test project; no invitations/trial/card |
+| Official app/scaffold | create exits 0; real app ID preserved, template/runtime inspected. Generated prerelease package/lock mismatch documented; reused exact stable proof dependencies |
+| TypeScript/build tooling | Root strict check, native Node model tests and Forge lint pass. Fixed noEmit bundling defect; standard extensionless imports plus scoped Node test resolver, no new dependency |
+| Real platform proof | Development 2.0.0/2.1.0 deployed; installation Up-to-date; indexes ACTIVE; live asUser/concurrency/conditional/replay/recovery captures saved |
+| Cost/payment | $0 displayed charges/forecast/next estimate, 7.717 displayed GB-seconds, no method/tax invoices. Lag/rounding and January warning versus free-threshold policy are documented |
 
-The initial app-package audit reported eight high and two moderate findings. A pinned `prosemirror-view` 1.42.3 override removes the high XSS advisory and its propagated package findings; the resulting audit has zero high/critical and two moderate findings (`glob`, `minimatch`). A non-force `npm audit fix` did not resolve the remaining findings. Do not downgrade current Forge packages to older major versions just to clear an audit. The affected pattern-matching packages are SDK tooling dependencies; no untrusted glob patterns are accepted by the fixture. Native UI/runtime verification remains pending, including the editor override. Upstream React 16 peer-range warnings remain alongside Forge's React 18 dependency; installation/type checking pass but this is not browser compatibility proof. Optional postinstall scripts were skipped on clean reinstall. The CLI dependency tree was not audited; Semgrep/Gitleaks and live security scans were not run. A limited project-only credential-pattern scan found no matches and is not a security certification.
+The initial audit's high ProseMirror XSS finding was addressed by pinning 1.42.3. The registered-root production audit on 4 December exits 1 with **0 high/critical and 7 moderate package findings**, propagated from glob/minimatch and three advisories; no fix is advertised. Do not force an SDK downgrade. No untrusted glob patterns are accepted by this fixture. Upstream React peer warnings remain; actual rendering of both native modules is now verified, rather than inferred from types. CLI-tree audit, Semgrep and Gitleaks were not run. The limited project token/private-key pattern scan is not a full security audit.
 
-See [Phase 00 evidence](evidence/PHASE_00.md) and [secure recovery instructions](../proof/phase00/README.md). No Phase 01 work has begun.
+See [Phase 00 evidence](evidence/PHASE_00.md), [scaffold provenance](evidence/PHASE_00_SCAFFOLD.md), [audit](evidence/phase00-audit-2026-12-04.json) and [current runbook](../proof/phase00/README.md). Historical observations below are not current claims of tool availability or deployment.
 
 ## Archived research observations
 

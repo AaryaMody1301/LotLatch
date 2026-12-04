@@ -1,0 +1,45 @@
+{
+  "status": "BRIDGE_RECOVERY_OBSERVED_REVIEW_REQUIRED",
+  "observedAtUtc": "2026-12-04T06:46:41.178Z",
+  "deployment": {
+    "appId": "400d2e6b-d33d-46a2-8864-6c7850abfd2a",
+    "appVersion": "2.1.0",
+    "environmentId": "f0bc6d98-81ad-4fe2-9087-cc6077114f9d",
+    "environmentType": "DEVELOPMENT"
+  },
+  "conditions": {
+    "status": "LIVE_CONDITIONS_OBSERVED_REVIEW_REQUIRED",
+    "currentRevision": 1,
+    "currentRevisionWriteAccepted": true,
+    "rejected": [
+      {"predicate": "NOT_EXISTS", "code": "CONDITIONAL_CHECK_FAILED", "httpStatus": 400},
+      {"predicate": "STALE_INTEGER_REVISION", "code": "CONDITIONAL_CHECK_FAILED", "httpStatus": 400}
+    ],
+    "persistedUnchanged": true
+  },
+  "observedBridgeRetries": 1,
+  "operationId": "e88f0bd1-6949-4639-8843-568965bdf739",
+  "replay": "REPLAY",
+  "persistedBefore": {
+    "revision": 1, "allocatedUnits": 60, "quantityLimit": 100,
+    "summary": {"revision": 1, "allocatedUnits": 60, "quantityLimit": 100},
+    "journal": [{
+      "operationId": "e88f0bd1-6949-4639-8843-568965bdf739",
+      "semanticDigest": "f641ad5f00b236de10a3a3e8a7a7c76de99c48e1547c85409b347ed6a16c4c7f",
+      "lot": "RACE-B", "quantity": 60, "revision": 1, "allocatedUnits": 60
+    }]
+  },
+  "persistedAfter": {
+    "revision": 1, "allocatedUnits": 60, "quantityLimit": 100,
+    "summary": {"revision": 1, "allocatedUnits": 60, "quantityLimit": 100},
+    "journal": [{
+      "operationId": "e88f0bd1-6949-4639-8843-568965bdf739",
+      "semanticDigest": "f641ad5f00b236de10a3a3e8a7a7c76de99c48e1547c85409b347ed6a16c4c7f",
+      "lot": "RACE-B", "quantity": 60, "revision": 1, "allocatedUnits": 60
+    }]
+  },
+  "limits": [
+    "Confirm the failure cause from independent browser evidence",
+    "This replays a previously acknowledged operation; loss of the original commit acknowledgement is not established"
+  ]
+}

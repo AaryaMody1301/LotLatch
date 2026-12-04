@@ -1,59 +1,54 @@
 # LotLatch phase status
 
-Updated: 3 December 2026, Asia/Kolkata. Phase 00 preparation is preserved; no registered, deployed or installed app is established. **Do not start Phase 01.**
+Updated **4 December 2026, IST**. **Phase 00 PASS: real development deployment, installation, Jira access and conditional-transaction proof verified. Phase 01 remains NOT STARTED.**
 
-| Phase | Status | Required evidence before PASS |
+| Phase | Status | Evidence / next gate |
 |---|---|---|
-| Research blueprint | Prepared | Research/source register and selected architecture; live feasibility remains pending |
-| 00 — Environment proof | **BLOCKED** | Local inventory, proof fixture, lockfile/type check, nine mocked tests and real Forge identity complete. Browser identity matches. Space creation awaits the actual usage-charge notice's consent; Jira Free signup reached onboarding but the generated site returns HTTP 503. Real deploy/install, asUser and live CES/idempotency proof remain missing. [Evidence](evidence/PHASE_00.md) |
-| 01 — Foundation | NOT STARTED | Registered manifest, reproducible dependencies, lint/type/build/test commands and verified branch |
-| 02 — Domain engine | NOT STARTED | Deterministic policy and meaningful boundary/property tests |
-| 03 — Live integration | NOT STARTED | Real source reads, permissions, atomic ledger/summary/registry, concurrency proof |
-| 04 — Product UX | NOT STARTED | Working native Jira screens, accessible states, real browser workflow |
-| 05 — Differentiator | NOT STARTED | Source-drift story and restoration workflow; Rovo optional with separate evidence |
-| 06 — Quality | NOT STARTED | Security, error/retry, cap, costs and relevant live acceptance tests |
-| 07 — Judge readiness | NOT STARTED | Verified production version, share link and fresh-site installation |
-| 08 — Submission assets | NOT STARTED | Genuine demo, verified required public video and every required artifact/link, draft Devpost fields/checklist |
-| 09 — Submission | NOT STARTED | Final authorized submission and recorded confirmation |
+| Research blueprint | Prepared | Researched specification; current execution facts below |
+| 00 — Environment proof | **PASS** | [Full report](evidence/PHASE_00.md), [live race/replay](evidence/phase00-live-2.0.0.json), [predicates/recovery](evidence/phase00-recovery-2.1.0.json) |
+| 01 — Foundation | NOT STARTED | Reproducible foundation/build/test layout and actual CI; preserve registered identity |
+| 02 — Domain engine | NOT STARTED | Deterministic policy and boundary/property tests |
+| 03 — Live integration | NOT STARTED | Product source authorization, atomic ledger/summary/registries and cap proof |
+| 04 — Product UX | NOT STARTED | Full native workflows/accessibility; current UI is a proof only |
+| 05 — Differentiator | NOT STARTED | Source drift/restoration; Rovo optional with separate evidence |
+| 06 — Quality | NOT STARTED | Security/error/retry/cap review, remaining live cases and measured product costs |
+| 07 — Judge readiness | NOT STARTED | Production sharing, independent installation, billing continuity and rollback |
+| 08 — Submission assets | NOT STARTED | Genuine demo/video and required artifacts/links |
+| 09 — Submission | NOT STARTED | Authorized final submission and confirmation |
 
-## Verified project coordinates
+## Verified coordinates
 
-- Repository: [AaryaMody1301/LotLatch](https://github.com/AaryaMody1301/LotLatch), verified as the only matching connected repository, initially empty. GitHub connector and CLI identity: AaryaMody1301; actual push/PR outcome is in the evidence report.
-- Branch: `phase/00-foundation`. Imported research baseline: `5f905371074aa294213cb04d78bce03cb34d9596`.
-- Review: [Draft PR #1](https://github.com/AaryaMody1301/LotLatch/pull/1), open and unmerged; main baseline and proof branch pushes succeeded.
-- Tested proof implementation: `7dbe986668763c763a016a5c15f5c5c74d758ef7`. The proof source/tests/lockfile remain unchanged. CLI proxy repair: `c6b8437f2d535c2cb75afaf2341c4e6793218064`, verified with Node syntax checking, CLI version/help, real login/whoami and developer-space discovery. [Proof and recovery](../proof/phase00/README.md).
-- Selected environment: managed Cloud, `/workspace/work/LotLatch`; deployment target is **development only**. LotLatch is the prepared Developer Space name; Jira's Free signup supplied a target hostname, but its access/plan and any app/space ID are unverified.
-- Forge identity: **VERIFIED — Aarya Mody**. After the Node proxy repair and the user's account-email correction, official login and `whoami` both exit 0. Token/email values are excluded from public evidence. Early generic failures did not prove a token invalid.
-- `forge developer-spaces list --json`: exit 0, **[]**. CLI 16.0.0 exposes only list. After explicit browser authorization and secure user sign-in, the Developer Console matched the CLI account. The LotLatch creation form is prepared but not submitted: it makes the administrator responsible for applicable usage charges, so the specific consent is pending. No space or billing account was created.
-- User reported no existing Jira site and authorized browser setup. The pricing page's Free ($0, up to ten users, no credit card) flow reached signed-in onboarding; the synthetic space name is LotLatch Phase 0 and invitations were skipped. Both the final identity redirect and the generated site's root show an upstream connection error; browser and terminal observed HTTP 503. This is not proof that the site is usable or its actual subscription is Free.
-- Forge app ID, selected developer space, owned Jira Free site/plan, app version, installation, real Jira/transaction evidence, observed usage/invoice state, CI URL, production link and release: **not established**.
-- No 90-day demo/Rovo site was provisioned; no expiry is claimed. No paid feature or payment details were enabled.
+- [AaryaMody1301/LotLatch](https://github.com/AaryaMody1301/LotLatch), initially empty; branch `phase/00-foundation`; [draft PR #1](https://github.com/AaryaMody1301/LotLatch/pull/1); no merge/force push.
+- Official saved Forge login and matching browser identity verified as Aarya Mody. Credentials/account email/ID are excluded from public evidence; reuse the protected login.
+- Real Space **LotLatch**, `0d072640-c92c-4258-9851-c5083d276046`; actual Space/registration terms explicitly approved. No repeat approval needed for the same authorized target.
+- Generated app **400d2e6b-d33d-46a2-8864-6c7850abfd2a**; [scaffold provenance](evidence/PHASE_00_SCAFFOLD.md).
+- Current **DEVELOPMENT**, environment `f0bc6d98-81ad-4fe2-9087-cc6077114f9d`, version **2.1.0**. Registration created staging/production environments, but no deployment to them occurred.
+- Site **aaryamody0113.atlassian.net**, verified **Jira Free / one user**. Installation `dd2cf62c-3216-4429-9a64-c98c585aad80`, development, major 2, Up-to-date.
+- Synthetic **My Kanban Space (KAN), KAN-1**, used as parent/source; **KAN-999999** is a known-missing negative lookup, not a revoked source.
+- Initial runtime source **f7020b26edbfe3a16e4dd2677e8619463fc49f9b** (2.0.0); latest deployed/tested source **0d83111083a3bace218144fa92d1495137975879** (2.1.0). Subsequent report edits are documentation only.
 
-## Phase 00 gate record — 3 December
+## Phase 00 gate record
 
 | Gate | Result | Actual basis |
 |---|---|---|
-| Environment/repository/tool inventory | PASS (local) | Empty remote/checkout verified; Node/npm reused; missing CLI installed; GitHub access verified |
-| Local proof preparation | PASS (local/mocked) | Clean npm ci; TypeScript; nine tests; committed isolated fixture. Not Forge atomicity evidence |
-| Secure Forge CLI identity | PASS (real authentication) | Official login and whoami exit 0 as Aarya Mody after proxy/account correction. This does not prove app deployment or Jira access |
-| Developer Space and owned Jira Free target | BLOCKED | Signed-in console form prepared; usage-charge responsibility consent pending. Free signup generated a hostname, but live site access/plan verification is blocked by HTTP 503 |
-| Registered app and lint | BLOCKED | No generated identity/manifest; lint exits 1, manifest-file-required |
-| Real development deployment/install | BLOCKED | CLI identity verified, but Developer Space/app registration and site target are missing |
-| Real Jira asUser read / source denial | BLOCKED | No installed app or real issue access. Free permission limitations must be observed and recorded |
-| Live conditional creation/update/race/idempotency | BLOCKED | Only installed typings and model tests verified; deployed CES behavior not exercised |
-| Actual plan/usage/payment state | BLOCKED | Official allowances rechecked; account-specific state not accessible |
-| Phase 00 exit | **BLOCKED** | No live PASS substituted by a local/mock result |
+| Environment/tools/secure identity | PASS | Actual inspection, existing installations/login reused, real Space verified |
+| Registration/local checks | PASS | Official generated identity, Forge lint, strict TypeScript, nine local tests |
+| Free site/deployment/installation | PASS | Admin Free/one user, successful 2.0.0/2.1.0 deployments, installed target, indexes ACTIVE |
+| Native modules/asUser | PASS | Real issue context/project page; current-user reads and Edit Issues |
+| Quantity/idempotency/persistence | PASS | One 60 accepted/one denied against 100; persisted 60/revision 1/one event/summary; replay/conflicting duplicates checked |
+| Direct storage predicates | PASS | Current revision accepted; stale/notExists rejected HTTP 400 / CONDITIONAL_CHECK_FAILED; no state change |
+| Browser recovery | PASS, scoped | Actual Offline failure, connection restored, one original-UUID retry; unchanged receipt/state |
+| Negative source | PASS, limited | Real 404/UNKNOWN for known-missing key; no actual permission revocation claim |
+| Usage/payment observations | PASS, observed | $0 charges/forecast/next estimate; displayed compute 7.717 GB-seconds; no method/tax invoices; lag/rounding and watch below |
+| Phase 00 exit | **PASS** | Real platform evidence reviewed separately from model tests |
 
-Recovery: review the prepared Developer Space's actual usage-charge notice, then verify its returned ID. Browser authorization and secure sign-in are already complete; do not request them again. Recover access to the signup-generated Jira site and verify the account's ownership and Free plan without repeating signup or enabling a trial. Then finish official registration, development deploy/install and live proofs. No paid enrollment/payment method or Phase 01 handoff is authorized by these preparation results.
+## Retained limits and watch items
 
-## Archived tooling observations during research
+1. **Before 1 January 2027 / judge readiness:** billing warns payment details are needed despite a $0 next estimate. Specific Forge policy permits within-free usage with no balance/payment method/enforcement. Preserve the mismatch, recheck before January/judge access and never add payment details automatically. No hard ₹0 cap or permanent availability is promised.
+2. Current audit: **0 high/critical, 7 moderate** propagated package findings, no advertised fix. CLI-tree audit, Gitleaks and Semgrep were not run; broader security remains later work.
+3. Missing-source 404 is not revocation. Real retry replays a previously acknowledged allocation; dropped original post-commit acknowledgement is locally modeled, not live-proven.
+4. Fixture only: cap 100, four events/4 KiB. Product source pinning, policies/registries, approval/restoration, full UX, CI, production sharing and submission remain unimplemented.
 
-The parent research run verified local Node.js 24.22.3, npm 11.19.1 and Forge CLI 16.0.0. `forge settings set usage-analytics false` succeeded. The subsequent `forge whoami` completed with exit code 1 and reported `Not logged in`. This establishes installed execution tools and an unauthenticated CLI; secure Forge authentication, app registration/deployment and site installation remain pending.
+The 3 December transport/registration blockers cleared after selected-environment startup on 4 December. Existing approvals, sign-in and signup were reused without duplicate accounts/Spaces/apps. Original Phase 00 target was 2–3 December; actual execution closed on 4 December. Later schedule remains conditional.
 
-The official Forge skills package was saved in the workspace, version 0.1.0 from upstream commit `d3dfd7c428d85c4f899d5262ccec739a8e13a86e`. Its skill activation and MCP callable state are unverified; the host blocked the attempted activation path. User-supported activation may be needed. This is not an enabled/working plugin claim and does not pass Phase 00.
-
-## Per-phase evidence record
-
-Record phase, date/time, starting/ending commit, branch/PR, exact commands and outcomes, mocked/live distinction, environment/site, permission checks, cost observations, defects, decisions, exit gate and next authorized step. Link sanitized evidence files. A missing live check is BLOCKED, not an inferred pass.
-
-Current report: [Phase 00](evidence/PHASE_00.md). No Phase 01 command, product evaluator, CI foundation or production release was started.
+[Current runbook](../proof/phase00/README.md). [Complete Phase 01 handoff](../prompts/PHASE_01.md); supplying that file does not execute Phase 01.
