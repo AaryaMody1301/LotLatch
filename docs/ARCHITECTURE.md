@@ -2,6 +2,8 @@
 
 This is a design specification, not a deployment record. Checked against official Forge documentation on 2 December 2026.
 
+Execution note, 4 December: the registered root app is deployed/installed as development 2.1.0. Both native modules, real asUser reads, conditional CES writes and replay/recovery passed on Jira Free. Flat root `src/` and `tests/` contain the bounded Phase 00 fixture; the product components below remain planned. See [live evidence](evidence/PHASE_00.md).
+
 ## Chosen components
 
 | Layer | Decision | Reason |
@@ -77,7 +79,7 @@ package-lock.json
 tsconfig.json
 ```
 
-Paths are proposed implementation targets. Do not manufacture a Forge app ID in manifest.yml; create the registered identity with the supported CLI during authorized Phase 0.
+Paths are proposed product implementation targets; the current Phase 00 proof uses the documented flat root layout. Preserve the real generated app ID `400d2e6b-d33d-46a2-8864-6c7850abfd2a`; do not register another app or manufacture an identity.
 
 ## Trust boundaries and request path
 

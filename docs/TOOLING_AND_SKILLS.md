@@ -1,6 +1,35 @@
 # Tools, skills and environment readiness
 
-Observed 2 December 2026. This records the actual research session. A callable tool, a downloaded package, an enabled plugin and an authenticated service are different states. Recheck them when starting a new session.
+## Current execution audit — 4 December 2026
+
+The actual workspace/repository were inspected before edits. The sole matching connected repository was initially empty, cloned without replacing unrelated work and initialized with the research baseline. Phase 00 now has a real registered/deployed/installed development proof; source lives at the root. Phase 01 has not started.
+
+| Capability | Verified observation |
+|---|---|
+| Terminal/files/network | Existing Cloud workspace reused after startup. Prior direct Node transport needed the host's configured proxy; launcher preserves proxy/CA/TLS bindings. The 3 December cross-service HTTP 503 failure cleared on 4 December; root cause is not asserted |
+| Node/npm | Existing 24.22.3 / 11.19.1 reused. New npm-version notices were not treated as a reason to install duplicates |
+| Git/GitHub | git 2.56.1 / gh 2.46.0, authenticated AaryaMody1301, matching owned repository and draft PR #1; normal non-forced publication |
+| Other installed tools | Python 3.12.14, FFmpeg 7.1.5, Chromium 156.0.8078.79 inventoried during execution; no media recording claimed |
+| Forge CLI | Missing initially; exact 16.0.0 installed once under /workspace/work/tooling/forge-cli. Reused version/help/analytics settings; no deployment wrapper |
+| Secure authentication | Official hidden input/stdin login and whoami pass as Aarya Mody, reverified on 4 December. Saved protected XDG credential store stays outside source; no secret arguments/raw headers/verbose auth logs |
+| Developer Space | Real LotLatch creation confirmed admin/billing-admin role. Current authenticated CLI list verifies ID 0d072640-c92c-4258-9851-c5083d276046 |
+| Forge builder source | Official source at d3dfd7c428d85c4f899d5262ccec739a8e13a86e, relevant setup/create/UI/backend/storage/release references read. Source is not proof of enabled plugin/skill |
+| Active Forge skill/MCP | No Forge skill in active catalog; saved private package activation unverified; no callable Forge/ADS docs MCP or Context7. Current official web docs/installed SDK declarations used |
+| Atlassian connector | Available uninstalled plugin was inspected; it does not replace Forge registration/deployment. No unnecessary installation |
+| Browser/native tools | Explicit Atlassian browser authorization and matching secure sign-in reused. Both native modules render in real Jira. Actual Chromium Offline/online bridge recovery observed; normal network setting restored |
+| Owned Jira target | Existing signup resumed, not repeated. Jira administration confirms Free/one user; synthetic KAN-1 created on sole test project; no invitations/trial/card |
+| Official app/scaffold | create exits 0; real app ID preserved, template/runtime inspected. Generated prerelease package/lock mismatch documented; reused exact stable proof dependencies |
+| TypeScript/build tooling | Root strict check, native Node model tests and Forge lint pass. Fixed noEmit bundling defect; standard extensionless imports plus scoped Node test resolver, no new dependency |
+| Real platform proof | Development 2.0.0/2.1.0 deployed; installation Up-to-date; indexes ACTIVE; live asUser/concurrency/conditional/replay/recovery captures saved |
+| Cost/payment | $0 displayed charges/forecast/next estimate, 7.717 displayed GB-seconds, no method/tax invoices. Lag/rounding and January warning versus free-threshold policy are documented |
+
+The initial audit's high ProseMirror XSS finding was addressed by pinning 1.42.3. The registered-root production audit on 4 December exits 1 with **0 high/critical and 7 moderate package findings**, propagated from glob/minimatch and three advisories; no fix is advertised. Do not force an SDK downgrade. No untrusted glob patterns are accepted by this fixture. Upstream React peer warnings remain; actual rendering of both native modules is now verified, rather than inferred from types. CLI-tree audit, Semgrep and Gitleaks were not run. The limited project token/private-key pattern scan is not a full security audit.
+
+See [Phase 00 evidence](evidence/PHASE_00.md), [scaffold provenance](evidence/PHASE_00_SCAFFOLD.md), [audit](evidence/phase00-audit-2026-12-04.json) and [current runbook](../proof/phase00/README.md). Historical observations below are not current claims of tool availability or deployment.
+
+## Archived research observations
+
+Observed 2 December 2026. The remainder records the earlier research session, not the currently verified tool inventory. A callable tool, a downloaded package, an enabled plugin and an authenticated service are different states.
 
 ## What can be done from ChatGPT
 

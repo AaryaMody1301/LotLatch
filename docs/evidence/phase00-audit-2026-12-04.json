@@ -1,0 +1,45 @@
+{
+  "observedOnIST": "2026-12-04",
+  "command": "npm audit --omit=dev --json",
+  "exitCode": 1,
+  "counts": {
+    "info": 0,
+    "low": 0,
+    "moderate": 7,
+    "high": 0,
+    "critical": 0,
+    "total": 7
+  },
+  "packages": [
+    "@forge/api",
+    "@forge/bridge",
+    "@forge/kvs",
+    "@forge/manifest",
+    "@forge/react",
+    "glob",
+    "minimatch"
+  ],
+  "underlyingAdvisories": [
+    {
+      "package": "glob",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-qxr8-q827-836c"
+    },
+    {
+      "package": "minimatch",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249"
+    },
+    {
+      "package": "minimatch",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4"
+    }
+  ],
+  "fixAdvertised": false,
+  "limits": [
+    "Package findings include propagated Forge SDK dependents",
+    "CLI tree, Gitleaks and Semgrep were not audited/run",
+    "No untrusted glob patterns accepted by this fixture"
+  ]
+}

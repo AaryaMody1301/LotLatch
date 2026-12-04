@@ -2,6 +2,8 @@
 
 ## Target and feasibility gate
 
+Execution update, **4 December 2026 IST: Phase 00 PASS**. Actual execution spanned 3–4 December after the connection interruption. Real registered development 2.1.0 is installed on Jira Free; asUser access, concurrent allocation, conditional predicates, deduplication and browser recovery passed. [Evidence](evidence/PHASE_00.md) records exact source commits and limits. Phase 01 has not started. Its original 4 December target and subsequent dates remain conditional; replan from the next actual start rather than claim elapsed work. Resolve the January billing continuity watch before judge readiness.
+
 LotLatch helps manufacturing teams keep temporary exceptions bounded by time, units, declared scope and observed Jira specification evidence. The core is an allocation workflow, not physical-consumption measurement. Use ordinary Jira Free work items, UI Kit, Forge functions and conditional Custom Entity Store transactions. Keep optional Rovo read-only and removable.
 
 Dates use **Indian Standard Time (Asia/Kolkata)**. Verified competition deadline: **23 December 2026, 01:30 IST**. Internal target: **20 December, 18:00 IST**, leaving **55 hours 30 minutes**. Time estimates below are planning judgments, not verified productivity or promises. They include human review and AI-assisted engineering but exclude waiting for unavailable accounts/services. If work starts later, recalculate from the real date without pretending elapsed phases happened.
@@ -10,7 +12,7 @@ Competition source: [Codegeist 2026 official rules](https://codegeist2026.devpos
 
 | Phase | Dates | Effort estimate | Deliverable and exit gate |
 |---|---|---:|---|
-| 00 Environment proof | 2–3 Dec | 4–7 h | Secure identity, owned Free site, registered minimal app, live install and transaction proof; any missing proof blocks core development |
+| 00 Environment proof | Actual 3–4 Dec; planned 2–3 | 4–7 h forecast | PASS: real identity/Free target/registration/deploy/install/asUser/conditional proof; reporting includes limits and cost watch |
 | 01 Foundation | 4 Dec | 3–5 h | Reproducible repository, supported manifest/SDK, test/build/lint scripts, CI within free allowance |
 | 02 Domain engine | 5–7 Dec | 7–11 h | Deterministic policy, source canonicalization, operation contracts and meaningful tests |
 | 03 Live integrations | 8–10 Dec | 9–13 h | asUser source fetches, permissions, durable atomic allocations/projections/registry, seeded real demo |

@@ -1,10 +1,10 @@
 # Technical feasibility — LotLatch
 
-Researched against official sources on **2 December 2026**. This document describes a feasible design and pending proof, not a working deployment. Read it with `ARCHITECTURE.md`, `DATA_MODEL.md`, `API_INTEGRATIONS.md`, `COST_BUDGET.md` and `PHASE_STATUS.md`.
+Researched against official sources on **2 December 2026**; execution updated **4 December 2026 IST**. The small Phase 00 fixture is now genuinely deployed/installed and live-verified. The full product remains a design. Read with architecture, data model, integrations, costs and current phase status.
 
 ## Decision and immediate gates
 
-Build the Jira-only core with native UI Kit, Forge functions and Custom Entity Store conditional transactions. It can express the selected allocation workflow without an external server, database or paid AI API. The strongest unresolved dependency is operational proof: secure Forge authentication, deployment to an owned Jira site, current-user access and a live concurrent write test have not completed. The ₹0 additional-cost projection remains conditional on actual usage and account entitlements.
+Build the Jira-only core with native UI Kit, Forge functions and conditional Custom Entity Store transactions. Phase 00 now proves real authentication, registration, Jira Free deployment/installation, current-user reads, concurrent quantity safety, provider-enforced predicates and actual browser retry. [Raw results and limits](evidence/PHASE_00.md) separate this from the unbuilt product evaluator. Current charges are $0 within observed allowances; future costs and January billing continuity remain conditional and documented in COST_BUDGET.md.
 
 LotLatch records **allocation of an approved allowance to proposed lots**. It does not measure physical consumption, block factory production, inspect engineering drawings, certify restoration or prove regulatory compliance. These are product boundaries, not features promised for a later phase of this entry.
 

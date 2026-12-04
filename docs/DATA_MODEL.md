@@ -2,6 +2,8 @@
 
 Proposed schema. Implementers must verify actual manifest entity syntax, SDK typings and live behavior before setting a gate to passed.
 
+Execution note, 4 December: deployed `phase00-proof`/`phase00-summary` entities use typed integer revision/quantities, four events/4 KiB and one fixed authority/summary. Real creation, concurrent requests, current/stale/notExists controls, immutable replay and strict persisted reads passed; actual rejected predicates return CONDITIONAL_CHECK_FAILED/400. Stored total is 60, revision 1, one event with matching summary. The product registry/policy/deviation schema below remains unimplemented. See [evidence](evidence/PHASE_00.md).
+
 ## Store entities
 
 | Entity | Key | Indexed/typed fields | Payload and bound |

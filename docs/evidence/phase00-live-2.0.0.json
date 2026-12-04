@@ -1,0 +1,37 @@
+{
+  "status": "LIVE_ASSERTIONS_PASSED_REVIEW_REQUIRED",
+  "observedAtUtc": "2026-12-04T06:28:47.004Z",
+  "deployment": {
+    "appId": "400d2e6b-d33d-46a2-8864-6c7850abfd2a",
+    "appVersion": "2.0.0",
+    "environmentId": "f0bc6d98-81ad-4fe2-9087-cc6077114f9d",
+    "environmentType": "DEVELOPMENT"
+  },
+  "observedBridgeRetries": 0,
+  "creation": ["CREATED", "EXISTS"],
+  "race": [
+    {"code": "CAPACITY_EXCEEDED", "attempts": 1},
+    {"code": "ACCEPTED", "attempts": 1}
+  ],
+  "replay": ["REPLAY", "REPLAY"],
+  "conflict": "IDEMPOTENCY_CONFLICT",
+  "duplicate": "ALREADY_ALLOCATED",
+  "persisted": {
+    "revision": 1,
+    "allocatedUnits": 60,
+    "quantityLimit": 100,
+    "summary": {"revision": 1, "allocatedUnits": 60, "quantityLimit": 100},
+    "journal": [{
+      "operationId": "e88f0bd1-6949-4639-8843-568965bdf739",
+      "semanticDigest": "f641ad5f00b236de10a3a3e8a7a7c76de99c48e1547c85409b347ed6a16c4c7f",
+      "lot": "RACE-B", "quantity": 60, "revision": 1, "allocatedUnits": 60
+    }]
+  },
+  "negativeSource": {"status": 404, "source": "UNKNOWN", "test": "UNAVAILABLE_SOURCE_ONLY"},
+  "remainingGates": [
+    "Record exact deployed commit/app/version/site",
+    "Review Jira Free permission-test limitations",
+    "Record a real transport-loss/recovery observation",
+    "Inspect actual usage, entitlement and billing state"
+  ]
+}

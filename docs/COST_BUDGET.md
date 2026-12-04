@@ -2,6 +2,25 @@
 
 Checked 2 December 2026. This is an engineering budget and operating assumption, not a hard platform guarantee or an observed invoice.
 
+## Phase 00 observation — 4 December 2026
+
+Real development deployment/installation and live checks passed. Jira administration verifies **Free, one user**. Forge Space/app dashboards show **$0 extra usage charges and $0 forecast** for Dec 1–4. The app grid displays:
+
+| Capability | Included monthly | Displayed used | Extra charge |
+|---|---:|---:|---:|
+| Functions | 200,000 GB-seconds | 7.717 GB-seconds | $0 |
+| KVS reads | 0.1 GB | 0 GB, rounded | $0 |
+| KVS writes | 0.1 GB | 0 GB, rounded | $0 |
+| Logs | 1 GB | 0 GB, rounded | $0 |
+
+Actual writes occurred; rounded zeros do not mean zero operations. Data may lag by one hour and new-app forecasts may be incomplete. Cost-estimator links contain projections and are not raw usage evidence. These are observations, not a final invoice or remaining-balance guarantee.
+
+The linked Forge billing account lists **Forge App Hosting LotLatch, Standard, monthly, USD 0.00 next estimate on 1 January 2027**. This is the hosting consumption plan created through the expressly approved registration terms. Jira remains Free. Payment methods explicitly says none; invoice history says **No tax invoices yet**. No global balance is inferred from that empty tax-invoice view. No card, credit purchase, paid Jira upgrade, paid AI, external host/database, demo/Rovo site or subscription purchase was added.
+
+**Continuity watch:** the billing account warns payment details are needed before 1 January or the subscription may be deactivated. The specific official Developer Space policy permits within-free usage without a payment method or enforcement when no balance is owed. Retain both observations; do not dismiss the account notice or add a card automatically. Recheck before January and judge readiness. Absence of a card is not a hard ₹0 cap, and future overage liability was disclosed in the user's explicit Space/app-registration approvals.
+
+The development fixture remains one authority (four events/4 KiB) and one summary. Tests/retries are bounded, with no polling, scheduled trigger, reset loop or anonymous endpoint. The recovery timer runs in the client, not a sleeping Forge function. Node/npm/CLI/login/installed SDKs were reused; no Actions workflow was added in Phase 00. **Current additional purchases: ₹0; observed hosting charges/forecast: $0.** Future product forecasts below remain assumptions. [Evidence](evidence/PHASE_00.md), [cost capture](evidence/phase00-cost-2026-12-04.json).
+
 ## Current basis
 
 Forge pricing supplies monthly allowances per app, with usage across development/staging/production and installations relevant to the total. The relevant limits are 200,000 GB-seconds function duration, 0.1 GB KVS reads, 0.1 GB KVS writes and 1 GB log writes. Forge LLM and Containers have no free allowance. [Official pricing, updated 17 November 2026](https://developer.atlassian.com/platform/forge/forge-platform-pricing/)
@@ -98,5 +117,5 @@ At-rest state is bounded at roughly 330 KiB plus policy/registry per installatio
 
 ## Gate
 
-Cost feasibility is DOCUMENTED/FORECAST, not LIVE VERIFIED. Phase 0 must inspect actual account entitlements; Phase 6 must record meter deltas from representative operations; Phase 7 must confirm the invoice state and remaining allowance. If the workflow cannot stay within the budget, remove optional features or pause deployment with the concrete reason.
+Phase 00 current-plan, usage and payment observations are LIVE VERIFIED within the limits above. Product forecasts are not measured invoices. Phase 06 must measure representative product deltas; Phase 07 must recheck remaining allowances, invoice state and the January billing notice before judge access. If the workflow cannot stay within budget, remove optional features or pause with the concrete reason.
 
