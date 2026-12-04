@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import ForgeReconciler, { Button, CodeBlock, Heading, Text } from '@forge/react';
 import { makeInvoke } from '@forge/bridge';
 import type { ProofApi } from './contract';
-import { runPhase00Proof, redactSnapshot, type LiveClient } from '../tests/live/phase00-proof';
+import { runPhase00Proof, runConditionsAndRecoveryProof, redactSnapshot, type LiveClient } from '../tests/live/phase00-proof';
 
 const invoke = makeInvoke<ProofApi>();
 const client: LiveClient = {
@@ -11,6 +11,7 @@ const client: LiveClient = {
   snapshot: () => invoke('phase00.snapshot'),
   allocate: input => invoke('phase00.allocate', input),
   deniedSource: () => invoke('phase00.deniedSource'),
+  conditions: () => invoke('phase00.conditions'),
 };
 
 function Phase00Proof() {
@@ -29,11 +30,19 @@ function Phase00Proof() {
     catch {setResult('Stored proof unavailable. Current operator, parent and source authorization are required.');}
     finally {setRunning(false);}
   };
+  const checkRecovery = async () => {
+    setRunning(true);
+    setResult('Checking current authorization and stored conditions before the connection-recovery check.');
+    try {setResult(JSON.stringify(await runConditionsAndRecoveryProof(client, setResult), null, 2));}
+    catch {setResult('Condition/recovery proof incomplete. Preserve the browser evidence and inspect the stored fixture. No reset was performed.');}
+    finally {setRunning(false);}
+  };
   return <>
     <Heading as="h2">LotLatch — Phase 0 proof</Heading>
     <Text>Creates one fixed synthetic record, attempts two concurrent allocations of 60 against 100, and checks stored results and retries. This does not measure or stop production.</Text>
     <Button onClick={run} isDisabled={running}>Run Phase 0 development checks</Button>
     <Button onClick={inspect} isDisabled={running}>Inspect stored proof</Button>
+    <Button onClick={checkRecovery} isDisabled={running}>Check stored conditions and recovery</Button>
     <CodeBlock text={result} language="json" />
   </>;
 }

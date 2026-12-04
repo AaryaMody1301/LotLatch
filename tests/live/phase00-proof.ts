@@ -7,6 +7,45 @@ export interface LiveClient {
   snapshot: ProofApi['phase00.snapshot'];
   allocate: ProofApi['phase00.allocate'];
   deniedSource: ProofApi['phase00.deniedSource'];
+  conditions: ProofApi['phase00.conditions'];
+}
+
+// An actual browser disconnection must cause the first replay to fail. A normal
+// online replay returns a distinct NOT OBSERVED result, never simulated success.
+export async function runConditionsAndRecoveryProof(client: LiveClient, progress: (text: string) => void) {
+  const deployment = await client.metadata();
+  requireProof(deployment.environmentType === 'DEVELOPMENT', 'DEVELOPMENT_ONLY');
+  const conditions = await client.conditions();
+  const before = await client.snapshot();
+  const receipt = before.state.journal[0];
+  requireProof(before.state.revision === 1 && before.state.allocatedUnits === 60 && before.state.journal.length === 1 &&
+    receipt.quantity === 60 && ['0d37578b-3257-477b-b710-b7046cfb304a', 'e88f0bd1-6949-4639-8843-568965bdf739'].includes(receipt.operationId),
+    'ORIGINAL_PROOF_RECEIPT_REQUIRED');
+  const saved = JSON.stringify(redactSnapshot(before));
+  const proposal: AllocationRequest = {operationId: receipt.operationId, lot: receipt.lot,
+    quantity: receipt.quantity, expectedRevision: before.state.revision};
+  progress('Conditions checked. The stored operation will be replayed in 15 seconds. Disconnect this browser tab now to test a real bridge failure; restore it when the retry notice appears. No new quantity or fixture is created.');
+  await new Promise(resolve => setTimeout(resolve, 15_000));
+  let observedBridgeRetries = 0;
+  let replay: AllocationResult;
+  try {replay = await client.allocate(proposal);}
+  catch {
+    observedBridgeRetries = 1;
+    progress('A real bridge invocation failed. Restore the browser connection now. One retry will run in 15 seconds with the exact original UUID, lot and quantity.');
+    await new Promise(resolve => setTimeout(resolve, 15_000));
+    replay = await client.allocate(proposal);
+  }
+  requireProof(replay.code === 'REPLAY' && replay.receipt.operationId === receipt.operationId &&
+    replay.receipt.semanticDigest === receipt.semanticDigest && replay.receipt.acceptedAtUtc === receipt.acceptedAtUtc &&
+    replay.receipt.quantity === receipt.quantity && replay.receipt.allocatedUnits === receipt.allocatedUnits &&
+    replay.receipt.revision === receipt.revision, 'RECOVERY_RECEIPT_CHANGED');
+  const after = await client.snapshot();
+  requireProof(JSON.stringify(redactSnapshot(after)) === saved, 'RECOVERY_CHANGED_STORAGE');
+  return {status: observedBridgeRetries === 1 ? 'BRIDGE_RECOVERY_OBSERVED_REVIEW_REQUIRED' : 'REPLAY_ONLY_TRANSPORT_LOSS_NOT_OBSERVED',
+    observedAtUtc: new Date().toISOString(), deployment, conditions, observedBridgeRetries,
+    operationId: proposal.operationId, replay: replay.code, persistedBefore: redactSnapshot(before), persistedAfter: redactSnapshot(after),
+    limits: ['Confirm the failure cause from independent browser evidence',
+      'This replays a previously acknowledged operation; loss of the original commit acknowledgement is not established']};
 }
 
 function requireProof(value: boolean, message: string): asserts value {

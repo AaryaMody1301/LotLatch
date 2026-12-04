@@ -72,10 +72,19 @@ export interface ProofStore {
   commit(expectedRevision: number | undefined, next: ProofRecord): Promise<void>;
 }
 
+export interface ConditionProof {
+  status: 'LIVE_CONDITIONS_OBSERVED_REVIEW_REQUIRED';
+  currentRevision: number;
+  currentRevisionWriteAccepted: true;
+  rejected: {predicate: 'NOT_EXISTS' | 'STALE_INTEGER_REVISION'; code: string; httpStatus: number}[];
+  persistedUnchanged: true;
+}
+
 export type ProofApi = {
   'phase00.metadata': () => Promise<{appId: string; appVersion: string; environmentId: string; environmentType: string}>;
   'phase00.initialize': () => Promise<{code: 'CREATED' | 'EXISTS'}>;
   'phase00.snapshot': () => Promise<Snapshot>;
   'phase00.allocate': (input: AllocationRequest) => Promise<AllocationResult>;
   'phase00.deniedSource': () => Promise<{status: number; source: 'UNKNOWN'; test: 'UNAVAILABLE_SOURCE_ONLY'}>;
+  'phase00.conditions': () => Promise<ConditionProof>;
 };
