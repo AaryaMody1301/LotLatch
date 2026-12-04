@@ -1,10 +1,12 @@
 {
-  "name": "lotlatch-phase00-proof",
+  "name": "lotlatch",
   "version": "0.0.0",
   "private": true,
-  "description": "Non-deployable Phase 00 fixture; register the app through forge create before integrating it.",
+  "description": "Registered Forge development-only Phase 0 conditional-transaction proof.",
   "type": "module",
-  "engines": { "node": ">=24.22.1 <25" },
+  "engines": {
+    "node": ">=24.22.1 <25"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/unit/*.test.ts",
@@ -25,5 +27,6 @@
     "@types/node": "24.10.1",
     "@types/react": "18.3.32",
     "typescript": "7.0.2"
-  }
+  },
+  "license": "MIT"
 }
