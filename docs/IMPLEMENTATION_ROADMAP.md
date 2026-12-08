@@ -4,6 +4,9 @@
 
 Execution update, **4 December 2026 IST: Phase 00 PASS**. Actual execution spanned 3–4 December after the connection interruption. Real registered development 2.1.0 is installed on Jira Free; asUser access, concurrent allocation, conditional predicates, deduplication and browser recovery passed. [Evidence](evidence/PHASE_00.md) records exact source commits and limits. Phase 01 has not started. Its original 4 December target and subsequent dates remain conditional; replan from the next actual start rather than claim elapsed work. Resolve the January billing continuity watch before judge readiness.
 
+
+**Replan, 8 December IST:** Phase01 actually starts today on the merged Phase00 base. Remaining dates below are revised forecasts, not completed work. The same internal deadline leaves about twelve calendar days; roughly 45–72 focused hours remain after the foundation. Optional Rovo/polish are first cuts. Subsequent phases still require their own prompts and all exit gates.
+
 LotLatch helps manufacturing teams keep temporary exceptions bounded by time, units, declared scope and observed Jira specification evidence. The core is an allocation workflow, not physical-consumption measurement. Use ordinary Jira Free work items, UI Kit, Forge functions and conditional Custom Entity Store transactions. Keep optional Rovo read-only and removable.
 
 Dates use **Indian Standard Time (Asia/Kolkata)**. Verified competition deadline: **23 December 2026, 01:30 IST**. Internal target: **20 December, 18:00 IST**, leaving **55 hours 30 minutes**. Time estimates below are planning judgments, not verified productivity or promises. They include human review and AI-assisted engineering but exclude waiting for unavailable accounts/services. If work starts later, recalculate from the real date without pretending elapsed phases happened.
@@ -13,14 +16,14 @@ Competition source: [Codegeist 2026 official rules](https://codegeist2026.devpos
 | Phase | Dates | Effort estimate | Deliverable and exit gate |
 |---|---|---:|---|
 | 00 Environment proof | Actual 3–4 Dec; planned 2–3 | 4–7 h forecast | PASS: real identity/Free target/registration/deploy/install/asUser/conditional proof; reporting includes limits and cost watch |
-| 01 Foundation | 4 Dec | 3–5 h | Reproducible repository, supported manifest/SDK, test/build/lint scripts, CI within free allowance |
-| 02 Domain engine | 5–7 Dec | 7–11 h | Deterministic policy, source canonicalization, operation contracts and meaningful tests |
-| 03 Live integrations | 8–10 Dec | 9–13 h | asUser source fetches, permissions, durable atomic allocations/projections/registry, seeded real demo |
-| 04 Product UX | 11–13 Dec | 7–11 h | Issue context and project page, onboarding/forms, readable evidence/reason states and accessibility |
-| 05 Differentiator | 14–15 Dec | 4–7 h | Convincing drift/limit/restoration story; optional Rovo only if already accessible and reliable |
-| 06 Quality | 16–17 Dec | 6–9 h | Focused code/security/live acceptance review, fixes, documented cost and platform limits |
-| 07 Judge readiness | 18 Dec | 3–5 h | Production sharing, second-installation proof, independent setup instructions and rollback |
-| 08 Assets | 19 Dec | 4–6 h | 4–4.5 minute working demo, screenshots, Devpost drafts and final checklist |
+| 01 Foundation | Actual start 8 Dec | 3–5 h | Reproducible repository, supported manifest/SDK, test/build/lint scripts, CI within free allowance |
+| 02 Domain engine | 9–10 Dec | 7–11 h | Deterministic policy, source canonicalization, operation contracts and meaningful tests |
+| 03 Live integrations | 11–13 Dec | 9–13 h | asUser source fetches, permissions, durable atomic allocations/projections/registry, seeded real demo |
+| 04 Product UX | 14–15 Dec | 7–11 h | Issue context and project page, onboarding/forms, readable evidence/reason states and accessibility |
+| 05 Differentiator | 16 Dec; optional scope cut first | 4–7 h | Convincing drift/limit/restoration story; optional Rovo only if already accessible and reliable |
+| 06 Quality | 17–18 Dec | 6–9 h | Focused code/security/live acceptance review, fixes, documented cost and platform limits |
+| 07 Judge readiness | 19 Dec | 3–5 h | Production sharing, second-installation proof, independent setup instructions and rollback |
+| 08 Assets | 19–20 Dec | 4–6 h | 4–4.5 minute working demo, screenshots, Devpost drafts and final checklist |
 | 09 Final audit | 20 Dec, by 18:00 | 2–3 h | Final reviewed artifacts, authorized submission, actual confirmation and availability plan |
 
 Indicative total: **49–77 focused hours** across the schedule. This is a significant side project; use the cuts below if actual progress falls behind.

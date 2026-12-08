@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 01 foundation — 2026-12-08 — verification in progress
+
+Created phase/01-foundation from the already-merged Phase00 main history. Preserved registered app/module identity and data, moved temporary proof controls out of normal runtime, and added small pure-domain/shared/backend/native-UI boundaries, safe typed contracts and narrow adapter ports. Pinned free lint/format/build tools, reused Node24/native tests/SDKs, and added explicit non-live and live check commands plus a least-privilege public-runner validation workflow. Setup, licenses, proof mapping and evidence are documented. No evaluator, production release or Phase02 work. Final clean-install/development/CI results are pending.
+
 ## Phase 00 live verification — 2026-12-04 — PASS
 
 Reused saved tools, approvals and authentication after Cloud startup; actual connectivity recovered. Official creation registered the real LotLatch app in the verified Space. Migrated the bounded proof to root source/package/manifest, preserving the generated app ID/runtime and existing stable dependency tree. Fixed the tsconfig emission defect found by the first real bundle; TypeScript, nine local tests and Forge lint pass.

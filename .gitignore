@@ -11,3 +11,9 @@ credentials.json
 work/
 playwright/.auth/
 test-results/
+*.har
+*.pem
+*.key
+.npm-cache/
+.cache/
+*.tsbuildinfo

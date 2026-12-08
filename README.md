@@ -1,49 +1,92 @@
-# LotLatch — Codegeist 2026 research and AI execution package
+# LotLatch
 
-**Research date:** 2 December 2026. **Execution update:** 4 December 2026, IST. **Phase 00 PASS:** real Forge development deployment/installation, Jira Free access, conditional transactions, deduplication and browser recovery verified. Current runtime is **2.1.0**; Phase 01 remains **NOT STARTED**. See the [full report](docs/evidence/PHASE_00.md) and [status](docs/PHASE_STATUS.md).
+**Keep temporary exceptions temporary.** LotLatch is a Jira-native project for allocating authorized temporary manufacturing allowance to proposed lots. It does not measure physical usage or operate production.
 
-**Product:** LotLatch  
-**Tagline:** Keep temporary exceptions temporary.  
-**Pitch:** A Jira app that checks proposed lot allocations against the remaining quantity, time, part/site scope and observed specification revision of a temporary manufacturing deviation.
+**Execution, 8 December 2026 IST:** Phase 00 passed with real development deployment, installation, asUser reads and conditional storage/idempotency evidence. Phase 01 foundation is under verification. The product evaluator and workflows are not implemented. See [phase status](docs/PHASE_STATUS.md), [Phase 00 evidence](docs/evidence/PHASE_00.md) and [Phase 01 evidence](docs/evidence/PHASE_01.md).
 
-## Decision
+## Setup
 
-Phase 0 development feasibility is proven. The current app is a guarded synthetic proof, while the full product workflow below remains planned. The primary category is Apps for Specialized Industries (manufacturing); read-only Rovo remains optional and unimplemented. No enterprise validation, winning outcome or unconditional free hosting is promised.
+Use Node **24.22.3** (`.nvmrc`), npm **11.19.1** and the committed lockfile. The existing Forge CLI **16.0.0** is a separate development tool; reuse a verified installation. Do not create a second Forge app or install a second CLI merely to run local checks.
 
-Aarya's manufacturing-company analytics background is relevant domain context. No employer data, drawings, customer information or proprietary workflow is included.
+```sh
+npm ci
+npm run verify
+```
 
-## Read in this order
+This requires no Atlassian credentials. In this Cloud workspace, use `--cache /workspace/work/npm-cache` with npm if the default cache is not writable. All direct packages are exact-pinned; no broad upgrade is part of Phase 01. Upstream React 16 peer-range warnings remain with the verified React 18 UI Kit tree; they are documented, not suppressed with legacy-peer-deps.
 
-1. [Research decision](docs/RESEARCH.md).
-2. [Competitive analysis](docs/COMPETITIVE_ANALYSIS.md), [idea portfolio](docs/IDEA_PORTFOLIO.md), and [independent challenge](docs/INDEPENDENT_REVIEW.md).
-3. [Product requirements](docs/PRODUCT_REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [data model](docs/DATA_MODEL.md), and [interface specification](docs/UI_UX_SPECIFICATION.md).
-4. [Cost budget](docs/COST_BUDGET.md), [rules](docs/RULES_COMPLIANCE.md), and [tools/readiness](docs/TOOLING_AND_SKILLS.md).
-5. [AI operating guide](AGENTS.md), [roadmap](docs/IMPLEMENTATION_ROADMAP.md), and [current phase status](docs/PHASE_STATUS.md).
-6. Run the complete [Phase 0 prompt](prompts/PHASE_00.md) only when starting the build. Each later phase has its own complete prompt.
+| Command | Actual scope |
+|---|---|
+| `npm run typecheck` | Strict TypeScript, including negative request/result type checks and archived proof |
+| `npm run lint` | Biome lint/format/import checks, warnings treated as failures |
+| `npm run format` | Apply safe Biome fixes and formatting |
+| `npm run test:domain` | Pure-domain dependency boundary smoke; business policy tests begin in Phase 02 |
+| `npm run test:unit` | Foundation input/identity checks plus nine retained, explicitly mocked Phase 00 cases |
+| `npm run build` | Compile backend and native UI source bundles with pinned esbuild; outputs ignored `dist/` |
+| `npm run test:integration` | Non-live manifest/entrypoint, actual resolver SDK principal and compiled-import checks; run build first |
+| `npm run verify` | Typecheck, lint, domain/unit tests, build and non-live integration checks |
+| `npm run test:live` | Explicit read-only CLI deployment/installation smoke; fails if targets, login or connectivity are absent |
 
-The research notebook records explored options. The product requirements, architecture, data model, and decisions log define the selected scope. If an exploratory note differs, follow the selected scope and document the resolution. Verified official rules outrank all planning documents.
+UI Kit is bundled by the Forge CLI during deploy/tunnel. The local build checks source compilation and import boundaries; it does not replace Forge packaging or claim an installed UI. Base tsconfig permits Forge emission; `typecheck` supplies `--noEmit`. Node's built-in test runner uses a small owned-relative-import hook, without a third-party TypeScript loader.
 
-## Boundaries that must survive implementation
+## Layout and boundaries
 
-- Allocations are prospective declarations recorded by users, not measured factory production.
-- The app can refuse its own allocation operation; it cannot stop Jira transitions or machinery.
-- Remaining allowance uses exact integer units; concurrent writes and retries must not double allocate.
-- Jira evidence reads and Forge storage writes are not one cross-service transaction. Every decision carries its observed source digest and time.
-- Expiry stops further allocations; human-recorded restoration evidence supports closure.
-- No external model API, external host/database, Forge LLM, Containers, polling or background scheduler is required.
-- Rovo is optional and uses the installing site's entitlement. The base workflow must run without Rovo.
-- Ten total deviations and ten configured projects per installation, fifty accepted events and 32 KiB per authoritative record are deliberate prototype limits. Ordinary mutations stop at 48 events/30 KiB to preserve terminal capacity.
-- Existing accepted allocations cannot be refunded, edited or silently erased in the MVP. No automatic extension or reauthorization.
+```text
+src/domain/          Pure Result/error contracts; no Forge, UI or adapter imports
+src/shared/          Typed browser/resolver requests and results
+src/backend/         Typed resolver, runtime input checks and narrow clock/Jira ports
+src/frontend/        Native UI Kit entrypoint and foundation status view
+proof/phase00/src/   Retained conditional CES proof, authorization and native test UI
+scripts/             Safe Forge launcher, test import hook and local build
+tests/domain/       Dependency boundary check
+tests/unit/         Foundation tests, compile-time contracts and mocked proof tests
+tests/integration/  Non-live SDK/module/build checks
+tests/live/         Explicit coordinate smoke and focused Phase 00 bridge driver
+```
 
-## Dates and execution status
+The two existing module keys remain stable. Normal modules use `src/frontend/index.tsx` and `backend/resolvers.handler`; they expose only `foundation.status`, validate an empty request and require the backend principal. That endpoint returns static readiness, no Jira data or write authority. Future data operations still require current asUser access and independent server authorization; UI visibility grants no privilege.
 
-The official deadline is **23 December 2026, 01:30 IST**. Our target is **20 December, 18:00 IST**, a 55.5-hour buffer. Judging ends **4 February 2027, 06:30 IST**; plan to keep the app available through the expected **15 February** announcement.
+Phase 00 proof code has moved out of normal runtime imports. Its store/interface and live driver remain reviewable, with no reset/delete path. Existing `phase00-proof`/`phase00-summary` manifest declarations are retained to preserve the stored fixture. Product domain records, policy/registry transactions and adapters follow Phases 02/03; there is no speculative persistence framework.
 
-The connected [repository](https://github.com/AaryaMody1301/LotLatch) was initially empty. Branch `phase/00-foundation` now contains the official registered app, real `manifest.yml`, root package/lockfile, `src/` proof and `tests/` harness. Development **2.1.0** is deployed and installed on the owned Jira Free site. Live evidence proves one concurrent 60-unit acceptance against 100, stored total 60/revision 1/one event, immutable replay, conflicting duplicates, actual stale/notExists rejection and one real offline/reconnect retry. [Draft PR #1](https://github.com/AaryaMody1301/LotLatch/pull/1) remains unmerged.
+## Forge identity and secure development
 
-From the repository root, `npm run verify` runs strict TypeScript and nine local model tests. The [current runbook](proof/phase00/README.md) documents the existing Forge CLI/login and live controls. The fixed fixture is already used; preserve it rather than reset it to repeat the creation race. Product evaluator, source pinning, approval/restoration, CI, production sharing, demo video and submission are future phases.
+- Repository: [AaryaMody1301/LotLatch](https://github.com/AaryaMody1301/LotLatch). Phase 00 PR #1 was merged into main on **5 December IST**; Phase 01 starts from merge `fd741e827a477b2f9daeb2bfb6935b92623b85f5`.
+- Registered app: `ari:cloud:ecosystem::app/400d2e6b-d33d-46a2-8864-6c7850abfd2a`.
+- Existing development environment: `f0bc6d98-81ad-4fe2-9087-cc6077114f9d`; site `aaryamody0113.atlassian.net`, Jira Free.
+- Phase 00 deployed runtime: **2.1.0**, source `0d83111083a3bace218144fa92d1495137975879`. Current Phase 01 deployment state is in its report.
+- Node `nodejs24.x`, 256 MiB, arm64; only `read:jira-work` and `storage:app`, preserving the proven asUser/CES slice. No external egress, SQL, web trigger, scheduler or paid runtime service.
 
-Observed Forge charges/forecast/next estimate are $0, with no payment method. Meter lag/rounding and an unresolved January billing notice are recorded in [COST_BUDGET.md](docs/COST_BUDGET.md); recheck continuity before January/judge access. Phase 00 closed on 4 December after the connection interruption; subsequent target dates remain conditional.
+Authenticate only through official Forge login/secure input. Never place tokens/passwords/cookies in chat, arguments, `.env` or Git. Credentials belong in the supported protected store outside the repository. The launcher preserves inherited HOME/proxy/CA settings and TLS verification; it opts into the host proxy only when no explicit Node proxy choice exists.
 
-The package includes a proposed MIT license for original project code. Third-party components retain their own licenses. Final release evidence must identify the actual tested commit, app version and installation.
+For the already verified Cloud installation:
 
+```sh
+export LOTLATCH_FORGE_CLI=/workspace/work/tooling/forge-cli/node_modules/.bin/forge
+export LOTLATCH_FORGE_STATE=/workspace/work/forge-state
+node scripts/forge.mjs whoami
+node scripts/forge.mjs lint
+```
+
+These paths are workspace-specific, not app dependencies. Elsewhere point to your verified executable/state and complete official secure login if needed. `.env.example` contains non-secret target names only; files are never loaded automatically. `.env*`, credentials, private keys, logs/HARs, build/cache and browser-auth artifacts are ignored.
+
+The explicit live coordinate smoke requires all targets and the protected login:
+
+```sh
+LOTLATCH_LIVE_APP_ID=400d2e6b-d33d-46a2-8864-6c7850abfd2a \
+LOTLATCH_LIVE_SITE=aaryamody0113.atlassian.net \
+LOTLATCH_LIVE_ENVIRONMENT=development npm run test:live
+```
+
+It verifies real CLI metadata, not conditional transactions or browser behavior. The [Phase 00 runbook](proof/phase00/README.md) preserves the focused live proof and historical reproduction instructions. Its fixed fixture is already used (60 units, revision 1, one event); do not reset it to rerun creation.
+
+Deployment remains manual on the established authorized development target, after review/verification and recording the source commit. CI has no deployment credentials. No production deployment or sharing link is delivered in Phase 01.
+
+## Cost, CI and license
+
+The repository is public. The short GitHub Actions workflow uses standard `ubuntu-24.04`, verified SHA-pinned actions, read-only contents permission, no retained artifacts/cache and no secrets/deployment. GitHub documents standard public-repository runners as independently free. Actual run results belong in the Phase 01 report; queued or missing CI is not a pass.
+
+Maintain **₹0 additional spending**. No card, paid plan, AI API, external host/database or new integration is required. The last measured Forge charges/forecast were $0 on 4 December; do not present them as a current invoice. Meter lag and January billing-continuity warning remain in [COST_BUDGET.md](docs/COST_BUDGET.md).
+
+The existing [MIT license](LICENSE) and decision D18 cover original LotLatch code. Preserve [third-party terms/notices](THIRD_PARTY_NOTICES.md), including Atlassian SDK terms; dependencies are not relicensed as MIT.
+
+Read [AGENTS.md](AGENTS.md), [requirements](docs/PRODUCT_REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [data model](docs/DATA_MODEL.md), [tooling](docs/TOOLING_AND_SKILLS.md), [decisions](docs/DECISIONS.md) and [roadmap](docs/IMPLEMENTATION_ROADMAP.md) before changes. Research is context, not evidence of built features. Work one phase at a time from the complete prompt in `prompts/`.

@@ -1,25 +1,25 @@
 modules:
   jira:issueContext:
     - key: lotlatch-phase00-context
-      resource: phase00-ui
+      resource: lotlatch-ui
       resolver:
-        function: phase00-resolver
+        function: lotlatch-resolver
       render: native
-      title: LotLatch Phase 0
-      label: Development proof
+      title: LotLatch
+      label: Temporary allowances
   jira:projectPage:
     - key: lotlatch-phase00-project
-      resource: phase00-ui
+      resource: lotlatch-ui
       resolver:
-        function: phase00-resolver
+        function: lotlatch-resolver
       render: native
-      title: LotLatch Phase 0
+      title: LotLatch
   function:
-    - key: phase00-resolver
-      handler: resolver.handler
+    - key: lotlatch-resolver
+      handler: backend/resolvers.handler
 resources:
-  - key: phase00-ui
-    path: src/frontend.tsx
+  - key: lotlatch-ui
+    path: src/frontend/index.tsx
 permissions:
   scopes:
     - storage:app

@@ -1,12 +1,12 @@
 # LotLatch phase status
 
-Updated **4 December 2026, IST**. **Phase 00 PASS: real development deployment, installation, Jira access and conditional-transaction proof verified. Phase 01 remains NOT STARTED.**
+Updated **8 December 2026, IST**. **Phase 00 PASS: real development deployment, installation, Jira access and conditional-transaction proof verified. Phase 01 is IN PROGRESS.**
 
 | Phase | Status | Evidence / next gate |
 |---|---|---|
 | Research blueprint | Prepared | Researched specification; current execution facts below |
 | 00 — Environment proof | **PASS** | [Full report](evidence/PHASE_00.md), [live race/replay](evidence/phase00-live-2.0.0.json), [predicates/recovery](evidence/phase00-recovery-2.1.0.json) |
-| 01 — Foundation | NOT STARTED | Reproducible foundation/build/test layout and actual CI; preserve registered identity |
+| 01 — Foundation | IN PROGRESS | Reproducible foundation/build/test layout and actual CI; preserve registered identity |
 | 02 — Domain engine | NOT STARTED | Deterministic policy and boundary/property tests |
 | 03 — Live integration | NOT STARTED | Product source authorization, atomic ledger/summary/registries and cap proof |
 | 04 — Product UX | NOT STARTED | Full native workflows/accessibility; current UI is a proof only |
@@ -18,7 +18,7 @@ Updated **4 December 2026, IST**. **Phase 00 PASS: real development deployment, 
 
 ## Verified coordinates
 
-- [AaryaMody1301/LotLatch](https://github.com/AaryaMody1301/LotLatch), initially empty; branch `phase/00-foundation`; [draft PR #1](https://github.com/AaryaMody1301/LotLatch/pull/1); no merge/force push.
+- [AaryaMody1301/LotLatch](https://github.com/AaryaMody1301/LotLatch), initially empty. Actual fetch/PR inspection on 8 December shows [PR #1](https://github.com/AaryaMody1301/LotLatch/pull/1) merged into main on 5 December IST, merge `fd741e827a477b2f9daeb2bfb6935b92623b85f5`. Phase 01 branch `phase/01-foundation` starts there; no merge was performed by this phase.
 - Official saved Forge login and matching browser identity verified as Aarya Mody. Credentials/account email/ID are excluded from public evidence; reuse the protected login.
 - Real Space **LotLatch**, `0d072640-c92c-4258-9851-c5083d276046`; actual Space/registration terms explicitly approved. No repeat approval needed for the same authorized target.
 - Generated app **400d2e6b-d33d-46a2-8864-6c7850abfd2a**; [scaffold provenance](evidence/PHASE_00_SCAFFOLD.md).
