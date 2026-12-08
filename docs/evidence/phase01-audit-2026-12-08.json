@@ -1,5 +1,4 @@
 {
-  "observedAtUtc": "2026-12-08",
   "command": "npm audit --omit=dev --json",
   "exitCode": 1,
   "vulnerabilities": {
@@ -41,5 +40,6 @@
         }
       ]
     }
-  ]
+  ],
+  "observedOnUtc": "2026-12-08"
 }

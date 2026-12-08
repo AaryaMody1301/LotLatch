@@ -2,7 +2,7 @@
 
 **Keep temporary exceptions temporary.** LotLatch is a Jira-native project for allocating authorized temporary manufacturing allowance to proposed lots. It does not measure physical usage or operate production.
 
-**Execution, 8 December 2026 IST:** Phase 00 passed with real development deployment, installation, asUser reads and conditional storage/idempotency evidence. Phase 01 foundation is under verification. The product evaluator and workflows are not implemented. See [phase status](docs/PHASE_STATUS.md), [Phase 00 evidence](docs/evidence/PHASE_00.md) and [Phase 01 evidence](docs/evidence/PHASE_01.md).
+**Execution, 8 December 2026 IST:** Phase 00 passed with real development deployment, installation, asUser reads and conditional storage/idempotency evidence. Phase 01 foundation **PASS**: clean install/checks, actual CI and native development **2.2.0** verified. The product evaluator and workflows are not implemented. See [phase status](docs/PHASE_STATUS.md), [Phase 00 evidence](docs/evidence/PHASE_00.md) and [Phase 01 evidence](docs/evidence/PHASE_01.md).
 
 ## Setup
 
@@ -85,7 +85,7 @@ Deployment remains manual on the established authorized development target, afte
 
 The repository is public. The short GitHub Actions workflow uses standard `ubuntu-24.04`, verified SHA-pinned actions, read-only contents permission, no retained artifacts/cache and no secrets/deployment. GitHub documents standard public-repository runners as independently free. Actual run results belong in the Phase 01 report; queued or missing CI is not a pass.
 
-Maintain **₹0 additional spending**. No card, paid plan, AI API, external host/database or new integration is required. The last measured Forge charges/forecast were $0 on 4 December; do not present them as a current invoice. Meter lag and January billing-continuity warning remain in [COST_BUDGET.md](docs/COST_BUDGET.md).
+Maintain **₹0 additional spending**. No card, paid plan, AI API, external host/database or new integration is required. The app usage page shows $0 charges/forecast on 8 December (Dec 1–8); this is a delayed meter observation, not a final invoice. Meter lag and January billing-continuity warning remain in [COST_BUDGET.md](docs/COST_BUDGET.md).
 
 The existing [MIT license](LICENSE) and decision D18 cover original LotLatch code. Preserve [third-party terms/notices](THIRD_PARTY_NOTICES.md), including Atlassian SDK terms; dependencies are not relicensed as MIT.
 

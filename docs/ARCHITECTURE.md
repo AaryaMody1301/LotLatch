@@ -42,7 +42,7 @@ Rovo calls only the read evaluator. A natural-language response never becomes an
 
 Normal native modules retain their module keys and registered app ID, with resource `src/frontend/index.tsx` and function `backend/resolvers.handler`. Shared types live in `src/shared/contracts.ts`, pure Result/error types in `src/domain/`, and narrow clock/current-user Jira ports in `src/backend/ports.ts`. Only static foundation readiness is exposed. The tested SDK derives actor identity from backend principal; this grants no privilege to later data operations.
 
-The Phase00 implementation is isolated under `proof/phase00/src/`, its real bridge driver remains `tests/live/phase00-proof.ts`, and both deployed entity declarations are retained. Domain/unit/integration/live test directories are distinct. Local esbuild compilation/import checks supplement strict TS; Forge CLI still owns native UI deployment bundling. Product evaluator, lifecycle and persistence adapters below remain planned.
+The Phase 00 implementation is isolated under `proof/phase00/src/`, its real bridge driver remains `tests/live/phase00-proof.ts`, and both deployed entity declarations are retained. Domain/unit/integration/live test directories are distinct. Local esbuild compilation/import checks supplement strict TS; Forge CLI still owns native UI deployment bundling. Product evaluator, lifecycle and persistence adapters below remain planned.
 
 ## Suggested product source layout
 

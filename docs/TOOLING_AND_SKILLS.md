@@ -1,6 +1,20 @@
 # Tools, skills and environment readiness
 
-## Current execution audit — 4 December 2026
+## Current foundation audit — 8 December 2026
+
+Reused the existing Cloud workspace, Node 24.22.3/npm 11.19.1/Forge 16.0.0, protected login and browser SSO. Inspected clean saved source, fetched actual merged Phase 00 history, and created phase/01-foundation from main fd741e8. Existing registered app/module identity and stored proof entities remain unchanged. No duplicate CLI, app, Space or plugin/integration.
+
+Current official runtime/module/UI Kit/resolver/deploy/pricing pages and installed SDK declarations were inspected; Node 24 remains supported. No callable Forge/ADS docs MCP or additional applicable coding/diagnosis skill was attached. Existing upstream builder source/Cloud runtime guidance supplied the workflow; unsafe deployment helper not executed.
+
+Exact new development tools: Biome 2.6.10, esbuild 0.28.2, direct yaml 2.9.1. No pre-existing package version changed. Clean local npm ci, strict check, lint, build, 15 non-live tests and Forge lint pass. Independent standard Ubuntu CI actually ran npm ci/verify successfully (run 48021204949). GitHub public standard runners are independently free; the permissions metadata endpoint's integration HTTP 403 did not prevent actual CI. No deployment secrets/artifacts/cache.
+
+Manual development 2.2.0 deploy from a1ba712 passes packaging/platform validation; both real native surfaces return readiness. The explicit CLI live smoke fails without targets and passes with existing approved targets/login; it does not rerun the used transaction fixture. Proof source is retained outside normal runtime imports. Production/staging untouched; product evaluator/workflows remain future phases.
+
+Current production audit: 0 high/critical, two moderate glob/minimatch findings with fixAvailable=true, installed versions latest within selected major lines; no forced/broad SDK change. React peer/deprecation/install-script-policy warnings remain; the independent clean build succeeds. Limited project secret scan and credential-store permissions passed without reading secrets. CLI-tree audit/Gitleaks/Semgrep not run.
+
+Current Dec 1–8 app meter shows $0 charges/forecast and displayed 7.717 GB-seconds, with one-hour delay/rounding. No new purchase/payment method/paid service; January continuity watch remains. [Complete Phase 01 evidence](evidence/PHASE_01.md).
+
+## Historical Phase 00 audit — 4 December 2026
 
 The actual workspace/repository were inspected before edits. The sole matching connected repository was initially empty, cloned without replacing unrelated work and initialized with the research baseline. Phase 00 now has a real registered/deployed/installed development proof; source lives at the root. Phase 01 has not started.
 
@@ -44,7 +58,7 @@ The participant should not need to manually write application code. They still n
 | Web research | Successful official-source searches and reads | None for research | Existing ChatGPT tools; plan limits apply | All |
 | Three research subagents | Used for rules/cost, competition/problems, technical feasibility; independent challenge returned | Recheck availability in next session | Current orchestration environment | Research, review |
 | GitHub connector | Read-only profile call confirmed AaryaMody1301 | Repository-specific write scope and chosen repository not yet exercised | Connected GitHub; intended Free use | 0–9 |
-| Node / npm | node24.22.3; npm11.19.1 verified | Pin supported project packages at scaffold | Current execution environment | 0–9 |
+| Node / npm | node24.22.3; npm 11.19.1 verified | Pin supported project packages at scaffold | Current execution environment | 0–9 |
 | git / gh | git2.56.1; gh2.46.0 binaries verified | CLI authentication is separate from connector authentication | Current execution environment | 0–9 |
 | Python | Python3.12.16 verified | No app runtime dependency | Documentation/inspection helpers | Research, 8 |
 | FFmpeg | FFmpeg7.1.5 verified | Actual recording capture, audio input and video source remain untested | Local editing; no paid assets required | 8 |

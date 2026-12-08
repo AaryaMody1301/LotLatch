@@ -1,0 +1,75 @@
+{
+  "observedOnUtc": "2026-12-08",
+  "testedImplementation": "a1ba712b3880d2b6fe861483b82454ab5101aac5",
+  "runtime": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "forgeCli": "16.0.0"
+  },
+  "deployment": {
+    "appId": "400d2e6b-d33d-46a2-8864-6c7850abfd2a",
+    "environment": "development",
+    "environmentId": "f0bc6d98-81ad-4fe2-9087-cc6077114f9d",
+    "version": "2.2.0",
+    "deployedAtUtc": "2026-12-08T08:36:53.899Z",
+    "site": "aaryamody0113.atlassian.net",
+    "installationId": "dd2cf62c-3216-4429-9a64-c98c585aad80",
+    "status": "Up-to-date"
+  },
+  "local": {
+    "cleanNpmCi": 0,
+    "typecheck": 0,
+    "lint": 0,
+    "build": 0,
+    "verify": 0,
+    "forgeLint": 0,
+    "tests": {
+      "domain": 1,
+      "unit": 11,
+      "integration": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "preExistingPackageVersionsChanged": 0,
+    "missingLiveTargetsExpectedExit": 1,
+    "liveCoordinateSmokeExit": 0,
+    "liveCoordinateObservedAtUtc": "2026-12-08T08:38:32.799Z"
+  },
+  "ci": {
+    "runId": 48021204949,
+    "url": "https://github.com/AaryaMody1301/LotLatch/actions/runs/48021204949",
+    "headSha": "a1ba712b3880d2b6fe861483b82454ab5101aac5",
+    "status": "completed",
+    "conclusion": "success",
+    "job": "foundation",
+    "npmCi": "success",
+    "verify": "success",
+    "runner": "ubuntu-24.04"
+  },
+  "nativeBrowserSmoke": {
+    "projectPage": "PASS",
+    "issueContext": "PASS",
+    "issueKey": "KAN-1",
+    "observedResponse": "LotLatch is being prepared. Allocation workflows are not available yet.",
+    "authentication": "Existing SSO reused",
+    "proofControlsExposed": false
+  },
+  "costObservation": {
+    "range": "Dec 1–8, 2026",
+    "displayedChargesUsd": 0,
+    "displayedForecastUsd": 0,
+    "displayedFunctionsGbSeconds": 7.717,
+    "displayedKvsReadsGb": 0,
+    "displayedKvsWritesGb": 0,
+    "displayedLogsGb": 0,
+    "meterDelay": "Up to one hour; GB values rounded",
+    "additionalPurchasesInr": 0,
+    "januaryBillingContinuityWatchRetained": true
+  },
+  "limitations": [
+    "No new conditional transaction race, source revocation or original acknowledgement-loss test",
+    "No product evaluator/workflows, staging/production release or Phase02 implementation",
+    "Two moderate production audit findings; limited pattern scan is not a full security audit",
+    "Meter observation is not a final invoice or hard spending cap"
+  ]
+}
