@@ -2,7 +2,7 @@
 
 ## Phase 02 deterministic engine — 2026-12-09 — PASS
 
-Implemented pure typed validation, explicit-time evaluation, bounded ADFv1 canonicalization/SHA-256, reviewed snapshots, immutable transitions/receipts and independent lifetime registry caps. Added synthetic canonical500/420/480, replay/drift/denial/redaction,48–50 event, UTF8 byte-boundary and seeded generated tests. Local 28-domain/42-total verify and actual CI pass at 6bc9e19; clean installation on the independent runner succeeded. Draft PR #3 is open; final report-only commit does not alter the tested engine. No dependency/manifest/runtime wiring changes, deployment or live app calls. Data model, decisions and test plan now distinguish internal plans from safe responses and local contracts from future live atomicity.
+Implemented pure typed validation, explicit-time evaluation, bounded ADFv1 canonicalization/SHA-256, reviewed snapshots, immutable transitions/receipts and independent lifetime registry caps. Added synthetic canonical500/420/480, replay/drift/denial/redaction,48–50 event, UTF8 byte-boundary and seeded generated tests. Local 28-domain/42-total verify and actual CI pass at 196486d; clean installation on the independent runner succeeded. Draft PR #3 is open; final report-only commit does not alter the tested engine. No dependency/manifest/runtime wiring changes, deployment or live app calls. Final hardening omits even the revision/history count from source-unavailable responses. Data model, decisions and test plan now distinguish internal plans from safe responses and local contracts from future live atomicity.
 
 ## Phase 01 foundation — 2026-12-08 — PASS
 

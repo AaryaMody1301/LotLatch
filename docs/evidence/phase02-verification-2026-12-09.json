@@ -1,6 +1,6 @@
 {
   "observedOnIst": "2026-12-09",
-  "testedImplementation": "6bc9e196daf110976b324a3b6ef355414c14372a",
+  "testedImplementation": "196486d9d52db85adf658e47982bd2ee81788097",
   "base": "d000f33bf8c6e8c83482712232baf1344b7e5da6",
   "gate": "PASS",
   "local": {
@@ -16,13 +16,13 @@
     "skipped": 0
   },
   "ci": {
-    "runId": 48246065418,
-    "headSha": "6bc9e196daf110976b324a3b6ef355414c14372a",
+    "runId": 48247293681,
+    "headSha": "196486d9d52db85adf658e47982bd2ee81788097",
     "status": "completed",
     "conclusion": "success",
     "npmCi": "success",
     "verify": "success",
-    "url": "https://github.com/AaryaMody1301/LotLatch/actions/runs/48246065418"
+    "url": "https://github.com/AaryaMody1301/LotLatch/actions/runs/48247293681"
   },
   "mutations": {
     "jiraForgeRuntimeCalls": 0,
@@ -38,5 +38,17 @@
     "Last verified deployment2.2.0 on8December; not reprobed/deployed in this phase",
     "Dated moderate dependency findings and January billing watch remain"
   ],
-  "nextPhase": "03 NOT STARTED"
+  "nextPhase": "03 NOT STARTED",
+  "security": {
+    "unavailableSourceReceiptOmittedFields": [
+      "revision",
+      "sourceId",
+      "sourceDigest",
+      "quantities",
+      "history",
+      "restorationPayload"
+    ],
+    "exactTransportFieldAssertion": "PASS",
+    "limitedProjectSecretPatternScanFiles": 104
+  }
 }
