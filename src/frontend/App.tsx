@@ -86,15 +86,15 @@ export function App() {
           <Button
             isDisabled={busy}
             onClick={() =>
-              run('Canonical allocation with real recovery window', async () => {
+              run('Controlled adapter acknowledgement drop after real CES commit', async () => {
                 setPending(true);
-                const r = value(await invoke('phase03.network', {}));
+                const r = value(await invoke('phase03.ackLoss', {}));
                 setPending(false);
                 return r;
               })
             }
           >
-            Confirm canonical 60 (response held 5 seconds)
+            Run controlled post-commit acknowledgement drop
           </Button>
           {pending && (
             <Button
@@ -166,6 +166,12 @@ export function App() {
             }
           >
             Prove synthetic policy registry cap in CES
+          </Button>
+          <Button
+            isDisabled={busy}
+            onClick={() => run('Known-missing issue asUser', () => invoke('phase03.negative', {}))}
+          >
+            Check known-missing issue
           </Button>
         </>
       )}

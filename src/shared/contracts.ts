@@ -56,7 +56,12 @@ export interface FoundationStatus {
 
 // Shared by the official makeResolver / makeInvoke pair. Validate input at runtime too.
 export type Definitions = {
-  'phase03.network': (request: Record<string, never>) => Promise<ApiResult<Mutation>>;
+  'phase03.ackLoss': (request: Record<string, never>) => Promise<ApiResult<Mutation>>;
+  'phase03.negative': (
+    request: Record<string, never>,
+  ) => Promise<
+    ApiResult<{ readonly sourceStatus: 'UNKNOWN' | 'DENIED'; readonly httpStatus: number }>
+  >;
   'phase03.preview': (request: Record<string, never>) => Promise<
     ApiResult<{
       readonly project: { id: string; key: string };

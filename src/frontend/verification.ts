@@ -67,7 +67,15 @@ export async function preview120(s: DemoState) {
       result.quantity.shortfall === 40,
     'Expected 80 remaining /40 short',
   );
-  return result;
+  const denied = await invoke(
+    'deviation.allocate',
+    allocation(s, 0, crypto.randomUUID(), 'DEMO-OVER-120', 120),
+  );
+  check(
+    !denied.ok && denied.reasons.includes('INSUFFICIENT_ALLOWANCE'),
+    'Server confirmation of120 must also refuse',
+  );
+  return { preview: result, denied };
 }
 export async function race(s: DemoState) {
   const results = await Promise.all([
@@ -158,6 +166,14 @@ export async function terminal(s: DemoState) {
     !hidden.ok && hidden.reasons.includes('SOURCE_UNAVAILABLE'),
     'Unavailable description must withhold ordinary record',
   );
+  const replayDenied = await invoke(
+    'deviation.allocate',
+    allocation(s, 1, s.body.raceIds[0], 'RACE-A', 60),
+  );
+  check(
+    !replayDenied.ok && replayDenied.reasons.includes('SOURCE_UNAVAILABLE'),
+    'Current source loss must withhold accepted historical allocation',
+  );
   const suspended = value(
     await invoke('deviation.suspend', {
       ...id(s, 2),
@@ -202,6 +218,7 @@ export async function terminal(s: DemoState) {
     evidenceLevel: 'LIVE_READABLE_ISSUE_WITH_UNAVAILABLE_DESCRIPTION_NOT_PERMISSION_REVOCATION',
     edit,
     hidden,
+    replayDenied,
     suspended,
     closed,
     replayed,

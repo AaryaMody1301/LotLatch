@@ -40,15 +40,38 @@ function operation(
 }
 
 export const handler = makeResolver<Definitions>({
-  async 'phase03.network'({ payload, context }) {
+  async 'phase03.negative'({ payload, context }) {
     return safe(async () => {
-      const started = Date.now();
+      if (!object(payload) || !keys(payload, [])) throw new BackendFault('INVALID_INPUT');
+      const d = demo(context);
+      await d.authorize();
+      const source = await d.jira.readIssue('999999999999999999');
+      if (source.status === 'READABLE' || ![403, 404].includes(source.httpStatus ?? 0))
+        throw new BackendFault('PLATFORM_UNAVAILABLE');
+      return {
+        ok: true,
+        value: { sourceStatus: source.status, httpStatus: source.httpStatus ?? 0 },
+      };
+    });
+  },
+  async 'phase03.ackLoss'({ payload, context }) {
+    return safe(async () => {
       if (!object(payload) || !keys(payload, [])) throw new BackendFault('INVALID_INPUT');
       const d = demo(context);
       await d.authorize();
       const s = await d.state(),
         spec = s?.body.commands[0];
       if (!s || !spec) throw new BackendFault('CONFIGURATION_REQUIRED');
+      const commit = d.repository.commit.bind(d.repository);
+      d.repository.commit = async (plan) => {
+        const outcome = await commit(plan);
+        if (outcome === 'COMMITTED') {
+          // Explicit controlled adapter fault AFTER a real CES commit. Never a network-loss claim.
+          console.info('PHASE03_CONTROLLED_ACK_DROP', s.body.allocation60Id);
+          throw new BackendFault('OUTCOME_UNKNOWN');
+        }
+        return outcome;
+      };
       const result = await d.service.mutate(spec.deviationId, {
         type: 'ALLOCATE',
         operationId: s.body.allocation60Id,
@@ -57,12 +80,6 @@ export const handler = makeResolver<Definitions>({
         partId: 'DEMO-PART',
         siteId: 'DEMO-SITE',
       });
-      // Hold only a real accepted acknowledgement to permit actual browser transport interruption.
-      // No fabricated failure/success. Replays have no delay. Fixed single fixture, DEV/operator guard.
-      if (result.ok && result.value.disposition === 'ACCEPTED')
-        await new Promise((resolve) =>
-          setTimeout(resolve, Math.max(0, Math.min(5000, 14000 - (Date.now() - started)))),
-        );
       return result;
     });
   },
