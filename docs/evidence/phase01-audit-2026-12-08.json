@@ -1,0 +1,45 @@
+{
+  "command": "npm audit --omit=dev --json",
+  "exitCode": 1,
+  "vulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 2,
+    "high": 0,
+    "critical": 0,
+    "total": 2
+  },
+  "packages": [
+    {
+      "name": "glob",
+      "severity": "moderate",
+      "fixAvailable": true,
+      "advisories": [
+        {
+          "title": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`",
+          "url": "https://github.com/advisories/GHSA-qxr8-q827-836c"
+        },
+        {
+          "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g"
+        }
+      ]
+    },
+    {
+      "name": "minimatch",
+      "severity": "moderate",
+      "fixAvailable": true,
+      "advisories": [
+        {
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249"
+        },
+        {
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4"
+        }
+      ]
+    }
+  ],
+  "observedOnUtc": "2026-12-08"
+}

@@ -2,15 +2,22 @@
   "name": "lotlatch",
   "version": "0.0.0",
   "private": true,
-  "description": "Registered Forge development-only Phase 0 conditional-transaction proof.",
+  "description": "Jira-native LotLatch foundation; product allocation workflows are not implemented yet.",
   "type": "module",
   "engines": {
     "node": ">=24.22.1 <25"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "node --import ./scripts/test-typescript.mjs --experimental-strip-types --test tests/unit/*.test.ts",
-    "verify": "npm run typecheck && npm test"
+    "lint": "biome check --error-on-warnings .",
+    "format": "biome check --write .",
+    "test:domain": "node --import ./scripts/test-typescript.mjs --experimental-strip-types --test tests/domain/*.test.ts",
+    "test:unit": "node --import ./scripts/test-typescript.mjs --experimental-strip-types --test tests/unit/*.test.ts",
+    "test:integration": "node --import ./scripts/test-typescript.mjs --experimental-strip-types --test tests/integration/*.test.ts",
+    "test:live": "node tests/live/deployment-smoke.mjs",
+    "test": "npm run test:domain && npm run test:unit",
+    "build": "node scripts/build.mjs",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run build && npm run test:integration"
   },
   "dependencies": {
     "@forge/api": "8.5.1",
@@ -26,7 +33,10 @@
   "devDependencies": {
     "@types/node": "24.10.1",
     "@types/react": "18.3.32",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "@biomejs/biome": "2.6.10",
+    "esbuild": "0.28.2",
+    "yaml": "2.9.1"
   },
   "license": "MIT"
 }

@@ -4,11 +4,21 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "forceConsistentCasingInFileNames": true,
     "outDir": "work/typescript",
     "jsx": "react-jsx",
     "esModuleInterop": true,
     "skipLibCheck": true,
     "types": ["node", "react"]
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "tests/**/*.ts"]
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "tests/**/*.ts",
+    "proof/phase00/src/**/*.ts",
+    "proof/phase00/src/**/*.tsx"
+  ]
 }

@@ -2,7 +2,7 @@
 
 This is a design specification, not a deployment record. Checked against official Forge documentation on 2 December 2026.
 
-Execution note, 4 December: the registered root app is deployed/installed as development 2.1.0. Both native modules, real asUser reads, conditional CES writes and replay/recovery passed on Jira Free. Flat root `src/` and `tests/` contain the bounded Phase 00 fixture; the product components below remain planned. See [live evidence](evidence/PHASE_00.md).
+Execution note, 4 December: the registered root app is deployed/installed as development 2.1.0. Both native modules, real asUser reads, conditional CES writes and replay/recovery passed on Jira Free. The bounded Phase 00 fixture passed in the original flat layout; the product components below remain planned. See [live evidence](evidence/PHASE_00.md).
 
 ## Chosen components
 
@@ -38,7 +38,13 @@ flowchart TD
 
 Rovo calls only the read evaluator. A natural-language response never becomes an authorization decision.
 
-## Suggested source layout
+## Phase 01 foundation mapping — 8 December 2026
+
+Normal native modules retain their module keys and registered app ID, with resource `src/frontend/index.tsx` and function `backend/resolvers.handler`. Shared types live in `src/shared/contracts.ts`, pure Result/error types in `src/domain/`, and narrow clock/current-user Jira ports in `src/backend/ports.ts`. Only static foundation readiness is exposed. The tested SDK derives actor identity from backend principal; this grants no privilege to later data operations.
+
+The Phase 00 implementation is isolated under `proof/phase00/src/`, its real bridge driver remains `tests/live/phase00-proof.ts`, and both deployed entity declarations are retained. Domain/unit/integration/live test directories are distinct. Local esbuild compilation/import checks supplement strict TS; Forge CLI still owns native UI deployment bundling. Product evaluator, lifecycle and persistence adapters below remain planned.
+
+## Suggested product source layout
 
 ```text
 src/
@@ -79,7 +85,7 @@ package-lock.json
 tsconfig.json
 ```
 
-Paths are proposed product implementation targets; the current Phase 00 proof uses the documented flat root layout. Preserve the real generated app ID `400d2e6b-d33d-46a2-8864-6c7850abfd2a`; do not register another app or manufacture an identity.
+The detailed feature paths above are proposed product targets; the smaller current foundation mapping is documented above. Preserve the real generated app ID `400d2e6b-d33d-46a2-8864-6c7850abfd2a`; do not register another app or manufacture an identity.
 
 ## Trust boundaries and request path
 

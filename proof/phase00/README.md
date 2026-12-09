@@ -1,10 +1,18 @@
-# Phase 00 development proof — verified
+# Phase 00 development proof — preserved harness
 
-**PASS, 4 December 2026 IST.** Official registration is integrated at the repository root. The isolated package moved to root `src/`, `tests/`, package/lockfile and tsconfig. `manifest.fragment.yml` remains historical preparation; preserve the real root app ID and do not register another app.
+**Historical PASS, 4 December 2026 IST.** Official registration is integrated at the repository root. The isolated package moved to root `src/`, `tests/`, package/lockfile and tsconfig. `manifest.fragment.yml` remains historical preparation; preserve the real root app ID and do not register another app.
 
 App **400d2e6b-d33d-46a2-8864-6c7850abfd2a**, Space **0d072640-c92c-4258-9851-c5083d276046**, DEVELOPMENT **f0bc6d98-81ad-4fe2-9087-cc6077114f9d**, installed on **aaryamody0113.atlassian.net**, Jira Free/one user. Latest runtime **2.1.0**, deployed/tested source **0d83111083a3bace218144fa92d1495137975879**.
 
 [Full report](../../docs/evidence/PHASE_00.md), [scaffold](../../docs/evidence/PHASE_00_SCAFFOLD.md), [initial live result](../../docs/evidence/phase00-live-2.0.0.json), [conditions/recovery](../../docs/evidence/phase00-recovery-2.1.0.json).
+
+## Phase 01 relocation — 8 December 2026
+
+Normal runtime entrypoints now use the foundation only. The proof source is preserved in `proof/phase00/src/`; the bridge driver remains `tests/live/phase00-proof.ts` and the nine mocked checks remain in `tests/unit/service.test.ts`. Formatting, one equivalent optional-chain check and explicit missing-receipt guards support stricter tooling; no proof allocation/reset behavior was added. The original deployed proof source and its evidence remain authoritative for the historical live results.
+
+To reproduce the deployed proof source for a genuinely necessary diagnostic, create a separate local worktree at `0d83111083a3bace218144fa92d1495137975879`, reuse the official CLI/login, and review its root manifest before an explicitly targeted development redeploy. This is a rollback that replaces the foundation on development; do not deploy it as an ordinary test command. Preserve both existing entities and records. Never manufacture another creation race by resetting the used fixture. The current `npm run test:live` is a read-only coordinate smoke, not this transaction suite.
+
+The controls and paths in the remainder describe the historical **2.1.0** proof deployment. They are not exposed by the Phase 01 manifest.
 
 ## Reuse tooling and login
 
