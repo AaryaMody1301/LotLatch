@@ -1,13 +1,13 @@
 # LotLatch phase status
 
-Updated **9 December 2026 IST**. **Phase 00 PASS; Phase 01 PASS. Phase 02 PASS. Phase 03 remains NOT STARTED.**
+Updated **9 December 2026 IST**. **Phase 00 PASS; Phase 01 PASS. Phase02 final hardening is under CI verification. Phase03 remains NOT STARTED.**
 
 | Phase | Status | Evidence / next gate |
 |---|---|---|
 | Research blueprint | Prepared | Specification; execution facts below |
 | 00 — Environment proof | **PASS**, 4 Dec | [Report](evidence/PHASE_00.md), real [race/replay](evidence/phase00-live-2.0.0.json) and [predicates/recovery](evidence/phase00-recovery-2.1.0.json) |
 | 01 — Foundation | **PASS**, 8 Dec | [Full report](evidence/PHASE_01.md); clean install, strict/lint/build, 15 non-live tests, actual CI and native development 2.2.0 wiring |
-| 02 — Domain engine | **PASS**,9 Dec | [Report](evidence/PHASE_02.md);28 domain/42 total non-live tests, strict/lint/build and actual CI at 6bc9e19 |
+| 02 — Domain engine | Final CI verification | [Report](evidence/PHASE_02.md);28 domain/42 total non-live tests, strict/lint/build and actual CI at 6bc9e19 |
 | 03 — Live integration | NOT STARTED | Product authorization, atomic ledger/summary/registries and caps |
 | 04 — Product UX | NOT STARTED | Full native workflows/accessibility; current UI is readiness only |
 | 05 — Differentiator | NOT STARTED | Source drift/restoration; Rovo optional |

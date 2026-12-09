@@ -216,7 +216,6 @@ export interface RedactedTerminalReceipt {
   readonly parentIssueId: string;
   readonly actorAccountId: string;
   readonly atUtc: string;
-  readonly revision: number;
   readonly sourceStatus: 'UNKNOWN';
 }
 // INTERNAL plan, never an API response: Phase03 must commit all writes/conditions atomically.

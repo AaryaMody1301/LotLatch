@@ -135,7 +135,6 @@ function response(record: Deviation, receipt: Receipt, ctx: Context): Transition
       parentIssueId: record.parentIssueId,
       actorAccountId: receipt.actorAccountId,
       atUtc: receipt.atUtc,
-      revision: receipt.revision,
       sourceStatus: 'UNKNOWN',
     };
   }

@@ -48,7 +48,6 @@ test('unavailable original source permits authorized stopping with exact redacti
       'parentIssueId',
       'actorAccountId',
       'atUtc',
-      'revision',
       'sourceStatus',
     ].sort(),
   );

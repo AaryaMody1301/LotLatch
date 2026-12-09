@@ -1,4 +1,4 @@
-# Phase 02 deterministic engine — PASS
+# Phase 02 deterministic engine — final hardening verification
 
 Completed **9 December 2026 IST**. The original 5–7 December target elapsed; actual execution falls within the revised 9–10 December forecast. **Phase 03 remains NOT STARTED.** This phase implements pure policy and command contracts, with no live integration or deployment.
 
@@ -92,3 +92,5 @@ Read 9 December2026:
 - [Query/type restrictions](https://developer.atlassian.com/platform/forge/storage-reference/entities-api-query/): only typed fields can be filtered; `any` is not a revision predicate.
 - [Official ADF schema](https://go.atlassian.com/adf-json-schema), actual redirect to https://unpkg.com/@atlaskit/adf-schema@57.7.83/dist/json-schema/v1/full.json; used for supported shapes, no dependency installation.
 - [Applied existing-app builder guidance](https://github.com/atlassian/forge-skills/blob/d3dfd7c428d85c4f899d5262ccec739a8e13a86e/skills/forge-app-builder/references/extend-existing-app.md). A speculative custom-entities URL returned 404 and supplied no assumption; the two requested official pages succeeded.
+
+Final receipt review removes the revision from unknown-source transport receipts to avoid exposing a history count. Exact-field tests now enforce the smaller DTO. All required local checks pass again (28 domain/42 total); updated-head CI is pending before final handoff. Earlier tested implementation/CI above are retained as observations, not a pass claim for pending CI.
