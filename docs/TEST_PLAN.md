@@ -164,3 +164,18 @@ For each gate record:
 All release decisions are currently **PENDING**. Block release for quota oversubscription, replay double allocation, unauthorized data access/mutation, false evidence freshness, broken independent installation, unbounded paid usage or misrepresented submission behavior. Minor cosmetic issues can remain with explicit documentation. If deployed concurrency cannot be proven, switch to the documented **Restoration Receipt** fallback and remove allocation-enforcement claims; do not mark the failed gate as passed.
 
 Final submission target: **20 December 2026, 18:00 IST**. Official deadline: **23 December, 01:30 IST**. Retain release availability through at least **15 February 2027** as the operating target. Verify current official dates again before submission: [Codegeist rules](https://codegeist2026.devpost.com/rules).
+
+## Phase 02 execution — 9 December 2026
+
+Pure engine tests now execute in `tests/domain/` using synthetic observations/IDs only. The original live rows remain pending for the PRODUCT workflow; no result below is a new Jira/Forge integration claim. Baseline Phase01 CI997595c and local15-test verify passed before policy edits.
+
+| Executed local coverage | Evidence level |
+|---|---|
+| D01–D06 quantity sequence, equality at1/1,000,000, malformed units, replay/conflicting semantics, historical receipts after later events | Pure commands + seeded independent accounting (12 seeds/runs ×24 proposals =288 proposals, plus accepted replays) |
+| D07–D12 window boundaries, equivalent IST/UTC, malformed dates, scope, absent approval, source drift, selected-description canonicalization, suspended/closed | Pure evaluator with explicit time/observations |
+| D13–D17 unsupported mutations, restoration failure,48–50 events, UTF8/JSON escaping,30/32KiB and1KiB terminal boundaries | Pure transitions/candidate serialization; no live failures induced |
+| D18–D24 independent lifetime caps, summary projection, linked explicit successor, exact lot rules/Unicode rejection, transport-independent semantic digest | Pure registry/command contracts; no deployed CAS claim |
+| Permission loss before replay; unavailable-source suspension/closure/replay; no parent/edit/reviewer; exact redacted response keys; forged actor input | Controlled trusted-observation cases; real Jira authority remains Phase03 |
+| Frozen approved snapshots, JSON key reordering, unsupported/malformed ADF/attributes, cyclic/sparse/accessor inputs, known SHA-256 comparison | Pure validation and independent node:crypto reference in tests only |
+
+Current domain suite:28 tests including the retained import-boundary test. Full verify:28 domain +11 unit +3 non-live integration =42 runtime tests, plus strict negative type cases. Test source includes no Forge imports. Local commands run: test:domain, typecheck, lint, verify (build included). Commit/actual CI outcome is recorded in [Phase02 evidence](evidence/PHASE_02.md) before closing the phase. These counts are named executed tests, not a coverage percentage or certification. No deployment, source-edit/revocation test, live concurrency, load, browser or seeder action ran in Phase02.

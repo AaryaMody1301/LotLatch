@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase02 deterministic engine — 2026-12-09 — verification in progress
+
+Implemented pure typed validation, explicit-time evaluation, bounded ADFv1 canonicalization/SHA-256, reviewed snapshots, immutable transitions/receipts and independent lifetime registry caps. Added synthetic canonical500/420/480, replay/drift/denial/redaction,48–50 event, UTF8 byte-boundary and seeded generated tests. Local28-domain/42-total verify passes; committed CI remains pending. No dependency/manifest/runtime wiring changes, deployment or live app calls. Data model, decisions and test plan now distinguish internal plans from safe responses and local contracts from future live atomicity.
+
 ## Phase 01 foundation — 2026-12-08 — PASS
 
 Created phase/01-foundation from the already-merged Phase 00 main history. Preserved registered app/module identity and data, moved temporary proof controls out of normal runtime, and added small pure-domain/shared/backend/native-UI boundaries, safe typed contracts and narrow adapter ports. Pinned free lint/format/build tools, reused Node 24/native tests/SDKs, and added explicit non-live and live check commands plus a least-privilege public-runner validation workflow. Setup, licenses, proof mapping and evidence are documented. No evaluator, production release or Phase 02 work. Clean npm ci, strict/lint/build checks, 15 non-live tests, Forge lint and actual GitHub CI all pass at a1ba712. Manually deployed development 2.2.0 and observed both real native readiness responses. Current charges/forecast $0 (delayed meter); two moderate production audit findings and January billing watch remain. Draft PR #2 is open, Phase 02 unstarted.

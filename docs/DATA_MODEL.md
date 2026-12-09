@@ -88,3 +88,39 @@ Closed history remains until an authorized deletion policy is implemented. Proto
 
 schemaVersion supports explicit additive migration. Test old record readability before a production deployment. Journals are application-preserved history, not cryptographically certified or administrator-proof immutable records.
 
+
+## Phase 02 executable model — 9 December 2026
+
+The pure TypeScript model is now implemented in `src/domain/`; product Custom Entity Store schemas/adapters remain Phase 03 work. No new entity, deployment or live data mutation occurred. The foundation manifest/lockfile are unchanged.
+
+`types.ts` defines immutable deviation/envelope, evidence/permission observations, reviewer policy, journal/receipts, registry, summaries and INTERNAL commit plans. Runtime validation recomputes accepted totals, checks unique UUIDs/lots, event order/revisions/lifecycle and the frozen approval snapshot. `schemaVersion=1`; every accepted event increments revision once, including CREATE/APPROVE. There is no journal pruning, refund, extension, cancellation or automatic reapproval. Operation UUID also serves as event identity. Quantities stay within 1–1,000,000; revisions use the positive signed32-bit range, and actual deviation revisions are bounded by 50 events.
+
+Part/site normalization uses the lot algorithm with a 64-character ceiling; lot ceiling remains40. UUIDs normalize to lowercase. Jira/project IDs are positive decimal strings of at most20 digits, actor IDs bounded to96 ASCII identifier characters, labels64 UTF8 bytes and terminal assertions/reasons/successor justification128 UTF8 bytes. Serialized size is checked independently, so escaping can still make a terminal event too large. These are prototype input bounds, not a permission mechanism.
+
+All persisted times normalize to millisecond UTC ISO strings. Inputs accept explicit Z/offset instants (including IST); invalid calendar dates, unspecified zones, negative-zero unknown offsets and precision beyond milliseconds fail closed. Server time is an explicit Context input; adapters must capture decision time after evidence reads. Approval may precede start, but a new approval at/after expiry is rejected. Accepted historical replay does not reactivate an expired/suspended/closed record.
+
+### Description canonicalization v1
+
+Only the selected description is fingerprinted. Sorted object keys; unchanged array order, text, whitespace, marks and attributes; no semantic interpretation, Unicode normalization or metadata hashing. The namespace is `lotlatch.description.v1` plus newline and canonical JSON, hashed with SHA-256 using native WebCrypto. `lotlatch.operation.v1` and `lotlatch.approval.v1` separately identify requests and reviewed snapshots. No additional dependency or external hash service.
+
+The conservative supported ADFv1 subset covers doc, paragraph, heading, text, lists/list items, blockquote, code block, hard break, rule and tables/rows/cells/headers. Text marks: strong, em, strike, code, underline, link, subsup, textColor and backgroundColor. Known attribute shapes follow the [official schema](https://go.atlassian.com/adf-json-schema), observed redirect to @atlaskit/adf-schema57.7.83. Numeric list/table geometry is conservatively restricted to whole valid bounds. Unknown nodes/marks/attributes, malformed structures, empty/whitespace-only sources, non-JSON values, sparse/accessor arrays, cycles, depth>32, >20,000 visited JSON values or >64KiB canonical data produce SOURCE_UNAVAILABLE. Valid ADF outside this subset remains unavailable; it is never silently stripped or approved.
+
+An APPROVE event stores the exact reviewed envelope/source/parent/project/predecessor snapshot and its digest, actor, policy revision, canonicalization version and fresh observation time. Validation rejects an altered cap, dates, scope, source binding or label against this snapshot. Hashes/application history are not administrator-proof certification.
+
+### Command and response boundaries
+
+`review` is read-only. `createDeviation`/`apply` return a proposed immutable state/summary/registry and required record/policy/registry revision conditions; **no commit is performed**. `evaluate` returns safely observable reasons and limit/allocated/remaining/requested/shortfall arithmetic. Its candidate-allocation byte calculation uses the same receipt constructor as confirmation, so preview refuses a write that cannot fit. Missing parent/source visibility withholds arithmetic.
+
+`Transition.commit` is INTERNAL adapter data. **Never serialize an entire Transition/CommitPlan to a browser.** Only `response` is a receipt transport value. A terminal action with original source unknown/denied returns only authorized parent/deviation ID, operation, actor/time/revision and sourceStatus UNKNOWN. It omits source identity/digest, totals, history and restoration payload. New allocation/activation cannot use this exception. Closure and closure replay require readable restoration evidence; all retries recheck current parent/edit/reviewer or ordinary source authority.
+
+Identical accepted UUID/semantics yields disposition REPLAY and `commit:null`, with the original receipt unchanged. For allocations, `currentEligibility` separately reports present reasons (including drift/expiry/duplicate). Changed semantic inputs conflict; expectedRevision/retryCount/actor/policy revision are not semantic request inputs. New stale commands conflict. Rejected proposals are not journal events.
+
+Successors require an actually stopped predecessor, current ordinary visibility, an explicit new envelope and human justification bound into the reviewed snapshot. Version1 links only records under the same readable parent/project/source; no automatic old-limit or unused-balance carry. The new record is DRAFT with zero allocations and occupies a new lifetime slot.
+
+### Capacity and future transaction mapping
+
+Ordinary resulting state <=48 events/30KiB. Each terminal change grows serialized state by <=1KiB; absolute <=50 events/32KiB. Both source observation and structural integrity are checked before planning. Actual UTF8 JSON byte counts, including escaping and duplicated approval snapshot, control admission. Summary <=1KiB. A full record cannot be silently reset.
+
+Policy configuration takes a trusted project-bound administrator observation, not a browser role flag. First policy creation reserves a project ID; deviation creation separately reserves a deviation ID in the same lifetime registry. Both caps are ten, closed records included. Two plans derived from one registry retain the same expected revision; only a real conditional store can choose the winner.
+
+[Current transactions](https://developer.atlassian.com/platform/forge/storage-reference/entities-transactions/) require all-or-nothing operations, unique keys, <=25 operations and <=4MB. Use distinct PHYSICAL keys such as `deviation:<id>` and `summary:<id>` although both share a logical deviation ID. Creation plans require record-notExists plus registry/policy conditions; mutations require record/policy conditions. The Phase 03 adapter must map nested payload/journal to declared `any` data and typed integer revision/header attributes. [Query/type restrictions](https://developer.atlassian.com/platform/forge/storage-reference/entities-api-query/) prohibit filtering `any`; do not use JSON payload/summary/query results as revision authority. These are supported platform rules and local command contracts, not a new live atomicity proof.
