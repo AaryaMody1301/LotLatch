@@ -98,6 +98,11 @@ export class Repository implements RepositoryPort {
       const e = error as { code?: unknown; responseDetails?: { status?: unknown } };
       if (e?.code === 'CONDITIONAL_CHECK_FAILED' && e.responseDetails?.status === 400)
         return 'CONFLICT';
+      console.warn('CES_COMMIT_UNCERTAIN', {
+        code:
+          typeof e?.code === 'string' && /^[A-Z0-9_]{1,64}$/.test(e.code) ? e.code : 'UNCLASSIFIED',
+        status: typeof e?.responseDetails?.status === 'number' ? e.responseDetails.status : 0,
+      });
       // A transport/server error can follow a real commit. Caller must retain UUID.
       throw new BackendFault('OUTCOME_UNKNOWN');
     }
