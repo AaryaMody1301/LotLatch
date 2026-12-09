@@ -33,6 +33,14 @@ export type SummaryEntity = Summary & {
   readonly sourceIssueId: string;
   readonly restorationIssueId: string | null;
 };
+type StoredDeviation = Omit<Deviation, 'approval' | 'predecessor' | 'revisionLabel'> & {
+  readonly approval?: NonNullable<Deviation['approval']>;
+  readonly predecessor?: NonNullable<Deviation['predecessor']>;
+  readonly revisionLabel?: string;
+};
+type StoredSummary = Omit<SummaryEntity, 'restorationIssueId'> & {
+  readonly restorationIssueId?: string;
+};
 export interface RepositoryPort {
   registry(): Promise<InstallationRegistry>;
   policy(projectId: string): Promise<ProjectPolicy | null>;
@@ -68,16 +76,23 @@ export class Repository implements RepositoryPort {
   }
   async record(id: string): Promise<Deviation | null> {
     if (!uuid(id)) throw new BackendFault('INVALID_INPUT');
-    const r = await this.store.entity<Deviation>(ENTITIES.record).get(recordKey(id));
-    if (r === undefined) return null;
+    const stored = await this.store.entity<StoredDeviation>(ENTITIES.record).get(recordKey(id));
+    if (stored === undefined) return null;
+    const r: Deviation = {
+      ...stored,
+      approval: stored.approval ?? null,
+      predecessor: stored.predecessor ?? null,
+      revisionLabel: stored.revisionLabel ?? '',
+    };
     if (r.deviationId !== id.toLowerCase() || recordReasons(r).length || bytes(r) > 32768)
       throw new BackendFault('INVALID_RECORD');
     return r;
   }
   async summary(id: string): Promise<SummaryEntity | null> {
     if (!uuid(id)) throw new BackendFault('INVALID_INPUT');
-    const s = await this.store.entity<SummaryEntity>(ENTITIES.summary).get(summaryKey(id));
-    if (s === undefined) return null;
+    const stored = await this.store.entity<StoredSummary>(ENTITIES.summary).get(summaryKey(id));
+    if (stored === undefined) return null;
+    const s: SummaryEntity = { ...stored, restorationIssueId: stored.restorationIssueId ?? null };
     if (
       s.deviationId !== id.toLowerCase() ||
       !integer(s.revision, 1) ||
@@ -124,13 +139,28 @@ export class Repository implements RepositoryPort {
       restorationIssueId: closed?.type === 'CLOSE' ? closed.restorationIssueId : null,
     };
     if (bytes(s) > 1024) throw new BackendFault('SUMMARY_TOO_LARGE');
+    // CES any accepts scalar/object/array values, not a top-level null; typed strings cannot be empty.
+    // Omit absent optional attributes physically and restore their domain values on strict reads.
+    // Domain byte bounds include the omitted fields and are therefore conservative for physical bytes.
+    const { approval, predecessor, revisionLabel, ...base } = r;
+    const storedRecord: StoredDeviation = {
+      ...base,
+      ...(approval ? { approval } : {}),
+      ...(predecessor ? { predecessor } : {}),
+      ...(revisionLabel ? { revisionLabel } : {}),
+    };
+    const { restorationIssueId, ...summaryBase } = s;
+    const storedSummary: StoredSummary = {
+      ...summaryBase,
+      ...(restorationIssueId ? { restorationIssueId } : {}),
+    };
     const tx = this.store
       .transact()
-      .set(recordKey(r.deviationId), r, {
+      .set(recordKey(r.deviationId), storedRecord, {
         entityName: ENTITIES.record,
         conditions: revision(c.recordRevision),
       })
-      .set(summaryKey(r.deviationId), s, {
+      .set(summaryKey(r.deviationId), storedSummary, {
         entityName: ENTITIES.summary,
         conditions: revision(c.recordRevision),
       })

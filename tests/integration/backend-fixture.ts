@@ -37,6 +37,14 @@ export async function backendFixture() {
       throw new Error('Summary validation rejected');
     }
     const all = [...(r.set ?? []), ...(r.check ?? [])];
+    for (const op of r.set ?? []) {
+      if (
+        Object.values(op.value as Record<string, unknown>).some(
+          (value) => value === null || value === '',
+        )
+      )
+        throw { code: 'INVALID_ENTITY_VALUE', responseDetails: { status: 400 } };
+    }
     if (new Set(all.map((o) => o.key)).size !== all.length)
       throw new Error('Duplicate physical transaction keys');
     for (const op of all) {

@@ -127,7 +127,9 @@ export const handler = makeResolver<Definitions>({
       return {
         ok: true,
         value: {
-          summaryMatches: JSON.stringify(summary) === JSON.stringify(expected.value),
+          summaryMatches: Object.entries(expected.value).every(
+            ([key, value]) => summary[key as keyof typeof summary] === value,
+          ),
           allocated: record.allocatedUnits,
           revision: record.revision,
           journalEvents: record.journal.length,

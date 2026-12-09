@@ -262,3 +262,20 @@ test('MOCKED SDK: changed policy rolls back both writes and conflict retry reche
   assert.equal((await f.repository.record(f.record.deviationId))?.revision, 2);
   assert.equal((await f.repository.summary(f.record.deviationId))?.revision, 2);
 });
+
+test('MOCKED CES type restrictions: absent approval/predecessor and optional blank label round-trip without top-level null/empty attributes', async () => {
+  const f = await backendFixture(),
+    s = new Service(f.actor, f.jira, f.repository, f.now);
+  const command = { ...f.command, deviationId: id(801), operationId: id(802), revisionLabel: '' };
+  const created = await s.create(command);
+  assert.ok(created.ok);
+  const stored = await f.repository.record(command.deviationId);
+  assert.ok(stored);
+  assert.equal(stored.approval, null);
+  assert.equal(stored.predecessor, null);
+  assert.equal(stored.revisionLabel, '');
+  const summary = await f.repository.summary(command.deviationId);
+  assert.equal(summary?.restorationIssueId, null);
+  assert.equal(stored.journal.length, 1);
+  assert.equal(stored.allocatedUnits, 0);
+});
