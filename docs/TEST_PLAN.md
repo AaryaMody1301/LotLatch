@@ -1,6 +1,6 @@
 # LotLatch verification plan
 
-**Status: all execution pending.** This document specifies tests; it does not claim a build, deployment, installation or successful test. Prepared 2 December 2026. The exact verified commit, environment, command and result must be entered in `PHASE_STATUS.md` during execution.
+**Execution update, 9 December 2026:** Phase 02 pure tests and non-live CI passed; see [evidence](evidence/PHASE_02.md). Product deployed/security/judge gates below remain pending unless separately evidenced. Original plan prepared 2 December; each executed result needs its exact commit, command and evidence.
 
 ## 1. Test strategy and evidence levels
 
@@ -33,7 +33,7 @@ Every accepted request is irreversible in the MVP. Tests must not reset capacity
 
 ## 3. Pure domain and property tests
 
-All rows are pending until executed.
+Phase 02 local coverage is mapped in the execution section below; these rows do not establish deployed behavior.
 
 | ID | Meaningful test | Expected invariant |
 |---|---|---|
@@ -167,15 +167,15 @@ Final submission target: **20 December 2026, 18:00 IST**. Official deadline: **2
 
 ## Phase 02 execution — 9 December 2026
 
-Pure engine tests now execute in `tests/domain/` using synthetic observations/IDs only. The original live rows remain pending for the PRODUCT workflow; no result below is a new Jira/Forge integration claim. Baseline Phase01 CI997595c and local15-test verify passed before policy edits.
+Pure engine tests now execute in `tests/domain/` using synthetic observations/IDs only. The original live rows remain pending for the PRODUCT workflow; no result below is a new Jira/Forge integration claim. Baseline Phase 01 CI997595c and local 15-test verify passed before policy edits.
 
 | Executed local coverage | Evidence level |
 |---|---|
 | D01–D06 quantity sequence, equality at1/1,000,000, malformed units, replay/conflicting semantics, historical receipts after later events | Pure commands + seeded independent accounting (12 seeds/runs ×24 proposals =288 proposals, plus accepted replays) |
 | D07–D12 window boundaries, equivalent IST/UTC, malformed dates, scope, absent approval, source drift, selected-description canonicalization, suspended/closed | Pure evaluator with explicit time/observations |
-| D13–D17 unsupported mutations, restoration failure,48–50 events, UTF8/JSON escaping,30/32KiB and1KiB terminal boundaries | Pure transitions/candidate serialization; no live failures induced |
+| D13–D17 unsupported mutations, restoration failure,48–50 events, UTF8/JSON escaping,30/32 KiB and1 KiB terminal boundaries | Pure transitions/candidate serialization; no live failures induced |
 | D18–D24 independent lifetime caps, summary projection, linked explicit successor, exact lot rules/Unicode rejection, transport-independent semantic digest | Pure registry/command contracts; no deployed CAS claim |
-| Permission loss before replay; unavailable-source suspension/closure/replay; no parent/edit/reviewer; exact redacted response keys; forged actor input | Controlled trusted-observation cases; real Jira authority remains Phase03 |
+| Permission loss before replay; unavailable-source suspension/closure/replay; no parent/edit/reviewer; exact redacted response keys; forged actor input | Controlled trusted-observation cases; real Jira authority remains Phase 03 |
 | Frozen approved snapshots, JSON key reordering, unsupported/malformed ADF/attributes, cyclic/sparse/accessor inputs, known SHA-256 comparison | Pure validation and independent node:crypto reference in tests only |
 
-Current domain suite:28 tests including the retained import-boundary test. Full verify:28 domain +11 unit +3 non-live integration =42 runtime tests, plus strict negative type cases. Test source includes no Forge imports. Local commands run: test:domain, typecheck, lint, verify (build included). Commit/actual CI outcome is recorded in [Phase02 evidence](evidence/PHASE_02.md) before closing the phase. These counts are named executed tests, not a coverage percentage or certification. No deployment, source-edit/revocation test, live concurrency, load, browser or seeder action ran in Phase02.
+Current domain suite:28 tests including the retained import-boundary test. Full verify:28 domain +11 unit +3 non-live integration =42 runtime tests, plus strict negative type cases. Test source includes no Forge imports. Local commands run: test:domain, typecheck, lint, verify (build included). Commit/actual CI outcome is recorded in [Phase 02 evidence](evidence/PHASE_02.md) before closing the phase. These counts are named executed tests, not a coverage percentage or certification. No deployment, source-edit/revocation test, live concurrency, load, browser or seeder action ran in Phase 02.

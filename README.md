@@ -2,7 +2,7 @@
 
 **Keep temporary exceptions temporary.** LotLatch is a Jira-native project for allocating authorized temporary manufacturing allowance to proposed lots. It does not measure physical usage or operate production.
 
-**Execution, 9 December 2026 IST:** Phase 00 passed with real development deployment, installation, asUser reads and conditional storage/idempotency evidence. Phase 01 foundation **PASS**: clean install/checks, actual CI and native development **2.2.0** verified. The pure domain engine is implemented and locally verified; Phase02 CI is pending. Live product adapters/workflows remain planned. See [phase status](docs/PHASE_STATUS.md), [Phase 00 evidence](docs/evidence/PHASE_00.md) and [Phase 01 evidence](docs/evidence/PHASE_01.md).
+**Execution, 9 December 2026 IST:** Phase 00 passed with real development deployment, installation, asUser reads and conditional storage/idempotency evidence. Phase 01 foundation **PASS**: clean install/checks, actual CI and native development **2.2.0** verified. Phase 02 pure policy engine **PASS**:28 domain tests/42 total non-live tests, strict/lint/build and actual CI. Live product adapters/workflows remain planned. See [phase status](docs/PHASE_STATUS.md), [Phase 00 evidence](docs/evidence/PHASE_00.md) and [Phase 01 evidence](docs/evidence/PHASE_01.md).
 
 ## Setup
 
@@ -91,4 +91,4 @@ The existing [MIT license](LICENSE) and decision D18 cover original LotLatch cod
 
 Read [AGENTS.md](AGENTS.md), [requirements](docs/PRODUCT_REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [data model](docs/DATA_MODEL.md), [tooling](docs/TOOLING_AND_SKILLS.md), [decisions](docs/DECISIONS.md) and [roadmap](docs/IMPLEMENTATION_ROADMAP.md) before changes. Research is context, not evidence of built features. Work one phase at a time from the complete prompt in `prompts/`.
 
-Phase02 API details and explicit Phase03 obligations are in [DATA_MODEL.md](docs/DATA_MODEL.md) and [current evidence](docs/evidence/PHASE_02.md). Domain commit plans are internal storage proposals; only their separate response is transport-safe.
+Phase 02 API details and explicit Phase 03 obligations are in [DATA_MODEL.md](docs/DATA_MODEL.md) and [current evidence](docs/evidence/PHASE_02.md). Domain commit plans are internal storage proposals; only their separate response is transport-safe.
