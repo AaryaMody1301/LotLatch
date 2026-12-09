@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 03 — 9 December 2026, in progress
+
+- Add current-user Jira/permission adapters, conditional CES repository, typed service/resolvers and resumable synthetic seeder.
+- Preserve Phase00 identity/data and pure policy engine. Add development-only live verification controls; product UX remains Phase04.
+- Add controlled adapter/security/retry/cap/seeder tests. Live deployment and exit gates remain pending in docs/evidence/PHASE_03.md.
+
 ## Phase 02 deterministic engine — 2026-12-09 — PASS
 
 Implemented pure typed validation, explicit-time evaluation, bounded ADFv1 canonicalization/SHA-256, reviewed snapshots, immutable transitions/receipts and independent lifetime registry caps. Added synthetic canonical500/420/480, replay/drift/denial/redaction,48–50 event, UTF8 byte-boundary and seeded generated tests. Local 28-domain/42-total verify and actual CI pass at 196486d; clean installation on the independent runner succeeded. Draft PR #3 is open; final report-only commit does not alter the tested engine. No dependency/manifest/runtime wiring changes, deployment or live app calls. Final hardening omits even the revision/history count from source-unavailable responses. Data model, decisions and test plan now distinguish internal plans from safe responses and local contracts from future live atomicity.

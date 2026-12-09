@@ -9,7 +9,11 @@ const manifest = parse(readFileSync('manifest.yml', 'utf8'));
 test('both native modules resolve to the registered foundation entrypoints', () => {
   assert.equal(manifest.app.id, 'ari:cloud:ecosystem::app/400d2e6b-d33d-46a2-8864-6c7850abfd2a');
   assert.equal(manifest.app.runtime.name, 'nodejs24.x');
-  assert.deepEqual(manifest.permissions.scopes.toSorted(), ['read:jira-work', 'storage:app']);
+  assert.deepEqual(manifest.permissions.scopes.toSorted(), [
+    'read:jira-work',
+    'storage:app',
+    'write:jira-work',
+  ]);
   const functions = manifest.modules.function;
   assert.equal(functions.length, 1);
   for (const kind of ['jira:issueContext', 'jira:projectPage']) {
@@ -26,7 +30,16 @@ test('both native modules resolve to the registered foundation entrypoints', () 
   // Preserve proof data declarations; normal runtime never exposes its write handlers.
   assert.deepEqual(
     manifest.app.storage.entities.map((entity: { name: string }) => entity.name),
-    ['phase00-proof', 'phase00-summary'],
+    [
+      'phase00-proof',
+      'phase00-summary',
+      'lotlatch-registry',
+      'lotlatch-policy',
+      'lotlatch-deviation',
+      'lotlatch-summary',
+      'lotlatch-demo',
+      'lotlatch-control',
+    ],
   );
 });
 
@@ -46,6 +59,16 @@ test('the installed resolver SDK ignores browser identity and accepts only the b
   await assert.rejects(
     handler({ call: { functionKey: 'phase00.allocate', payload: {} }, context: {} }),
     /no definition/,
+  );
+  assert.deepEqual(
+    await handler({
+      call: {
+        functionKey: 'deviation.view',
+        payload: { deviationId: '00000000-0000-4000-8000-000000000001' },
+      },
+      context: { accountId: 'forged', installContext: 'ari:cloud:jira::site/forged' },
+    }),
+    { ok: false, reasons: ['PERMISSION_DENIED'] },
   );
 });
 

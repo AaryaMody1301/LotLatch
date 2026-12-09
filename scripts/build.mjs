@@ -12,7 +12,7 @@ const backend = await build({
   platform: 'node',
   target: 'node24',
   format: 'esm',
-  external: ['@forge/resolver'],
+  external: ['@forge/resolver', '@forge/api', '@forge/kvs'],
   metafile: true,
 });
 const frontend = await build({

@@ -24,6 +24,7 @@ permissions:
   scopes:
     - storage:app
     - read:jira-work
+    - write:jira-work
 app:
   runtime:
     name: nodejs24.x
@@ -59,6 +60,112 @@ app:
             type: integer
           allocatedUnits:
             type: integer
+        indexes:
+          - revision
+      - name: lotlatch-registry
+        attributes:
+          schemaVersion:
+            type: integer
+          revision:
+            type: integer
+          deviationCount:
+            type: integer
+          projectPolicyCount:
+            type: integer
+          deviationIds:
+            type: any
+          projectIds:
+            type: any
+        indexes:
+          - revision
+      - name: lotlatch-policy
+        attributes:
+          schemaVersion:
+            type: integer
+          revision:
+            type: integer
+          projectId:
+            type: string
+          reviewerAccountIds:
+            type: any
+        indexes:
+          - revision
+      - name: lotlatch-deviation
+        attributes:
+          schemaVersion:
+            type: integer
+          revision:
+            type: integer
+          deviationId:
+            type: string
+          parentIssueId:
+            type: string
+          projectId:
+            type: string
+          sourceIssueId:
+            type: string
+          lifecycle:
+            type: string
+          envelope:
+            type: any
+          revisionLabel:
+            type: string
+          predecessor:
+            type: any
+          syntheticDemo:
+            type: boolean
+          approval:
+            type: any
+          allocatedUnits:
+            type: integer
+          journal:
+            type: any
+        indexes:
+          - revision
+      - name: lotlatch-summary
+        attributes:
+          deviationId:
+            type: string
+          parentIssueId:
+            type: string
+          projectId:
+            type: string
+          revision:
+            type: integer
+          lifecycle:
+            type: string
+          quantityLimit:
+            type: integer
+          allocatedUnits:
+            type: integer
+          startsAtUtc:
+            type: string
+          expiresAtUtc:
+            type: string
+          sourceIssueId:
+            type: string
+          restorationIssueId:
+            type: any
+        indexes:
+          - revision
+      - name: lotlatch-demo
+        attributes:
+          revision:
+            type: integer
+          projectId:
+            type: string
+          body:
+            type: any
+        indexes:
+          - revision
+      - name: lotlatch-control
+        attributes:
+          revision:
+            type: integer
+          kind:
+            type: string
+          body:
+            type: any
         indexes:
           - revision
   id: ari:cloud:ecosystem::app/400d2e6b-d33d-46a2-8864-6c7850abfd2a
