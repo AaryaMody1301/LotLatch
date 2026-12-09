@@ -1,6 +1,6 @@
 # LotLatch security and reliability threat model
 
-**Status: design specification; implementation and all controls remain unverified.** Prepared 2 December 2026. Read with `ARCHITECTURE.md`, `DATA_MODEL.md`, `API_INTEGRATIONS.md`, `COST_BUDGET.md` and `TEST_PLAN.md`. If an execution agent discovers a contradiction, resolve it in `DECISIONS.md` before changing the contract.
+**Execution note, 9 December 2026:** Phase 02 validates pure policy/receipt/capacity rules against controlled observations; see [evidence](evidence/PHASE_02.md). This does not verify real Jira authority, deployed product transactions or release controls. The following remains the design threat model. Prepared 2 December 2026. Read with `ARCHITECTURE.md`, `DATA_MODEL.md`, `API_INTEGRATIONS.md`, `COST_BUDGET.md` and `TEST_PLAN.md`. If an execution agent discovers a contradiction, resolve it in `DECISIONS.md` before changing the contract.
 
 ## 1. Product boundary
 

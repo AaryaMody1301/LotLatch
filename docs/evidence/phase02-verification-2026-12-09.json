@@ -1,0 +1,54 @@
+{
+  "observedOnIst": "2026-12-09",
+  "testedImplementation": "196486d9d52db85adf658e47982bd2ee81788097",
+  "base": "d000f33bf8c6e8c83482712232baf1344b7e5da6",
+  "gate": "PASS",
+  "local": {
+    "baselineVerify": 0,
+    "testDomain": 0,
+    "domainTests": 28,
+    "generatedProposals": 288,
+    "typecheck": 0,
+    "lint": 0,
+    "verify": 0,
+    "totalRuntimeTests": 42,
+    "failed": 0,
+    "skipped": 0
+  },
+  "ci": {
+    "runId": 48247293681,
+    "headSha": "196486d9d52db85adf658e47982bd2ee81788097",
+    "status": "completed",
+    "conclusion": "success",
+    "npmCi": "success",
+    "verify": "success",
+    "url": "https://github.com/AaryaMody1301/LotLatch/actions/runs/48247293681"
+  },
+  "mutations": {
+    "jiraForgeRuntimeCalls": 0,
+    "deployments": 0,
+    "newDependencies": 0,
+    "additionalPurchasesInr": 0
+  },
+  "evidenceLevel": "LOCAL_PURE_AND_NON_LIVE_CI",
+  "limitations": [
+    "Trusted observations are not live Jira authentication or source reads",
+    "Commit plans are not a live atomicity proof",
+    "Conservative ADF subset; unsupported sources remain unavailable",
+    "Last verified deployment2.2.0 on8December; not reprobed/deployed in this phase",
+    "Dated moderate dependency findings and January billing watch remain"
+  ],
+  "nextPhase": "03 NOT STARTED",
+  "security": {
+    "unavailableSourceReceiptOmittedFields": [
+      "revision",
+      "sourceId",
+      "sourceDigest",
+      "quantities",
+      "history",
+      "restorationPayload"
+    ],
+    "exactTransportFieldAssertion": "PASS",
+    "limitedProjectSecretPatternScanFiles": 104
+  }
+}
