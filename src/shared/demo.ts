@@ -42,11 +42,11 @@ export function demoCommand(state: DemoState, index: number): CreateCommand {
       partId: 'DEMO-PART',
       siteId: 'DEMO-SITE',
       unit: 'UNIT',
-      quantityLimit: index === 0 ? 500 : 100,
+      quantityLimit: index === 0 || index >= 3 ? 500 : 100,
       startsAtUtc: state.body.startsAtUtc,
       expiresAtUtc: state.body.expiresAtUtc,
     },
-    revisionLabel: 'SYNTHETIC A',
+    revisionLabel: index >= 3 ? 'SYNTHETIC; review current Jira' : 'SYNTHETIC A',
     predecessor: null,
     syntheticDemo: true,
   };
