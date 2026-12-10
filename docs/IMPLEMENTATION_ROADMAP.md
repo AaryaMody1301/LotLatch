@@ -2,7 +2,7 @@
 
 ## Target and feasibility gate
 
-Execution update, **9 December 2026 IST: Phases 00/01/02 PASS**. Phase 00 closed 4 December; Phase 01 completed 8 December with real native development 2.2.0; Phase 02 pure policy/tests and actual CI passed 9 December. [Domain evidence](evidence/PHASE_02.md) records contracts and limitations. Phase 03 live integration ran9–10 December and its final reporting CI is being recorded; Phase 04 remains unstarted. Resolve the January billing continuity watch before judge readiness.
+Execution update, **9 December 2026 IST: Phases 00/01/02/03 PASS**. Phase 00 closed 4 December; Phase 01 completed 8 December with real native development 2.2.0; Phase 02 pure policy/tests and actual CI passed 9 December. [Domain evidence](evidence/PHASE_02.md) records contracts and limitations. Phase 03 live integration passed9–10 December with actual CI; Phase 04 remains unstarted. Resolve the January billing continuity watch before judge readiness.
 
 **Replan, 8 December IST:** Phase 01 actually started today on the merged Phase 00 base. Remaining dates below are revised forecasts, not completed work. The same internal deadline leaves about twelve calendar days; roughly 42–65 focused hours remain after the foundation. Optional Rovo/polish are first cuts. Subsequent phases still require their own prompts and all exit gates.
 

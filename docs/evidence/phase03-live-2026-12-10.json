@@ -1,5 +1,5 @@
 {
-  "gate": "LIVE_GATES_PASSED_FINAL_REPORT_CI_PENDING",
+  "gate": "PASS",
   "captureFormat": "Sanitized selected fields transcribed from actual tool observations; later DOM captures preserve rendered response fields",
   "accountRedaction": "actorAccountId is replaced with operator-1 in public evidence",
   "testedImplementation": "8f72bdd7e85525cdb55e756205f79809396f5398",
@@ -506,5 +506,27 @@
     "files": 121,
     "matches": 0,
     "coverage": "high-signal project patterns, not a full audit"
+  },
+  "validationCommit": "dd7c67cdd33cc879a4898154f89fef2b9593832b",
+  "validationCi": {
+    "runId": 48498059699,
+    "headSha": "dd7c67cdd33cc879a4898154f89fef2b9593832b",
+    "status": "completed",
+    "conclusion": "success",
+    "npmCi": "success",
+    "verify": "success",
+    "url": "https://github.com/AaryaMody1301/LotLatch/actions/runs/48498059699"
+  },
+  "localChecks": {
+    "domain": 28,
+    "unit": 11,
+    "integration": 14,
+    "failed": 0,
+    "skipped": 0,
+    "typecheck": 0,
+    "lint": 0,
+    "build": 0,
+    "verify": 0,
+    "forgeLint": 0
   }
 }

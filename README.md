@@ -2,7 +2,7 @@
 
 **Keep temporary exceptions temporary.** LotLatch is a Jira-native project for allocating authorized temporary manufacturing allowance to proposed lots. It does not measure physical usage or operate production.
 
-**Execution, 10 December 2026 IST:** Phases00/01/02 passed. Phase 03 implements real asUser evidence/authorization and conditional CES allocation, with live workflow/cap/recovery proofs completed; final report/support CI is being recorded. Current development is **3.4.0**. Complete product UX remains Phase 04. See [phase status](docs/PHASE_STATUS.md) and [Phase 03 evidence](docs/evidence/PHASE_03.md).
+**Execution, 10 December 2026 IST:** Phases00/01/02 passed. Phase 03 **PASS**: real asUser evidence/authorization and conditional CES allocation, live workflow/cap/recovery proofs,53 checks and actual clean-install CI. Current development is **3.4.0**. Complete product UX remains Phase 04. See [phase status](docs/PHASE_STATUS.md) and [Phase 03 evidence](docs/evidence/PHASE_03.md).
 
 ## Setup
 
@@ -87,7 +87,7 @@ Deployment remains manual on the established authorized development target, afte
 
 The repository is public. The short GitHub Actions workflow uses standard `ubuntu-24.04`, verified SHA-pinned actions, read-only contents permission, no retained artifacts/cache and no secrets/deployment. GitHub documents standard public-repository runners as independently free. Actual run results belong in the Phase 01 report; queued or missing CI is not a pass.
 
-Maintain **₹0 additional spending**. No card, paid plan, AI API, external host/database or new integration is required. The app table on10 December (Dec 1–10) shows $0 charges/forecast,30.4253/200,000 GB-seconds,0.0002/0.1GB reads and0.0001/0.1GB writes; it may lag one hour and is not a final invoice. Meter lag and January billing-continuity warning remain in [COST_BUDGET.md](docs/COST_BUDGET.md).
+Maintain **₹0 additional spending**. No card, paid plan, AI API, external host/database or new integration is required. The app table on 10 December (Dec 1–10) shows $0 charges/forecast,30.4253/200,000 GB-seconds,0.0002/0.1GB reads and0.0001/0.1GB writes; it may lag one hour and is not a final invoice. Meter lag and January billing-continuity warning remain in [COST_BUDGET.md](docs/COST_BUDGET.md).
 
 The existing [MIT license](LICENSE) and decision D18 cover original LotLatch code. Preserve [third-party terms/notices](THIRD_PARTY_NOTICES.md), including Atlassian SDK terms; dependencies are not relicensed as MIT.
 
@@ -95,6 +95,6 @@ Read [AGENTS.md](AGENTS.md), [requirements](docs/PRODUCT_REQUIREMENTS.md), [arch
 
 Phase 03 [live runbook](tests/live/PHASE_03.md) explains explicit execution and evidence levels. The seeder retained four actual synthetic Tasks (KAN-2 throughKAN-5), used real CREATE/APPROVE/allocation commands, and recorded assigned IDs/UUIDs. A controlled adapter acknowledgement drop after an actual Forge commit proved480-before-retry and original-receipt replay; it is not a browser network-loss claim. Free-site permission limits and the isolated synthetic-project CES cap control are explicit in the report.
 
-**The development installation is full:** ten lifetime slots, including closed records. Seven unapproved500-unit drafts remain for later review/allocation UX. Additional creation requires a fresh authorized installation/target; do not delete/reset history. The optional label/reviewer setup does not certify engineering approval, physical restoration or separation of duties. The full Phase 04 prompt is handed off only after the final Phase 03 decision.
+**The development installation is full:** ten lifetime slots, including closed records. Seven unapproved500-unit drafts remain for later review/allocation UX. Additional creation requires a fresh authorized installation/target; do not delete/reset history. The optional label/reviewer setup does not certify engineering approval, physical restoration or separation of duties. The complete [Phase 04 prompt](prompts/PHASE_04.md) is ready for handoff; that phase is not started.
 
 `node tests/live/phase03-evidence.mjs docs/evidence/phase03-live-2026-12-10.json` validates the explicitly selected **saved** capture; it performs no fresh live mutation and fails on absent/incomplete evidence. CI/verify never silently skip or report live results. Domain commit plans/registry reservations stay internal; only authorized DTOs reach the browser.

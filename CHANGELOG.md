@@ -1,12 +1,12 @@
 # Changelog
 
-## Phase 03 —9–10 December 2026, live gates passed / final CI pending
+## Phase 03 —9–10 December 2026, PASS
 
 - Implement direct asUser Jira/permission observations, trusted actor/installation authorization, typed service/resolvers and revision-conditioned CES record+summary/policy/registry transactions.
 - Preserve Phase 00 data/identity and pure engine. Add only write:jira-work for explicit synthetic Jira writes; existing development installation upgraded,16 indexes ACTIVE, final development 3.4.0.
 - Add resumable four-Task seeder and bounded native verification. Real420/480, race, replay/duplicate, source drift, UNKNOWN terminal closure and lifetime cap proofs passed; controlled acknowledgement loss and synthetic-project CES controls are labelled precisely.
 - Correct real422 top-level-null/empty-string CES mapping; original Task IDs and UUIDs resumed without reset. Ten lifetime slots remain occupied, seven unapproved drafts retained.
-- 53 non-live tests/type/lint/build and source8f72bdd CI pass; report, sanitized live/cost captures and runbook record permission/freshness/billing limits. Full product UX/production are later phases.
+- 53 non-live tests/type/lint/build and actual source8f72bdd plus validationdd7c67c CI pass; report, sanitized live/cost captures and runbook record permission/freshness/billing limits. Full product UX/production are later phases.
 
 ## Phase 02 deterministic engine — 2026-12-09 — PASS
 
