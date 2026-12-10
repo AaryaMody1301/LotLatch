@@ -143,6 +143,16 @@ Record tested commit, manifest scopes, Forge version, deployment environment, ap
 UI Kit constrains bespoke layout but reduces custom bundle and accessibility work. Bounded journals constrain scale but make atomic accounting understandable. Jira-only source evidence reduces integration scope at the cost of excluding external engineering drawings. Read-only Rovo adds convenience without letting a model grant authority. The main cost of these choices is a deliberately small coordination product rather than a comprehensive quality system.
 
 
-## Phase 02 pure engine — 9 December2026
+## Phase 02 pure engine — 9 December 2026
 
 The domain modules now implement typed observations, validation, canonicalization/SHA-256, one evaluator, immutable lifecycle/receipt plans and bounded registries. Normal runtime remains the foundation readiness-only wiring. Context is a trusted adapter input, not proof of Jira authority; only safe response DTOs may reach callers. Internal commit plans must be mapped to a real atomic record/summary/registry/policy transaction in Phase 03. [Contracts](DATA_MODEL.md), [local/CI evidence](evidence/PHASE_02.md). No deployment/integration occurred in this phase.
+
+## Phase 03 implementation —10 December 2026
+
+The actual backend now comprises Jira/asUser and permission adapters, trusted runtime authorization, strict CES repository, service orchestration and explicit typed resolvers. Native module keys/registered identity remain unchanged; both real surfaces rendered3.4.0 and the project page executed the live workflow. Full native UX is still Phase 04.
+
+`observe` resolves parent/project, issue-level Edit permission and selected source (and restoration where needed), then captures server decision time. Policy/state are reread on each of at most two conditional-conflict retries. The pure engine alone constructs plans; repository commits record+summary with policy check and optional registry reservation. Unknown responses remain OUTCOME_UNKNOWN, retaining UUID. Queries, issue properties, TTL, UI visibility and cached source data never become authority.
+
+A finite development-only operator harness invokes the same product resolvers. Four synthetic Jira Tasks and all operation IDs/progress are persisted; POST intent is saved before one creation attempt, then uncertain outcomes require bounded marker discovery/direct read. Real accepted420/60, race/replay/drift/closure/cap results are in [Phase 03 evidence](evidence/PHASE_03.md). Isolated CES policy-cap controls use synthetic project/admin observations, not product policy or extra Jira projects. No generic reset/deletion exists. The ten development slots remain full, including the closed fixture.
+
+Flat physical CES attributes omit absent top-level null/blank optional values and reconstruct domain null/blank on strict reads; no accepted journal is rewritten or evicted. Actual source reads and Forge commits still have the documented freshness gap. No external service, SQL, production deployment or scheduler was added.

@@ -127,3 +127,11 @@ At-rest state is bounded at roughly 330 KiB plus policy/registry per installatio
 
 Phase 00 current-plan, usage and payment observations are LIVE VERIFIED within the limits above. Product forecasts are not measured invoices. Phase 06 must measure representative product deltas; Phase 07 must recheck remaining allowances, invoice state and the January billing notice before judge access. If the workflow cannot stay within budget, remove optional features or pause with the concrete reason.
 
+
+## Phase 03 observation —10 December 2026
+
+Current Dec 1–10 **table**, [capture](evidence/phase03-cost-2026-12-10.json): **$0 extra charges/$0 forecast**, functions **30.4253 of 200,000 GB-seconds**, KVS reads **0.0002 of0.1GB**, writes **0.0001 of0.1GB**, logs **0GB rounded of1GB**. The pre-run9 Dec table showed8.0005 GB-seconds. Estimator-link projections (including a different compute figure) are not reported as actual usage. One-hour meter lag prevents an exact incremental charge for the latest proof; this is not a final invoice/hard₹0 cap.
+
+Five bounded reviewed development deployments/one installation scope upgrade, four synthetic Tasks and finite race/recovery/cap controls; no load/polling/scheduler/delete/reset. Node/npm/CLI/SDK/login and free public standard CI reused, zero new dependency/service/card/plan/model/credit purchases: **₹0 additional purchases**. Accepted state and lifetime slots remain. Real KVS writes occurred even where meter rounding is small. All app environments/installations aggregate toward allowances.
+
+January billing-continuity warning versus the within-free/no-balance policy remains a Phase 07 watch item; payment/invoice screens were not re-audited and no card was added. Future new installations/traffic need continued meter checks. Current usage is far below the selected allowances, not a platform-enforced spending ceiling.

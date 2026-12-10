@@ -147,3 +147,9 @@ The deployment helper at the reviewed commit builds shell commands from interpol
 Repository creation is supported by the connected GitHub surface but remains unexecuted. Multi-file editing and Node commands are proven. CLI installation is proven; authentication, registration, real API calls from an app, deployment, installation and browser UI behavior remain pending. Production sharing, an independent judge site, screen capture and Devpost submission remain later phase gates.
 
 Check each capability in sequence with real evidence. Do not treat code generation, a plugin save, a simulated UI or a mock test as proof of live deployment.
+
+## Phase 03 actual inventory —9–10 December 2026
+
+Reused ready Cloud workspace, Node24.22.3/npm11.19.1, Forge16, protected official login/browser SSO, exact pinned SDKs and public GitHub standard CI. No duplicate tools/new integration/dependency upgrade. Callable Forge/ADS documentation MCP and additional coding/diagnosis plugin were unavailable; saved official Forge builder/debugger guidance, current official REST/storage/context/rate-limit/CLI/pricing pages and installed declarations were used. Upstream unsafe shell deployment helper, raw-payload debugging and automatic broad upgrades were not used.
+
+Direct argv launcher with shell:false preserved proxy/CA/TLS. Actual development3.0.0–3.4.0 package/deploy, scope upgrade,16 ACTIVE indexes, current asUser/CES/native tests and actual CI succeeded within the report's limits. After the10 Dec restart, saved source/CI/deployment/login/state were checked before continuing. No credentials were read or re-requested. Current meter $0 charges/forecast with lag; January watch remains. [Phase 03 report](evidence/PHASE_03.md).

@@ -72,6 +72,26 @@ test('MOCKED Jira: bounded Retry-After including dates, no early retry and no un
   assert.equal((await j.readIssue('10000')).status, 'READABLE');
   assert.deepEqual(waits, [1000]);
   assert.equal(calls, 2);
+  let dateCalls = 0;
+  const dateWaits: number[] = [];
+  const dateHeader = new Date(now + 2000).toUTCString();
+  const dated = new Jira(
+    async () =>
+      response(
+        ++dateCalls === 1 ? 429 : 200,
+        { id: '10000', fields: { project: { id: '100' }, description: description() } },
+        dateHeader,
+      ),
+    () => now,
+    async (ms) => {
+      dateWaits.push(ms);
+      now += ms;
+    },
+    () => 0,
+  );
+  assert.equal((await dated.readIssue('10000')).status, 'READABLE');
+  assert.deepEqual(dateWaits, [2000]);
+  assert.equal(dateCalls, 2);
   let longCalls = 0;
   const long = new Jira(
     async () => {
