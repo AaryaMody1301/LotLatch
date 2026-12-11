@@ -1,0 +1,532 @@
+{
+  "gate": "PASS",
+  "captureFormat": "Sanitized selected fields transcribed from actual tool observations; later DOM captures preserve rendered response fields",
+  "accountRedaction": "actorAccountId is replaced with operator-1 in public evidence",
+  "testedImplementation": "8f72bdd7e85525cdb55e756205f79809396f5398",
+  "appId": "400d2e6b-d33d-46a2-8864-6c7850abfd2a",
+  "environment": "development",
+  "site": "aaryamody0113.atlassian.net",
+  "captured": {
+    "retry": {
+      "name": "Retry pending original UUID",
+      "result": {
+        "currentEligibility": {
+          "eligible": false,
+          "observedAtUtc": "2026-12-10T07:21:48.484Z",
+          "quantity": {
+            "allocated": 480,
+            "limit": 500,
+            "remaining": 20,
+            "requested": 60,
+            "shortfall": 40
+          },
+          "reasons": [
+            "ALREADY_ALLOCATED",
+            "INSUFFICIENT_ALLOWANCE"
+          ]
+        },
+        "disposition": "REPLAY",
+        "receipt": {
+          "actorAccountId": "operator-1",
+          "allocatedAfter": 480,
+          "allocatedBefore": 420,
+          "atUtc": "2026-12-10T07:20:55.615Z",
+          "descriptionDigest": "ec18ef302647b8d1e996788106fdaeb76d79d2443db371981ddc5680e74d7ed8",
+          "deviationId": "546840b0-188d-4816-997b-74dc5a6393d9",
+          "lot": "DEMO-NEW-60",
+          "operationId": "d43b359b-f289-48d0-9e97-d3669b66d416",
+          "partId": "DEMO-PART",
+          "policyRevision": 1,
+          "priorRevision": 3,
+          "quantity": 60,
+          "revision": 4,
+          "semanticDigest": "cece4f0da759b2bd2522d4b7787772eaeacfcc3b6541cc6c596c25af97254e57",
+          "siteId": "DEMO-SITE",
+          "sourceObservedAtUtc": "2026-12-10T07:20:55.615Z",
+          "type": "ALLOCATE"
+        }
+      },
+      "status": "OBSERVED"
+    },
+    "persistedBeforeRetry": {
+      "name": "Persisted canonical state",
+      "result": {
+        "ok": true,
+        "value": {
+          "allocated": 480,
+          "journalEvents": 4,
+          "revision": 4,
+          "summaryMatches": true
+        }
+      },
+      "status": "OBSERVED"
+    },
+    "ackDrop": {
+      "message": "{\"ok\":false,\"reasons\":[\"OUTCOME_UNKNOWN\"]}",
+      "name": "Controlled adapter acknowledgement drop after real CES commit",
+      "status": "FAILED_OR_UNCERTAIN"
+    },
+    "shortfall": {
+      "name": "Canonical 120",
+      "result": {
+        "denied": {
+          "ok": false,
+          "reasons": [
+            "INSUFFICIENT_ALLOWANCE"
+          ]
+        },
+        "preview": {
+          "eligible": false,
+          "observedAtUtc": "2026-12-10T07:20:33.323Z",
+          "quantity": {
+            "allocated": 420,
+            "limit": 500,
+            "remaining": 80,
+            "requested": 120,
+            "shortfall": 40
+          },
+          "reasons": [
+            "INSUFFICIENT_ALLOWANCE"
+          ]
+        }
+      },
+      "status": "OBSERVED"
+    },
+    "seed": {
+      "status": "OBSERVED",
+      "name": "CREATE SYNTHETIC LOTLATCH DATA",
+      "result": {
+        "status": "SEEDED_WITH_ACCEPTED_420",
+        "consistency": {
+          "allocated": 420,
+          "journalEvents": 3,
+          "revision": 3,
+          "summaryMatches": true
+        },
+        "issues": {
+          "parent": {
+            "id": "10001",
+            "key": "KAN-2"
+          },
+          "source": {
+            "id": "10002",
+            "key": "KAN-3"
+          },
+          "otherSource": {
+            "id": "10003",
+            "key": "KAN-4"
+          },
+          "restoration": {
+            "id": "10004",
+            "key": "KAN-5"
+          }
+        }
+      }
+    },
+    "race": {
+      "status": "OBSERVED",
+      "name": "Concurrent 60 + 60",
+      "result": {
+        "results": [
+          {
+            "ok": true,
+            "value": {
+              "disposition": "ACCEPTED",
+              "currentEligibility": null,
+              "receipt": {
+                "operationId": "cba65bb6-9f20-4479-9073-b4d09eec6027",
+                "semanticDigest": "93c6d77f5de8461c423469b1a47e622c34bc14c8d41974c2093c2bdf8589b525",
+                "deviationId": "11cb6423-b48f-4f79-85ad-1c124fdcd604",
+                "actorAccountId": "operator-1",
+                "atUtc": "2026-12-09T08:05:43.623Z",
+                "priorRevision": 2,
+                "revision": 3,
+                "policyRevision": 1,
+                "type": "ALLOCATE",
+                "lot": "RACE-A",
+                "quantity": 60,
+                "partId": "DEMO-PART",
+                "siteId": "DEMO-SITE",
+                "allocatedBefore": 0,
+                "allocatedAfter": 60,
+                "descriptionDigest": "f86fc2d19ef8dc8c9fe4571d3c1464694d260f9dff744ac63336e8b9350169e8",
+                "sourceObservedAtUtc": "2026-12-09T08:05:43.623Z"
+              }
+            }
+          },
+          {
+            "ok": false,
+            "reasons": [
+              "INSUFFICIENT_ALLOWANCE"
+            ]
+          }
+        ],
+        "persisted": {
+          "summaryMatches": true,
+          "allocated": 60,
+          "revision": 3,
+          "journalEvents": 3
+        }
+      }
+    },
+    "predicates": {
+      "status": "OBSERVED",
+      "name": "Predicates",
+      "result": {
+        "creation": {
+          "predicate": "NOT_EXISTS",
+          "result": "CONFLICT",
+          "unchanged": true
+        },
+        "stale": {
+          "predicate": "STALE_POLICY",
+          "result": "CONFLICT",
+          "unchanged": true
+        }
+      }
+    },
+    "replay": {
+      "name": "Historical replay and duplicate lot",
+      "status": "OBSERVED",
+      "result": {
+        "conflict": {
+          "ok": false,
+          "reasons": [
+            "IDEMPOTENCY_CONFLICT"
+          ]
+        },
+        "duplicate": {
+          "ok": false,
+          "reasons": [
+            "ALREADY_ALLOCATED",
+            "INSUFFICIENT_ALLOWANCE"
+          ]
+        },
+        "persistedBefore": {
+          "allocated": 480,
+          "journalEvents": 4,
+          "revision": 4,
+          "summaryMatches": true
+        },
+        "persistedAfter": {
+          "allocated": 480,
+          "journalEvents": 4,
+          "revision": 4,
+          "summaryMatches": true
+        },
+        "result": {
+          "currentEligibility": {
+            "eligible": false,
+            "observedAtUtc": "2026-12-10T07:22:13.765Z",
+            "quantity": {
+              "allocated": 480,
+              "limit": 500,
+              "remaining": 20,
+              "requested": 60,
+              "shortfall": 40
+            },
+            "reasons": [
+              "ALREADY_ALLOCATED",
+              "INSUFFICIENT_ALLOWANCE"
+            ]
+          },
+          "disposition": "REPLAY",
+          "receipt": {
+            "actorAccountId": "operator-1",
+            "allocatedAfter": 480,
+            "allocatedBefore": 420,
+            "atUtc": "2026-12-10T07:20:55.615Z",
+            "descriptionDigest": "ec18ef302647b8d1e996788106fdaeb76d79d2443db371981ddc5680e74d7ed8",
+            "deviationId": "546840b0-188d-4816-997b-74dc5a6393d9",
+            "lot": "DEMO-NEW-60",
+            "operationId": "d43b359b-f289-48d0-9e97-d3669b66d416",
+            "partId": "DEMO-PART",
+            "policyRevision": 1,
+            "priorRevision": 3,
+            "quantity": 60,
+            "revision": 4,
+            "semanticDigest": "cece4f0da759b2bd2522d4b7787772eaeacfcc3b6541cc6c596c25af97254e57",
+            "siteId": "DEMO-SITE",
+            "sourceObservedAtUtc": "2026-12-10T07:20:55.615Z",
+            "type": "ALLOCATE"
+          }
+        }
+      }
+    },
+    "drift": {
+      "name": "Actual source edit",
+      "result": {
+        "edit": {
+          "mode": "CHANGED",
+          "observedEvidence": {
+            "canonicalizationVersion": 1,
+            "descriptionDigest": "97b74e0689e6294b2ff03d2cf42e37fad985e360a8b43a22c60fa583ead98599",
+            "issueId": "10002",
+            "observedAtUtc": "2026-12-10T07:23:19.196Z",
+            "status": "READABLE"
+          }
+        },
+        "persisted": {
+          "allocated": 480,
+          "journalEvents": 4,
+          "revision": 4,
+          "summaryMatches": true
+        },
+        "preview": {
+          "eligible": false,
+          "observedAtUtc": "2026-12-10T07:23:20.159Z",
+          "quantity": {
+            "allocated": 480,
+            "limit": 500,
+            "remaining": 20,
+            "requested": 10,
+            "shortfall": 0
+          },
+          "reasons": [
+            "SOURCE_CHANGED"
+          ]
+        },
+        "result": {
+          "ok": false,
+          "reasons": [
+            "SOURCE_CHANGED"
+          ]
+        }
+      },
+      "status": "OBSERVED"
+    },
+    "terminal": {
+      "name": "Terminal UNKNOWN redaction",
+      "status": "OBSERVED",
+      "result": {
+        "closed": {
+          "currentEligibility": null,
+          "disposition": "ACCEPTED",
+          "receipt": {
+            "actorAccountId": "operator-1",
+            "atUtc": "2026-12-10T07:24:17.399Z",
+            "deviationId": "ed450c9d-0e10-4e33-a774-69d9bcd8ca42",
+            "operationId": "aca93ed8-eb8e-4513-ad47-2d1a965f5c3f",
+            "parentIssueId": "10001",
+            "sourceStatus": "UNKNOWN",
+            "type": "CLOSE"
+          }
+        },
+        "edit": {
+          "mode": "UNAVAILABLE",
+          "observedEvidence": {
+            "status": "UNKNOWN"
+          }
+        },
+        "evidenceLevel": "LIVE_READABLE_ISSUE_WITH_UNAVAILABLE_DESCRIPTION_NOT_PERMISSION_REVOCATION",
+        "hidden": {
+          "ok": false,
+          "reasons": [
+            "SOURCE_UNAVAILABLE"
+          ]
+        },
+        "replayDenied": {
+          "ok": false,
+          "reasons": [
+            "SOURCE_UNAVAILABLE"
+          ]
+        },
+        "replayed": {
+          "currentEligibility": null,
+          "disposition": "REPLAY",
+          "receipt": {
+            "actorAccountId": "operator-1",
+            "atUtc": "2026-12-10T07:24:17.399Z",
+            "deviationId": "ed450c9d-0e10-4e33-a774-69d9bcd8ca42",
+            "operationId": "aca93ed8-eb8e-4513-ad47-2d1a965f5c3f",
+            "parentIssueId": "10001",
+            "sourceStatus": "UNKNOWN",
+            "type": "CLOSE"
+          }
+        },
+        "slot": {
+          "retained": true
+        },
+        "suspended": {
+          "currentEligibility": null,
+          "disposition": "ACCEPTED",
+          "receipt": {
+            "actorAccountId": "operator-1",
+            "atUtc": "2026-12-10T07:24:16.157Z",
+            "deviationId": "ed450c9d-0e10-4e33-a774-69d9bcd8ca42",
+            "operationId": "7e7947ae-885c-4a5b-9090-e6c8ebf2f5de",
+            "parentIssueId": "10001",
+            "sourceStatus": "UNKNOWN",
+            "type": "SUSPEND"
+          }
+        }
+      }
+    },
+    "recordCapacity": {
+      "name": "Ten lifetime deviation slots",
+      "result": {
+        "duplicate": {
+          "currentEligibility": null,
+          "disposition": "REPLAY",
+          "receipt": {
+            "actorAccountId": "operator-1",
+            "atUtc": "2026-12-09T08:03:28.096Z",
+            "deviationId": "546840b0-188d-4816-997b-74dc5a6393d9",
+            "operationId": "be8293d8-e5a4-41a3-9e27-d434342b9eb2",
+            "policyRevision": 1,
+            "priorRevision": 0,
+            "revision": 1,
+            "semanticDigest": "26261e860b86dadb26eb3275bbfc0ce33e47f3c61b5a85f331b324d3c1d61154",
+            "type": "CREATE"
+          }
+        },
+        "fillAccepted": 6,
+        "results": [
+          {
+            "ok": false,
+            "reasons": [
+              "DEVIATION_CAPACITY"
+            ]
+          },
+          {
+            "ok": true,
+            "value": {
+              "currentEligibility": null,
+              "disposition": "ACCEPTED",
+              "receipt": {
+                "actorAccountId": "operator-1",
+                "atUtc": "2026-12-10T07:25:10.801Z",
+                "deviationId": "b6075772-97a9-4856-8d1f-8c6e7095069c",
+                "operationId": "74764d8b-95cf-45ab-b2c4-6f8724b0f23a",
+                "policyRevision": 1,
+                "priorRevision": 0,
+                "revision": 1,
+                "semanticDigest": "3e76815eb99f2889cb853f5de2f988311f8afc1ed557a42b77e2a4825629d08a",
+                "type": "CREATE"
+              }
+            }
+          }
+        ]
+      },
+      "status": "OBSERVED"
+    },
+    "policyCapacity": {
+      "name": "Isolated synthetic policy storage controls",
+      "result": {
+        "persisted": {
+          "configured": 10,
+          "evidenceLevel": "LIVE_CES_SYNTHETIC_PROJECT_OBSERVATIONS",
+          "registryRevision": 10,
+          "result": "OBSERVED"
+        },
+        "results": [
+          {
+            "ok": true,
+            "value": {
+              "configured": 10,
+              "evidenceLevel": "LIVE_CES_SYNTHETIC_PROJECT_OBSERVATIONS",
+              "registryRevision": 10,
+              "result": "PROJECT_CAPACITY"
+            }
+          },
+          {
+            "ok": true,
+            "value": {
+              "configured": 10,
+              "evidenceLevel": "LIVE_CES_SYNTHETIC_PROJECT_OBSERVATIONS",
+              "registryRevision": 10,
+              "result": "ACCEPTED"
+            }
+          }
+        ]
+      },
+      "status": "OBSERVED"
+    },
+    "negative": {
+      "name": "Known-missing issue asUser",
+      "result": {
+        "ok": true,
+        "value": {
+          "httpStatus": 404,
+          "sourceStatus": "UNKNOWN"
+        }
+      },
+      "status": "OBSERVED"
+    }
+  },
+  "proofSources": {
+    "seedRacePredicates": "9 December, native development3.2.0 at be7d09771ef495b182661703249321ea4351d85c; these consumed proofs are preserved, not rerun as new races",
+    "remaining": "10 December, native development3.4.0 at 8f72bdd7e85525cdb55e756205f79809396f5398"
+  },
+  "limitations": [
+    "One real account; no live second-user403 or genuine issue-security revocation",
+    "Recovery will use controlled acknowledgement-drop injection after a real CES commit",
+    "Project-policy capacity control uses real CES with synthetic project/admin observations; actual product KAN administration is verified separately",
+    "Jira evidence reads and Forge commits are not one cross-service transaction"
+  ],
+  "controlledAckDropLog": {
+    "atUtc": "2026-12-10T07:20:55.721Z",
+    "code": "PHASE03_CONTROLLED_ACK_DROP",
+    "operationId": "d43b359b-f289-48d0-9e97-d3669b66d416"
+  },
+  "coordinateSmoke": {
+    "status": "PASS",
+    "observedAtUtc": "2026-12-10T07:18:35.815Z",
+    "installationId": "dd2cf62c-3216-4429-9a64-c98c585aad80",
+    "majorVersion": "3",
+    "deployedAtUtc": "2026-12-09T08:14:05.996Z"
+  },
+  "nativeModules": {
+    "jira:projectPage": "PASS; real workflow",
+    "jira:issueContext": "PASS; rendered on KAN-2 and current-user preview returned KAN/project10000, seed progress7"
+  },
+  "finalState": {
+    "name": "Persisted canonical state",
+    "result": {
+      "ok": true,
+      "value": {
+        "allocated": 480,
+        "journalEvents": 4,
+        "revision": 4,
+        "summaryMatches": true
+      }
+    },
+    "status": "OBSERVED"
+  },
+  "implementationCi": {
+    "runId": 48259087708,
+    "headSha": "8f72bdd7e85525cdb55e756205f79809396f5398",
+    "status": "completed",
+    "conclusion": "success",
+    "npmCi": "success",
+    "verify": "success",
+    "url": "https://github.com/AaryaMody1301/LotLatch/actions/runs/48259087708"
+  },
+  "limitedSecretScan": {
+    "files": 121,
+    "matches": 0,
+    "coverage": "high-signal project patterns, not a full audit"
+  },
+  "validationCommit": "dd7c67cdd33cc879a4898154f89fef2b9593832b",
+  "validationCi": {
+    "runId": 48498059699,
+    "headSha": "dd7c67cdd33cc879a4898154f89fef2b9593832b",
+    "status": "completed",
+    "conclusion": "success",
+    "npmCi": "success",
+    "verify": "success",
+    "url": "https://github.com/AaryaMody1301/LotLatch/actions/runs/48498059699"
+  },
+  "localChecks": {
+    "domain": 28,
+    "unit": 11,
+    "integration": 14,
+    "failed": 0,
+    "skipped": 0,
+    "typecheck": 0,
+    "lint": 0,
+    "build": 0,
+    "verify": 0,
+    "forgeLint": 0
+  }
+}

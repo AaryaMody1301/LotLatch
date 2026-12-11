@@ -1,0 +1,32 @@
+{
+  "observedOnIst": "2026-12-10",
+  "period": "Dec 01–Dec 10",
+  "source": "https://developer.atlassian.com/console/myapps/400d2e6b-d33d-46a2-8864-6c7850abfd2a/usage",
+  "extraUsageChargesUsd": 0,
+  "forecastedChargesUsd": 0,
+  "displayedTable": {
+    "functionGbSecondsUsed": 30.4253,
+    "functionGbSecondsIncluded": 200000,
+    "kvsReadsGbUsed": 0.0002,
+    "kvsReadsGbIncluded": 0.1,
+    "kvsWritesGbUsed": 0.0001,
+    "kvsWritesGbIncluded": 0.1,
+    "logsGbUsedRounded": 0,
+    "logsGbIncluded": 1,
+    "llmInputCredits": 0,
+    "llmOutputCredits": 0
+  },
+  "preRunOn9December": {
+    "displayedFunctionGbSecondsUsed": 8.0005,
+    "chargesUsd": 0,
+    "forecastUsd": 0
+  },
+  "additionalPurchasesByThisPhaseInr": 0,
+  "limits": [
+    "Table observation only; usage may lag by one hour and rounded values are not zero operations",
+    "Estimator URL parameters are projections and were excluded from used values",
+    "Includes aggregate app usage, not an exact incremental cost for this live run",
+    "No final invoice or hard spending cap is established",
+    "January billing-continuity warning remains a pre-judge watch item; no card or paid service added"
+  ]
+}

@@ -2,7 +2,7 @@
 
 ## Target and feasibility gate
 
-Execution update, **9 December 2026 IST: Phases 00/01/02 PASS**. Phase 00 closed 4 December; Phase 01 completed 8 December with real native development2.2.0; Phase 02 pure policy/tests and actual CI passed 9 December. [Domain evidence](evidence/PHASE_02.md) records contracts and limitations. Live product integration and Phase 03 remain unstarted. Resolve the January billing continuity watch before judge readiness.
+Execution update, **9 December 2026 IST: Phases 00/01/02/03 PASS**. Phase 00 closed 4 December; Phase 01 completed 8 December with real native development 2.2.0; Phase 02 pure policy/tests and actual CI passed 9 December. [Domain evidence](evidence/PHASE_02.md) records contracts and limitations. Phase 03 live integration passed9–10 December with actual CI; Phase 04 remains unstarted. Resolve the January billing continuity watch before judge readiness.
 
 **Replan, 8 December IST:** Phase 01 actually started today on the merged Phase 00 base. Remaining dates below are revised forecasts, not completed work. The same internal deadline leaves about twelve calendar days; roughly 42–65 focused hours remain after the foundation. Optional Rovo/polish are first cuts. Subsequent phases still require their own prompts and all exit gates.
 
@@ -16,8 +16,8 @@ Competition source: [Codegeist 2026 official rules](https://codegeist2026.devpos
 |---|---|---:|---|
 | 00 Environment proof | Actual 3–4 Dec; planned 2–3 | 4–7 h forecast | PASS: real identity/Free target/registration/deploy/install/asUser/conditional proof; reporting includes limits and cost watch |
 | 01 Foundation | Actual 8 Dec; original target 4 Dec | 3–5 h | Reproducible repository, supported manifest/SDK, test/build/lint scripts, CI within free allowance |
-| 02 Domain engine | Actual9 Dec; forecast 9–10Dec | 7–11 h | Deterministic policy, source canonicalization, operation contracts and meaningful tests |
-| 03 Live integrations | 11–13 Dec | 9–13 h | asUser source fetches, permissions, durable atomic allocations/projections/registry, seeded real demo |
+| 02 Domain engine | Actual9 Dec; forecast 9–10 Dec | 7–11 h | Deterministic policy, source canonicalization, operation contracts and meaningful tests |
+| 03 Live integrations | Actual9–10 Dec; forecast11–13 | 9–13 h | asUser source fetches, permissions, durable atomic allocations/projections/registry, seeded real demo |
 | 04 Product UX | 14–15 Dec | 7–11 h | Issue context and project page, onboarding/forms, readable evidence/reason states and accessibility |
 | 05 Differentiator | 16 Dec; optional scope cut first | 4–7 h | Convincing drift/limit/restoration story; optional Rovo only if already accessible and reliable |
 | 06 Quality | 17–18 Dec | 6–9 h | Focused code/security/live acceptance review, fixes, documented cost and platform limits |

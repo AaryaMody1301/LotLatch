@@ -124,3 +124,24 @@ Ordinary resulting state <=48 events/30 KiB. Each terminal change grows serializ
 Policy configuration takes a trusted project-bound administrator observation, not a browser role flag. First policy creation reserves a project ID; deviation creation separately reserves a deviation ID in the same lifetime registry. Both caps are ten, closed records included. Two plans derived from one registry retain the same expected revision; only a real conditional store can choose the winner.
 
 [Current transactions](https://developer.atlassian.com/platform/forge/storage-reference/entities-transactions/) require all-or-nothing operations, unique keys, <=25 operations and <=4 MB. Use distinct PHYSICAL keys such as `deviation:<id>` and `summary:<id>` although both share a logical deviation ID. Creation plans require record-notExists plus registry/policy conditions; mutations require record/policy conditions. The Phase 03 adapter must map nested payload/journal to declared `any` data and typed integer revision/header attributes. [Query/type restrictions](https://developer.atlassian.com/platform/forge/storage-reference/entities-api-query/) prohibit filtering `any`; do not use JSON payload/summary/query results as revision authority. These are supported platform rules and local command contracts, not a new live atomicity proof.
+
+## Phase 03 physical schema and live mapping —10 December 2026
+
+The selected model is implemented in the registered app. These physical names supersede the earlier proposed snake_case examples:
+
+| Entity | Physical key / mapping |
+|---|---|
+| lotlatch-registry | registry:installation-v1; typed schemaVersion/revision/separate counts, any arrays of up to10 IDs each |
+| lotlatch-policy | policy:<actual project ID>; typed revision/projectId/schemaVersion, bounded reviewer-ID array |
+| lotlatch-deviation | deviation:<normalized UUID>; flat domain fields, typed integer revision/allocatedUnits and string headers; envelope, approval, predecessor and journal use any |
+| lotlatch-summary | summary:<normalized UUID>; <=1KiB including internal source/restoration IDs for permission-filtered discovery, no cached source title/body |
+| lotlatch-demo | demo:phase03-v1; typed revision/projectId and bounded body of assigned synthetic Jira IDs, operation UUIDs, window and progress |
+| lotlatch-control | Fixed development-only synthetic registry/policy control keys, typed revision/kind plus body; never read as product policy/allowance authority |
+
+All eight entities (including preserved phase00-proof/summary) have revision and default by-key indexes:16 ACTIVE. Strict direct gets, not eventually consistent queries, supply mutation authority. Physical record/summary/policy keys are distinct across each transaction. A record mutation sets record+summary conditionally at the old integer revision and check(key,{entityName,conditions}) verifies current policy revision. Creation also writes the new registry against its observed revision; initial policy configuration reserves its separate project slot with the new policy. The SDK's detailed check signature and actual live transactions resolve the inconsistent introductory docs example.
+
+CES any does not accept top-level null; typed strings cannot be empty. Stored optional approval/predecessor/blank revisionLabel/restorationIssueId attributes are omitted when absent, then reconstructed as explicit null/blank domain values. Nested JSON body nulls remain valid. Domain byte measurement includes omitted fields, conservatively bounding physical bytes. Repository independently bounds the complete physical summary, including its authorization headers, at1KiB. Provider key ordering is not meaningful equality.
+
+Ordinary<=48 events/30KiB, two reserved terminal events/2KiB, <=1KiB growth per terminal and <=50 events/32KiB total remain unchanged. Ten lifetime deviations include closed records; no TTL/deletion/refund frees a slot. Journals/UUID semantics are retained. Actual10 Dec proofs admitted one final record from two candidates at nine, kept the closed slot, replayed original CREATE, and denied the other. Seven unused500-unit DRAFTs remain; new creation needs a fresh authorized installation.
+
+A separate finite CES control admitted one of two synthetic project policies at nine and persisted ten. Its project/admin observations are synthetic and clearly labelled; actual KAN policy used real asUser administration. No control record confers authority. Live captures pseudonymize actor IDs but preserve observed semantic hashes, original receipt timestamps, quantities and revisions. [Evidence](evidence/PHASE_03.md).

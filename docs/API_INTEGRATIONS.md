@@ -60,3 +60,15 @@ For inaccessible evidence, do not return source title/digest, detailed prior con
 
 No recurring notification, email, Slack post, website publication or real Jira transition is part of the selected API contract.
 
+
+## Implemented Phase 03 API —10 December 2026
+
+The executable contract is src/shared/contracts.ts and explicit resolver wiring, not the earlier design names. Implemented: deviation.view, deviation.list, project.configure, deviation.create, deviation.review, deviation.preview, deviation.approve, deviation.allocate, deviation.suspend and deviation.close. No arbitrary command dispatcher, save/amend/refund/extend/delete endpoint, external fetch target or asApp escalation.
+
+Actor comes from the resolver SDK's overwritten backend principal and trusted Forge app/installation. All identifiers are server validated; parent/project/source/restoration are direct asUser reads. Configuration verifies actual project identity and current project/site administration before policy/registry reads are returned. Reviewer membership is server policy, not browser input. Ordinary closed-history/detail requires restoration visibility too. Lists return only currently verified visible summaries, with no hidden-record counts. Capacity failures disclose no private registry contents.
+
+Issue GET selects only project,description; canonicalization bounds and fingerprints that selected ADF. Permission GET /mypermissions is issue-bound for Edit and project-bound for administration/Create Issues. Project GET verifies target identity; current create-metadata endpoints select the supported Task and required fields. Enhanced /search/jql is bounded marker discovery only; direct GET remains evidence. read:jira-work covers these reads; write:jira-work covers explicit synthetic POST issue and PUT description only. No read:jira-user/manage scope/egress was added.
+
+GET has at most two retries,12-second work deadline, bounded per-call timeout, numeric/HTTP-date Retry-After minimum and explicit RATE_LIMITED when waiting would exceed budget. Synthetic POST has one attempt and durable pending intent; uncertain outcomes are never blindly repeated. Forge conflict permits up to two fresh state/policy/Jira/time evaluations. Other uncertain commit outcomes return OUTCOME_UNKNOWN and require the original UUID. Historical receipt success and current eligibility are separate response fields; internal commit plans/registries never go to normal callers.
+
+phase03.* helper names are finite DEVELOPMENT/operator/project/admin verification controls. They create/resume only recorded synthetic IDs, modify only recorded source descriptions, inspect authorized consistency, or exercise isolated synthetic-policy storage. The acknowledgement-drop helper injects a controlled adapter fault after real CES commit, not fake network success/failure. Production/other actors fail closed. [Runbook](../tests/live/PHASE_03.md) and [actual limits/results](evidence/PHASE_03.md).

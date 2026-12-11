@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 03 —9–10 December 2026, PASS
+
+- Implement direct asUser Jira/permission observations, trusted actor/installation authorization, typed service/resolvers and revision-conditioned CES record+summary/policy/registry transactions.
+- Preserve Phase 00 data/identity and pure engine. Add only write:jira-work for explicit synthetic Jira writes; existing development installation upgraded,16 indexes ACTIVE, final development 3.4.0.
+- Add resumable four-Task seeder and bounded native verification. Real420/480, race, replay/duplicate, source drift, UNKNOWN terminal closure and lifetime cap proofs passed; controlled acknowledgement loss and synthetic-project CES controls are labelled precisely.
+- Correct real422 top-level-null/empty-string CES mapping; original Task IDs and UUIDs resumed without reset. Ten lifetime slots remain occupied, seven unapproved drafts retained.
+- 53 non-live tests/type/lint/build and actual source8f72bdd plus validationdd7c67c CI pass; report, sanitized live/cost captures and runbook record permission/freshness/billing limits. Full product UX/production are later phases.
+
 ## Phase 02 deterministic engine — 2026-12-09 — PASS
 
 Implemented pure typed validation, explicit-time evaluation, bounded ADFv1 canonicalization/SHA-256, reviewed snapshots, immutable transitions/receipts and independent lifetime registry caps. Added synthetic canonical500/420/480, replay/drift/denial/redaction,48–50 event, UTF8 byte-boundary and seeded generated tests. Local 28-domain/42-total verify and actual CI pass at 196486d; clean installation on the independent runner succeeded. Draft PR #3 is open; final report-only commit does not alter the tested engine. No dependency/manifest/runtime wiring changes, deployment or live app calls. Final hardening omits even the revision/history count from source-unavailable responses. Data model, decisions and test plan now distinguish internal plans from safe responses and local contracts from future live atomicity.

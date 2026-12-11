@@ -123,3 +123,13 @@ All unchecked until actual evidence is attached:
 - [Forge pricing](https://developer.atlassian.com/platform/forge/forge-platform-pricing/) and [billing enforcement](https://developer.atlassian.com/platform/forge/developer-space/billing-for-developer-spaces/).
 - [Issue context](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-issue-context/) and [project page](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-project-page/) module references.
 
+
+## Phase 03 executed controls —10 December 2026
+
+The current runtime 3.4.0 now enforces trusted principal/installation, direct parent/project/source asUser reads, Edit Issues, actual admin initialization and reviewer policy. The installed resolver SDK test rejects browser-forged identity. Controlled tests cover denied/unknown permissions, nonreviewer/nonadmin, source loss before receipt replay, policy changes during CAS, malformed/oversized Jira responses and bounded retry/rate limits. No UI visibility, app identity or cached source grants privilege.
+
+Live proofs establish real positive KAN administration/Edit/reviewer actions, atomic state/summary, stale-policy/notExists rollback, one60 acceptance against100, immutable480 replay after a controlled post-commit acknowledgement drop, duplicate-lot/semantic refusal, source-change refusal, safe UNKNOWN terminal receipts and lifetime admission limits. A readable issue with unavailable description is not genuine issue-security revocation; known-missing404 is not a second-user403. One real account/Free-site limitations and synthetic-project observations in the isolated CES policy-cap control remain explicit. Local cases are not relabelled live. See [full evidence](evidence/PHASE_03.md).
+
+Public captures replace actor IDs with operator-1 and contain synthetic IDs/hashes/observations, not email, source bodies or credentials. Provider diagnostics log bounded code/status only; Jira descriptions/raw payloads/provider bodies are not logged. A full-desktop capture was auto-rejected for unrelated-window privacy; browser-scoped rendered evidence completed verification. No protection was reduced and no screenshot is claimed. Protected credentials remained outside Git and were not inspected.
+
+Flat CES optional-field mapping fixes the observed422 rejection without weakening domain validation, byte bounds or journal retention. Final direct project secret-pattern scan is recorded in the report; dated dependency findings and unrun scanners are still gaps. Full release review, second-site installation, production sharing and broader permission schemes remain future gates. The residual Jira-read/Forge-commit freshness boundary is unchanged; this is not a production interlock or certification.

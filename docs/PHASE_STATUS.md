@@ -1,58 +1,44 @@
 # LotLatch phase status
 
-Updated **9 December 2026 IST**. **Phase 00 PASS; Phase 01 PASS. Phase 02 PASS. Phase 03 remains NOT STARTED.**
+Updated **10 December 2026 IST**. **Phases 00/01/02/03 PASS. Phase 04 NOT STARTED.**
 
-| Phase | Status | Evidence / next gate |
+| Phase | Status | Actual gate / evidence |
 |---|---|---|
-| Research blueprint | Prepared | Specification; execution facts below |
-| 00 — Environment proof | **PASS**, 4 Dec | [Report](evidence/PHASE_00.md), real [race/replay](evidence/phase00-live-2.0.0.json) and [predicates/recovery](evidence/phase00-recovery-2.1.0.json) |
-| 01 — Foundation | **PASS**, 8 Dec | [Full report](evidence/PHASE_01.md); clean install, strict/lint/build, 15 non-live tests, actual CI and native development 2.2.0 wiring |
-| 02 — Domain engine | **PASS**,9 Dec | [Report](evidence/PHASE_02.md);28 domain/42 total non-live tests, strict/lint/build and actual CI at 196486d |
-| 03 — Live integration | NOT STARTED | Product authorization, atomic ledger/summary/registries and caps |
-| 04 — Product UX | NOT STARTED | Full native workflows/accessibility; current UI is readiness only |
-| 05 — Differentiator | NOT STARTED | Source drift/restoration; Rovo optional |
-| 06 — Quality | NOT STARTED | Security/error/retry/cap review, remaining real cases and measured product costs |
+| Research | Prepared | Specification is context, not deployment proof |
+| 00 — Environment proof | PASS, 4 Dec | [Report](evidence/PHASE_00.md); real registration/deploy/install/asUser/CES conditions and dated retry proof |
+| 01 — Foundation | PASS, 8 Dec | [Report](evidence/PHASE_01.md); clean install/CI/scripts and native development 2.2.0 |
+| 02 — Domain engine | PASS, 9 Dec | [Report](evidence/PHASE_02.md); pure engine,42 then-current non-live tests and actual CI |
+| 03 — Live integration | **PASS,10 Dec** | [Full report](evidence/PHASE_03.md), [live capture](evidence/phase03-live-2026-12-10.json); workflow/atomicity/recovery/caps passed; actual final validation CI48498059699 succeeded |
+| 04 — Product UX | NOT STARTED | Complete native workflow, accessible states and actual judge-style journey |
+| 05 — Differentiator | NOT STARTED | Product story; optional read-only Rovo only with verified access |
+| 06 — Quality | NOT STARTED | Broader release security/permission/failure review and measured costs |
 | 07 — Judge readiness | NOT STARTED | Production sharing, independent installation, January billing continuity and rollback |
-| 08 — Submission assets | NOT STARTED | Genuine demo/video and required artifacts/links |
-| 09 — Submission | NOT STARTED | Authorized final submission and confirmation |
+| 08 — Submission assets | NOT STARTED | Genuine video/public link and required artifacts |
+| 09 — Submission | NOT STARTED | Authorized final entry and verified confirmation |
 
-## Current verified coordinates
+## Current verified source and target
 
-- [AaryaMody1301/LotLatch](https://github.com/AaryaMody1301/LotLatch). Fetch/PR inspection shows [PR #1](https://github.com/AaryaMody1301/LotLatch/pull/1) merged on **5 December IST**, main merge `fd741e827a477b2f9daeb2bfb6935b92623b85f5`. Phase 01 branch `phase/01-foundation` starts there; [PR #2](https://github.com/AaryaMody1301/LotLatch/pull/2) was merged by the user on9 December as d000f33. No merge/force push was performed by Phase 02. [Draft PR #3](https://github.com/AaryaMody1301/LotLatch/pull/3) contains the pure engine.
-- Tested/deployed implementation **`a1ba712b3880d2b6fe861483b82454ab5101aac5`**. [Actual successful CI](https://github.com/AaryaMody1301/LotLatch/actions/runs/48021204949) includes clean npm ci + verify on independent standard Ubuntu. Final report changes documentation/evidence only; current head CI is verified in the PR before handoff.
-- Existing protected official Forge login and browser SSO reused; directory 0700/file 0600 metadata verified, secret contents not read. Public evidence excludes credential values/account email/ID.
-- Real Space **LotLatch**, `0d072640-c92c-4258-9851-c5083d276046`; existing creation/registration usage terms explicitly approved, no repeat consent/new app.
-- Registered app **400d2e6b-d33d-46a2-8864-6c7850abfd2a**, [provenance](evidence/PHASE_00_SCAFFOLD.md); native module keys and two storage entity declarations retained.
-- Current **DEVELOPMENT 2.2.0**, environment `f0bc6d98-81ad-4fe2-9087-cc6077114f9d`, source a1ba712. No staging/production deployment.
-- Site **aaryamody0113.atlassian.net**; Jira Free/one user was verified in Phase 00. Current installation `dd2cf62c-3216-4429-9a64-c98c585aad80`, development/major 2/Up-to-date, authenticated CLI smoke after deploy passed.
-- Both real native surfaces (project page/KAN-1 issue context) show the foundation readiness response. Normal runtime exposes no proof mutation or product allocation.
-- Historical proof runtime **2.1.0**, source `0d83111083a3bace218144fa92d1495137975879`; original 2.0.0 source `f7020b26edbfe3a16e4dd2677e8619463fc49f9b`. Historical evidence is retained, not reclassified as a new run.
+- Repository [AaryaMody1301/LotLatch](https://github.com/AaryaMody1301/LotLatch), branch `phase/03-live-integration`, [draft PR #4](https://github.com/AaryaMody1301/LotLatch/pull/4). The user merged Phase 02 PR #3 into main088c884; its tree equals verified1cb3031. No merge/force push was performed here.
+- Final tested/deployed runtime implementation **8f72bdd7e85525cdb55e756205f79809396f5398**; actual [CI 48259087708 SUCCESS](https://github.com/AaryaMody1301/LotLatch/actions/runs/48259087708), clean npm ci +verify. Final support/test validation **dd7c67cdd33cc879a4898154f89fef2b9593832b** also passed actual [CI48498059699](https://github.com/AaryaMody1301/LotLatch/actions/runs/48498059699), including clean install and all53 checks. The final phase-decision commit is documentation/evidence status only; its current-head CI is checked in the PR before handoff.
+- Existing app **400d2e6b-d33d-46a2-8864-6c7850abfd2a**, LotLatch Space 0d072640-c92c-4258-9851-c5083d276046. Same native module keys and Phase 00 data preserved.
+- **DEVELOPMENT 3.4.0**, environment f0bc6d98-81ad-4fe2-9087-cc6077114f9d, deployed9 Dec08:14:05.996Z. Existing installation dd2cf62c-3216-4429-9a64-c98c585aad80 on **aaryamody0113.atlassian.net**, Jira / major 3 Latest/Up-to-date. Current CLI metadata smoke passed10 Dec07:18:35.815Z. No production/staging/share/submission.
+- Scope upgrade adds only write:jira-work for explicit synthetic POST/PUT; read:jira-work/storage:app remain. All16 indexes ACTIVE. Five development deployments corrected the observed422 type mismatch and finalized bounded proof controls; no new app, CLI, account, dependency, paid plan or credential request.
+- Actual owned project **KAN/10000**; four recorded synthetic Tasks **KAN-2–KAN-5**. One real account is author/operator and configured reviewer. Signed-in SSO/protected CLI store reused; secret values never read or committed.
 
-## Phase 00 precondition and Phase 01 gates
+## Phase 03 observed results
 
-| Gate | Result | Basis |
-|---|---|---|
-| Real registration/deploy/install/asUser | PASS | Phase 00 real captures; current deployment/install/index metadata agrees; no contradiction |
-| Conditional allocation/idempotency | PASS, scoped | Historical real one 60 acceptance against 100; total 60/revision 1/one event/summary; unchanged replay, stale/notExists HTTP400/CONDITIONAL_CHECK_FAILED and real offline/reconnect retry |
-| Proof/data preservation | PASS | Used fixture not reset/rerun. Implementation isolated under proof/phase00/src; live driver/model tests retained; unchanged entity declarations |
-| Reproducible dependencies | PASS | Exact pins/integrities, zero pre-existing version changes, clean local npm ci and independent CI install |
-| Type/lint/build/tests | PASS | Strict TS/negative type cases, Biome, local source compilation, 1 domain +11 unit +3 non-live integration tests, no failed/skipped tests |
-| Registered normal wiring | PASS | Real Forge lint/package/deploy 2.2.0 and both native responses; backend principal trusted, no browser authority |
-| CI | PASS | Actual successful Validate job including npm ci and verify; pending is never counted as a pass |
-| ₹0 objective | Within observed allowance | No purchases; Dec 1–8 app dashboard $0 charges/forecast; standard public CI runner independently free; meter lag and watch below |
-| Phase 01 exit | **PASS** | [Full commands/source/evidence/limitations](evidence/PHASE_01.md) |
+53 local tests (28 domain/11 unit/14 integration), strict/lint/build and standalone forge lint pass. Real asUser/configuration, accepted420 event,120 preview+confirmation refusal40 short, one concurrent60 acceptance against100, original60 acknowledgement dropped by a controlled adapter after real commit, persisted480-before-retry and immutable replay, duplicate/conflicting semantics refusal, actual source edit/new10 refusal, stale-policy/notExists rollback, unavailable-description redaction/suspend/close/replay, retained closed slot, ten-record admission race, isolated synthetic-policy CES cap and known-missing404 passed. Both native entry points render/use the trusted backend. The complete product UX remains unimplemented.
 
-## Retained limits and watch items
+The record race is the preserved9 Dec result at3.2.0; final3.4.0 ran the remaining workflow10 Dec. Early live seeding created the four Jira Tasks, then the nullable physical record was rejected (UNPROCESSABLE_ENTITY/422). Supported optional-attribute mapping fixed it; the same IDs/UUIDs resumed, without duplicate Tasks, history eviction or balance reset.
 
-1. **Before 1 January / judge readiness:** the Phase 00 billing warning versus specific within-free/no-balance policy remains unresolved. Do not add a payment method automatically or promise a hard ₹0 cap/permanent availability. Phase 01 observed current app charges/forecast only; payment methods/invoices were not re-audited.
-2. Current production audit: **0 high/critical, 2 moderate** glob/minimatch findings. fixAvailable=true, but installed versions are latest in their selected major lines; no broad/forced SDK change. Upstream React peer ranges and unrun CLI-tree/Gitleaks/Semgrep scans remain documented gaps.
-3. Known-missing source 404 is not genuine revocation. Phase 00 real recovery replays a previously acknowledged allocation; original post-commit acknowledgement loss is locally modeled only.
-4. Pure policy and transition plans are now implemented locally. Live source/policy/registry/ledger/approval/restoration adapters, full UX, production sharing and submission remain unimplemented. Foundation status grants no data privilege.
+**Development capacity is full:** ten lifetime records, including the closed fixture. Seven useful unapproved500-unit drafts remain. Additional creation needs a genuinely fresh authorized installation/target; no reset/refund/delete is available. Isolated project-policy controls use synthetic project/admin observations and grant no product authority; actual KAN administration is separately live.
 
-Phase 00 closed 4 December after the startup/connection interruption. Phase 01 completed 8 December, correcting its elapsed 4 December target. [Replanned forecasts](IMPLEMENTATION_ROADMAP.md) place Phase 02 on 9–10 December; the internal 20 December 18:00 IST target remains conditional on all later gates. No phase is executed merely by supplying its handoff prompt.
+## Limits and remaining gates
 
-[Preserved proof runbook](../proof/phase00/README.md). [Complete Phase 02 handoff](../prompts/PHASE_02.md).
+- Recovery is **controlled post-commit adapter fault injection**, not observed product browser network loss. Phase 00's dated browser recovery remains historical and replays an already acknowledged allocation.
+- The real source-unavailable terminal test cleared a readable issue's synthetic description. Known-missing404 is not genuine revocation or second-user403; those negative permissions are controlled tests only. Jira Free/one user was last directly verified4 Dec. No enterprise separation-of-duties claim.
+- Jira evidence/permission reads and Forge commit remain separate systems; receipts identify the observed snapshot/time. No physical-usage, production-control or compliance claim.
+- Dec 1–10 app table shows $0 extra/$0 forecast;30.4253/200,000 GB-seconds,0.0002/0.1GB reads,0.0001/0.1GB writes. One-hour lag/rounding, not an invoice/hard₹0 cap. Additional purchases₹0. January billing-continuity warning remains a pre-judge watch item; no card added.
+- Dated moderate dependencies and unrun CLI-tree/Gitleaks/Semgrep scans remain gaps. No full release audit, independent judge install, production sharing or assets/submission is claimed.
 
-9 December inspection: PR #2 was already merged by the user into main d000f33, tree-identical to997595c. Phase 02 branch starts there; this phase performed no merge. Deployment/install remain last verified8 December2.2.0; no new live query or mutation was needed for the pure phase.
-
-Phase 02 implemented/tested commit **196486d9d52db85adf658e47982bd2ee81788097**; [actual successful CI](https://github.com/AaryaMody1301/LotLatch/actions/runs/48247293681), with clean npm ci and42-test verify. Final report changes documentation only; final-head CI is checked in the PR before handoff. Pure authority/capacity plans are not live authorization/atomicity evidence. Engine remains unwired to the installed runtime; Phase 03 and all later phases remain unstarted.
+Historical Phase 00 fixture remains total60/revision1/one accepted event; Phase 01 development 2.2.0 and Phase 02 pure-engine source/CI remain in their dated reports. The phase status above controls progression. Phase 03 is PASS; the [complete Phase 04 prompt](../prompts/PHASE_04.md) does not start that phase.

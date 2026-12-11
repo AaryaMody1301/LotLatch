@@ -2,7 +2,7 @@
 
 **Keep temporary exceptions temporary.** LotLatch is a Jira-native project for allocating authorized temporary manufacturing allowance to proposed lots. It does not measure physical usage or operate production.
 
-**Execution, 9 December 2026 IST:** Phase 00 passed with real development deployment, installation, asUser reads and conditional storage/idempotency evidence. Phase 01 foundation **PASS**: clean install/checks, actual CI and native development **2.2.0** verified. Phase 02 pure policy engine **PASS**:28 domain tests/42 total non-live tests, strict/lint/build and actual CI. Live product adapters/workflows remain planned. See [phase status](docs/PHASE_STATUS.md), [Phase 00 evidence](docs/evidence/PHASE_00.md) and [Phase 01 evidence](docs/evidence/PHASE_01.md).
+**Execution, 10 December 2026 IST:** Phases00/01/02 passed. Phase 03 **PASS**: real asUser evidence/authorization and conditional CES allocation, live workflow/cap/recovery proofs,53 checks and actual clean-install CI. Current development is **3.4.0**. Complete product UX remains Phase 04. See [phase status](docs/PHASE_STATUS.md) and [Phase 03 evidence](docs/evidence/PHASE_03.md).
 
 ## Setup
 
@@ -34,27 +34,29 @@ UI Kit is bundled by the Forge CLI during deploy/tunnel. The local build checks 
 ```text
 src/domain/          Pure policy/validation/canonicalization/transitions; no Forge/UI/adapter imports
 src/shared/          Typed browser/resolver requests and results
-src/backend/         Typed resolver, runtime input checks and narrow clock/Jira ports
-src/frontend/        Native UI Kit entrypoint and foundation status view
+src/backend/         Jira/authorization/CES adapters, domain service, explicit resolvers and DEV seeder
+src/frontend/        Native entrypoint and explicit Phase 03 verification driver; full UX is Phase 04
 proof/phase00/src/   Retained conditional CES proof, authorization and native test UI
 scripts/             Safe Forge launcher, test import hook and local build
-tests/domain/       Dependency boundary check
+tests/domain/       Pure policy, canonicalization, transition, capacity and dependency boundaries
 tests/unit/         Foundation tests, compile-time contracts and mocked proof tests
-tests/integration/  Non-live SDK/module/build checks
-tests/live/         Explicit coordinate smoke and focused Phase 00 bridge driver
+tests/integration/  Controlled SDK/Jira/auth/CAS/failure/seeder checks and module/build wiring
+tests/live/         Explicit coordinate smoke, Phase 00 driver, Phase 03 runbook/capture validator
 ```
 
-The two existing module keys remain stable. Normal modules use `src/frontend/index.tsx` and `backend/resolvers.handler`; they expose only `foundation.status`, validate an empty request and require the backend principal. That endpoint returns static readiness, no Jira data or write authority. Future data operations still require current asUser access and independent server authorization; UI visibility grants no privilege.
+The registered module keys/resource/handler remain stable. Ordinary typed resolvers now expose view/list/configure/create/review/preview/approve/allocate/suspend/close. The SDK backend principal and trusted Forge installation identify the actor; Jira asUser reads/permissions and server-owned reviewer policy authorize each operation. Browser identity/role/clock/digest assertions grant no authority.
 
-Phase 00 proof code has moved out of normal runtime imports. Its store/interface and live driver remain reviewable, with no reset/delete path. Existing `phase00-proof`/`phase00-summary` manifest declarations are retained to preserve the stored fixture. Product domain records, policy/registry transactions and adapters follow Phases 02/03; there is no speculative persistence framework.
+The pure engine still owns all business decisions. Strict CES reads and conditional transactions update the authoritative record plus <=1KiB summary, check the current policy revision, and reserve registry capacity during creation. Both ten-record and ten-configured-project limits persist; closing retains a record slot. Current-user source checks precede data/receipt returns. Unknown commit outcomes keep the original UUID for retry. See [API contracts](docs/API_INTEGRATIONS.md) and [data mapping](docs/DATA_MODEL.md).
+
+Phase 00 proof remains isolated under proof/phase00/src with its stored entities preserved. Phase 03 adds six product/control entities,16 ACTIVE indexes in total. The normal native view currently provides **development verification**, not the full product workbench or an accessibility/judge journey pass. Its live driver invokes ordinary product resolvers; guarded phase03.* helpers are DEVELOPMENT/operator/project/admin only.
 
 ## Forge identity and secure development
 
 - Repository: [AaryaMody1301/LotLatch](https://github.com/AaryaMody1301/LotLatch). Phase 00 PR #1 was merged into main on **5 December IST**; Phase 01 starts from merge `fd741e827a477b2f9daeb2bfb6935b92623b85f5`.
 - Registered app: `ari:cloud:ecosystem::app/400d2e6b-d33d-46a2-8864-6c7850abfd2a`.
 - Existing development environment: `f0bc6d98-81ad-4fe2-9087-cc6077114f9d`; site `aaryamody0113.atlassian.net`, Jira Free.
-- Phase 00 deployed runtime: **2.1.0**, source `0d83111083a3bace218144fa92d1495137975879`. Current Phase 01 deployment state is in its report.
-- Node `nodejs24.x`, 256 MiB, arm64; only `read:jira-work` and `storage:app`, preserving the proven asUser/CES slice. No external egress, SQL, web trigger, scheduler or paid runtime service.
+- Current development runtime: **3.4.0**, source `8f72bdd7e85525cdb55e756205f79809396f5398`. Historical Phase 00/01 deployments remain in their dated reports.
+- Node `nodejs24.x`, 256 MiB, arm64; `read:jira-work`, `storage:app` and endpoint-justified `write:jira-work` for explicit synthetic Jira creation/edits. No external egress, SQL, web trigger, scheduler or paid runtime service.
 
 Authenticate only through official Forge login/secure input. Never place tokens/passwords/cookies in chat, arguments, `.env` or Git. Credentials belong in the supported protected store outside the repository. The launcher preserves inherited HOME/proxy/CA settings and TLS verification; it opts into the host proxy only when no explicit Node proxy choice exists.
 
@@ -79,16 +81,20 @@ LOTLATCH_LIVE_ENVIRONMENT=development npm run test:live
 
 It verifies real CLI metadata, not conditional transactions or browser behavior. The [Phase 00 runbook](proof/phase00/README.md) preserves the focused live proof and historical reproduction instructions. Its fixed fixture is already used (60 units, revision 1, one event); do not reset it to rerun creation.
 
-Deployment remains manual on the established authorized development target, after review/verification and recording the source commit. CI has no deployment credentials. No production deployment or sharing link is delivered in Phase 01.
+Deployment remains manual on the established authorized development target, after review/verification and recording the source commit. CI has no deployment credentials. No production deployment or sharing link is delivered by Phase 03.
 
 ## Cost, CI and license
 
 The repository is public. The short GitHub Actions workflow uses standard `ubuntu-24.04`, verified SHA-pinned actions, read-only contents permission, no retained artifacts/cache and no secrets/deployment. GitHub documents standard public-repository runners as independently free. Actual run results belong in the Phase 01 report; queued or missing CI is not a pass.
 
-Maintain **₹0 additional spending**. No card, paid plan, AI API, external host/database or new integration is required. The app usage page shows $0 charges/forecast on 8 December (Dec 1–8); this is a delayed meter observation, not a final invoice. Meter lag and January billing-continuity warning remain in [COST_BUDGET.md](docs/COST_BUDGET.md).
+Maintain **₹0 additional spending**. No card, paid plan, AI API, external host/database or new integration is required. The app table on 10 December (Dec 1–10) shows $0 charges/forecast,30.4253/200,000 GB-seconds,0.0002/0.1GB reads and0.0001/0.1GB writes; it may lag one hour and is not a final invoice. Meter lag and January billing-continuity warning remain in [COST_BUDGET.md](docs/COST_BUDGET.md).
 
 The existing [MIT license](LICENSE) and decision D18 cover original LotLatch code. Preserve [third-party terms/notices](THIRD_PARTY_NOTICES.md), including Atlassian SDK terms; dependencies are not relicensed as MIT.
 
 Read [AGENTS.md](AGENTS.md), [requirements](docs/PRODUCT_REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [data model](docs/DATA_MODEL.md), [tooling](docs/TOOLING_AND_SKILLS.md), [decisions](docs/DECISIONS.md) and [roadmap](docs/IMPLEMENTATION_ROADMAP.md) before changes. Research is context, not evidence of built features. Work one phase at a time from the complete prompt in `prompts/`.
 
-Phase 02 API details and explicit Phase 03 obligations are in [DATA_MODEL.md](docs/DATA_MODEL.md) and [current evidence](docs/evidence/PHASE_02.md). Domain commit plans are internal storage proposals; only their separate response is transport-safe.
+Phase 03 [live runbook](tests/live/PHASE_03.md) explains explicit execution and evidence levels. The seeder retained four actual synthetic Tasks (KAN-2 throughKAN-5), used real CREATE/APPROVE/allocation commands, and recorded assigned IDs/UUIDs. A controlled adapter acknowledgement drop after an actual Forge commit proved480-before-retry and original-receipt replay; it is not a browser network-loss claim. Free-site permission limits and the isolated synthetic-project CES cap control are explicit in the report.
+
+**The development installation is full:** ten lifetime slots, including closed records. Seven unapproved500-unit drafts remain for later review/allocation UX. Additional creation requires a fresh authorized installation/target; do not delete/reset history. The optional label/reviewer setup does not certify engineering approval, physical restoration or separation of duties. The complete [Phase 04 prompt](prompts/PHASE_04.md) is ready for handoff; that phase is not started.
+
+`node tests/live/phase03-evidence.mjs docs/evidence/phase03-live-2026-12-10.json` validates the explicitly selected **saved** capture; it performs no fresh live mutation and fails on absent/incomplete evidence. CI/verify never silently skip or report live results. Domain commit plans/registry reservations stay internal; only authorized DTOs reach the browser.
