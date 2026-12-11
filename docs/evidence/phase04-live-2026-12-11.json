@@ -1,0 +1,185 @@
+{
+  "status": "IN_PROGRESS",
+  "evidenceLevel": "REAL_NATIVE_JIRA_BROWSER_OBSERVATIONS",
+  "dateUtc": "2026-12-11",
+  "actor": "operator-1 (same real user as author and reviewer; no segregation-of-duties claim)",
+  "runtimeCommit": "ae1883ec87c35d520daa35ab8c23ef78db9cdb63",
+  "target": {
+    "appId": "400d2e6b-d33d-46a2-8864-6c7850abfd2a",
+    "environment": "phase04-ux",
+    "environmentId": "7e9ef94e-ab79-4303-8466-08448802359a",
+    "type": "DEVELOPMENT",
+    "version": "2.1.0",
+    "site": "aaryamody0113.atlassian.net",
+    "installationId": "f805bb49-9b0f-4f3c-a12f-20ecab931403",
+    "project": "KAN",
+    "projectId": "10000"
+  },
+  "canonical": {
+    "deviationId": "14f0195b-b39f-4954-9253-84571f99e44f",
+    "parent": "KAN-6",
+    "source": "KAN-7",
+    "syntheticSeedRun": "eb5395aa-951d-46ef-964e-a2283f0cc3a1",
+    "limit": 500,
+    "acceptedInitialAllocation": {
+      "units": 420,
+      "lot": "DEMO-INITIAL-420",
+      "atUtc": "2026-12-11T07:02:43.973Z",
+      "revision": 3
+    },
+    "preview120": {
+      "remaining": 80,
+      "shortfall": 40,
+      "reason": "INSUFFICIENT_ALLOWANCE",
+      "observedAtUtc": "2026-12-11T07:03:30.971Z"
+    },
+    "allocation60AndRetry": {
+      "status": "PENDING_MANUAL_BROWSER_NETWORK_TEST",
+      "lot": "PH04-NEW-60",
+      "quantity": 60,
+      "confirmationReady": true,
+      "operationIdCreatedOnlyOnConfirmation": true,
+      "firstHandoff": {
+        "status": "NOT_PROVEN",
+        "userReportedPending": true,
+        "automationObservedPending": false,
+        "originalTabLaterUnavailable": true,
+        "freshObservationAtUtc": "2026-12-11T11:28:49.551Z",
+        "freshAllocated": 420,
+        "freshRevision": 3,
+        "freshAcceptedEvents": 3,
+        "consequence": "No success or replay inferred; a fresh offline-before-confirmation check is prepared on the unchanged record."
+      }
+    },
+    "sourceDriftNew10": {
+      "status": "PENDING_AFTER_RECOVERY"
+    }
+  },
+  "ordinaryCreationReviewAndTerminal": {
+    "deviationId": "e8c22d88-fd79-4a45-b804-26dd0724efa7",
+    "partId": "PH04-TEST-PART",
+    "siteId": "DEMO-SITE",
+    "limit": 50,
+    "source": "KAN-8",
+    "restoration": "KAN-9",
+    "create": {
+      "operationId": "d2ddc409-90c5-4d12-90ff-fa92f8118d51",
+      "atUtc": "2026-12-11T07:08:00.710Z",
+      "revision": 1
+    },
+    "approve": {
+      "operationId": "7cbad44f-ec48-4b55-9335-9b2d84b3d198",
+      "atUtc": "2026-12-11T07:08:47.215Z",
+      "revision": 2
+    },
+    "sourceUnavailable": {
+      "method": "Cleared only the recorded synthetic KAN-8 description through Jira keyboard editor and Save; observed Add a description.",
+      "limitation": "Readable work item with unavailable description; not real access revocation or a second-user403."
+    },
+    "suspend": {
+      "operationId": "17cf63b5-f85c-4a1e-8d62-fcfae001ea31",
+      "atUtc": "2026-12-11T07:22:37.998Z",
+      "sourceStatus": "UNKNOWN",
+      "receipt": "redacted terminal receipt"
+    },
+    "close": {
+      "operationId": "48f1a466-17b4-4b2a-8585-af493fcc03aa",
+      "atUtc": "2026-12-11T07:24:25.190Z",
+      "sourceStatus": "UNKNOWN",
+      "receipt": "redacted terminal receipt",
+      "restorationPreviewObservedAtUtc": "2026-12-11T07:23:22.225Z"
+    },
+    "freshCatalogAfterClosure": "Retained the minimal protective row; original source, lifecycle, balance, revision and history withheld."
+  },
+  "accessibility": {
+    "keyboardObserved": [
+      "Space selected current verified reviewer; Tab reached Save reviewer policy; Enter saved.",
+      "Enter in quantity submitted the native allocation preview.",
+      "Escape dismissed allocation confirmation; focus returned to Record allocation.",
+      "Fractional cap1.5 produced a field-associated integer error and no confirmation."
+    ],
+    "narrowProjectContentPx": 505,
+    "issueContextPrimaryActionPx": 335,
+    "documentClientAndScrollWidthPx": [
+      1180,
+      1180
+    ],
+    "selectedContrastRatios": {
+      "nativeWarningTextOnBackground": 13.2,
+      "nativePrimaryButtonTextOnBackground": 5.2
+    },
+    "zoom200Percent": "NOT VERIFIED: browser shortcut caused no observed viewport change; no zoom API offered.",
+    "screenshots": [
+      {
+        "file": "phase04-screenshots/120-shortfall.jpg",
+        "sourceVersion": "2.0.0 /5348ee0",
+        "sha256": "41b5421d14d95e7a911ec9bd2efe61eb4017d97e01f370fa104a7242a45e0c77",
+        "kind": "real native Jira; synthetic data; not a mock"
+      },
+      {
+        "file": "phase04-screenshots/unknown-closure.jpg",
+        "sourceVersion": "2.1.0 /ae1883e",
+        "sha256": "61c1a3aaee9a70ca678f0e485acf61ca2e2bf9c223cabfce23ddd1b1b86b1724",
+        "kind": "real native Jira; synthetic data; not a mock"
+      },
+      {
+        "file": "phase04-screenshots/issue-context.jpg",
+        "sourceVersion": "2.1.0 /ae1883e",
+        "sha256": "4ddad44f6662c29b5dcecae0772aae0fd66b048e81ac17c31a468dbb1c548775",
+        "kind": "real native Jira; synthetic data; not a mock"
+      }
+    ]
+  },
+  "limitations": [
+    "Real manual browser network recovery and subsequent canonical source drift are pending.",
+    "No second-user permission revocation, all-browser/WCAG certification or production/fresh-judge install claim.",
+    "Pending operation state survives only while the page stays open; after reload inspect accepted history before a new request.",
+    "Both original development3.4.0 installation and its ten lifetime slots remain intact."
+  ],
+  "captureDescription": "Sanitized chronological browser observations, not one resolver response. Original fixture fields were observed before source unavailability; current UNKNOWN returns withhold those fields.",
+  "verification": {
+    "nonLiveTests": 66,
+    "domain": 28,
+    "unit": 19,
+    "integration": 19,
+    "failures": 0,
+    "skipped": 0,
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "build": "PASS",
+    "finalSupportVerify": "PASS",
+    "forgeLint": "PASS",
+    "runtimeCi": {
+      "runId": 48734628952,
+      "conclusion": "SUCCESS",
+      "commit": "ae1883ec87c35d520daa35ab8c23ef78db9cdb63"
+    },
+    "coordinateSmoke": {
+      "status": "PASS",
+      "kind": "LIVE_COORDINATE_SMOKE_ONLY",
+      "observedAtUtc": "2026-12-11T07:35:11.614Z"
+    },
+    "projectOnlyHighSignalScan": {
+      "textFiles": 140,
+      "secretPatternMatches": 0,
+      "privateEmailFiles": 0,
+      "notAFullSecurityAudit": true
+    },
+    "finalReviewCorrection": {
+      "status": "LOCAL_PASS_NOT_YET_DEPLOYED",
+      "nonLiveTests": 67,
+      "domain": 28,
+      "unit": 20,
+      "integration": 19,
+      "failures": 0,
+      "skipped": 0,
+      "typecheck": "PASS",
+      "lint": "PASS",
+      "build": "PASS",
+      "verify": "PASS",
+      "forgeLint": "PASS",
+      "reason": "Clear earlier catalog scope after a detail denial and reauthorize before returning to Allowances.",
+      "liveNote": "Current manual recovery tab still runs2.1.0/ae1883e; no browser evidence of this final correction yet."
+    }
+  }
+}

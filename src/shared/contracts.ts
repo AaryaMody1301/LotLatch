@@ -56,6 +56,44 @@ export interface FoundationStatus {
 
 // Shared by the official makeResolver / makeInvoke pair. Validate input at runtime too.
 export type Definitions = {
+  'workspace.projects': (
+    request: Record<string, never>,
+  ) => Promise<ApiResult<readonly import('./workspace').ProjectRef[]>>;
+  'workspace.open': (request: {
+    readonly project: string;
+  }) => Promise<ApiResult<import('./workspace').Workspace>>;
+  'workspace.catalog': (request: {
+    readonly projectId: string;
+    readonly parentIssueId?: string;
+  }) => Promise<ApiResult<import('./workspace').Catalog>>;
+  'workspace.detail': (
+    request: IdRequest,
+  ) => Promise<ApiResult<import('./workspace').Detail | import('./workspace').ProtectiveDetail>>;
+  'workspace.source': (request: {
+    readonly reference: string;
+    readonly projectId: string;
+  }) => Promise<ApiResult<import('./workspace').SourceObservation>>;
+  'workspace.parent': (request: {
+    readonly reference: string;
+    readonly projectId: string;
+  }) => Promise<
+    ApiResult<{
+      readonly issue: import('./workspace').IssueRef;
+      readonly edit: import('../domain/types').Permission;
+    }>
+  >;
+  'demo.preview': (request: { readonly projectId: string }) => Promise<
+    ApiResult<{
+      readonly project: import('./workspace').ProjectRef;
+      readonly plan: string;
+      readonly confirmation: string;
+      readonly state: import('./demo').DemoState | null;
+    }>
+  >;
+  'demo.step': (request: {
+    readonly projectId: string;
+    readonly confirmation: string;
+  }) => Promise<ApiResult<import('./demo').DemoState>>;
   'phase03.ackLoss': (request: Record<string, never>) => Promise<ApiResult<Mutation>>;
   'phase03.negative': (
     request: Record<string, never>,

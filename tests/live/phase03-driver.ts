@@ -1,8 +1,8 @@
 // Explicit development verification, not the Phase04 product workbench.
 import { makeInvoke } from '@forge/bridge';
-import type { Command } from '../domain/types';
-import type { ApiResult, Definitions } from '../shared/contracts';
-import { DEMO_CONFIRMATION, type DemoState, demoCommand } from '../shared/demo';
+import type { Command } from '../../src/domain/types';
+import type { ApiResult, Definitions } from '../../src/shared/contracts';
+import { DEMO_CONFIRMATION, type DemoState, demoCommand } from '../../src/shared/demo';
 export const invoke = makeInvoke<Definitions>();
 export function value<T>(r: ApiResult<T>): T {
   if (!r.ok) throw new Error(JSON.stringify(r));
