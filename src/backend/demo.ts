@@ -15,7 +15,6 @@ import type { Jira } from './jira';
 import { ENTITIES, type Repository, revision } from './repository';
 import type { Service } from './service';
 
-const key = 'demo:phase03-v1';
 const adf = (text: string) => ({
   version: 1,
   type: 'doc',
@@ -26,14 +25,18 @@ export class Demo {
   readonly jira: Jira;
   readonly repository: Repository;
   readonly projectId: string;
-  constructor(service: Service, jira: Jira, repository: Repository) {
+  readonly product: boolean;
+  readonly key: string;
+  constructor(service: Service, jira: Jira, repository: Repository, selectedProject?: string) {
     this.service = service;
     this.jira = jira;
     this.repository = repository;
-    const project = process.env.PHASE03_PROJECT_ID;
+    const project = selectedProject ?? process.env.PHASE03_PROJECT_ID;
     if (!issueId(project)) throw new BackendFault('CONFIGURATION_REQUIRED');
     this.projectId = project;
-    developmentOperator(service.actor, project);
+    this.product = selectedProject !== undefined;
+    this.key = this.product ? `demo:product-v1:${project}` : 'demo:phase03-v1';
+    if (!this.product) developmentOperator(service.actor, project);
   }
   async authorize() {
     await administrator(this.jira, this.projectId);
@@ -41,7 +44,7 @@ export class Demo {
     if (p.CREATE_ISSUES !== 'GRANTED') throw new BackendFault('PERMISSION_DENIED');
   }
   async state(): Promise<DemoState | null> {
-    const s = await this.repository.store.entity<DemoState>(ENTITIES.demo).get(key);
+    const s = await this.repository.store.entity<DemoState>(ENTITIES.demo).get(this.key);
     if (
       s &&
       (s.projectId !== this.projectId ||
@@ -61,7 +64,9 @@ export class Demo {
       ok: true as const,
       value: {
         project,
-        plan: 'Four synthetic Jira Tasks; three initial deviations; accepted 420 entry under cap 500. Operator is also reviewer. Optional cap proof consumes the ten lifetime slots; no reset/delete. Jira may send its normal notifications.',
+        plan: this.product
+          ? 'Four synthetic Jira Tasks (parent, source, second source, restoration); one 500-unit deviation and a real accepted 420-unit allocation. The initiating administrator must also be a configured reviewer. Synthetic review is recorded as that person, not an independent reviewer. Jira may send its normal notifications. No reset/delete; accepted history and lifetime slots remain.'
+          : 'Four synthetic Jira Tasks; three initial deviations; accepted 420 entry under cap 500. Operator is also reviewer. Optional cap proof consumes the ten lifetime slots; no reset/delete. Jira may send its normal notifications.',
         confirmation: DEMO_CONFIRMATION,
         state,
       },
@@ -83,7 +88,7 @@ export class Demo {
       (await this.repository.execute(
         this.repository.store
           .transact()
-          .set(key, next, { entityName: ENTITIES.demo, conditions: revision(expected) }),
+          .set(this.key, next, { entityName: ENTITIES.demo, conditions: revision(expected) }),
       )) !== 'COMMITTED'
     )
       throw new BackendFault('VERSION_CONFLICT');
@@ -93,6 +98,7 @@ export class Demo {
     await this.authorize();
     const policy = await this.repository.policy(this.projectId);
     if (!policy) {
+      if (this.product) throw new BackendFault('CONFIGURATION_REQUIRED');
       const configured = await this.service.configure({
         projectId: this.projectId,
         reviewerAccountIds: [this.service.actor.accountId],
@@ -103,6 +109,8 @@ export class Demo {
       throw new BackendFault('REVIEWER_REQUIRED');
     let s = await this.state();
     if (!s) {
+      if ((await this.repository.registry()).deviationCount >= 10)
+        throw new BackendFault('DEVIATION_CAPACITY');
       const now = this.service.now().getTime();
       s = {
         revision: 1,
@@ -131,8 +139,9 @@ export class Demo {
     }
     const role = demoRoles.find((r) => !s.body.issues[r]);
     if (role) return this.createIssue(s, role);
+    const allocationStep = this.product ? 2 : 6;
     const index = Math.floor(s.body.progress / 2);
-    if (s.body.progress < 6) {
+    if (s.body.progress < allocationStep) {
       let outcome: ApiResult<unknown>;
       if (s.body.progress % 2 === 0) outcome = await this.service.create(demoCommand(s, index));
       else {
@@ -153,7 +162,7 @@ export class Demo {
         });
       }
       if (!outcome.ok) return outcome;
-    } else if (s.body.progress === 6) {
+    } else if (s.body.progress === allocationStep) {
       const spec = s.body.commands[0];
       if (!spec) throw new BackendFault('INVALID_RECORD');
       const outcome = await this.service.mutate(spec.deviationId, {
@@ -276,7 +285,7 @@ export class Demo {
       !object(created) ||
       !issueId(created.id) ||
       typeof created.key !== 'string' ||
-      !/^KAN-[1-9][0-9]*$/.test(created.key)
+      !/^[A-Z][A-Z0-9_]{0,31}-[1-9][0-9]*$/.test(created.key)
     )
       throw new BackendFault('OUTCOME_UNKNOWN');
     const next = {

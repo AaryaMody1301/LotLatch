@@ -1,6 +1,6 @@
 # LotLatch phase status
 
-Updated **10 December 2026 IST**. **Phases 00/01/02/03 PASS. Phase 04 NOT STARTED.**
+Updated **11 December 2026 IST**. **Phases 00/01/02/03 PASS. Phase 04 IN PROGRESS.**
 
 | Phase | Status | Actual gate / evidence |
 |---|---|---|
@@ -9,7 +9,7 @@ Updated **10 December 2026 IST**. **Phases 00/01/02/03 PASS. Phase 04 NOT STARTE
 | 01 — Foundation | PASS, 8 Dec | [Report](evidence/PHASE_01.md); clean install/CI/scripts and native development 2.2.0 |
 | 02 — Domain engine | PASS, 9 Dec | [Report](evidence/PHASE_02.md); pure engine,42 then-current non-live tests and actual CI |
 | 03 — Live integration | **PASS,10 Dec** | [Full report](evidence/PHASE_03.md), [live capture](evidence/phase03-live-2026-12-10.json); workflow/atomicity/recovery/caps passed; actual final validation CI48498059699 succeeded |
-| 04 — Product UX | NOT STARTED | Complete native workflow, accessible states and actual judge-style journey |
+| 04 — Product UX | IN PROGRESS | [Implementation/verification report](evidence/PHASE_04.md); local foundation/product tests pass; real UX deployment/journey pending |
 | 05 — Differentiator | NOT STARTED | Product story; optional read-only Rovo only with verified access |
 | 06 — Quality | NOT STARTED | Broader release security/permission/failure review and measured costs |
 | 07 — Judge readiness | NOT STARTED | Production sharing, independent installation, January billing continuity and rollback |
@@ -42,3 +42,9 @@ The record race is the preserved9 Dec result at3.2.0; final3.4.0 ran the remaini
 - Dated moderate dependencies and unrun CLI-tree/Gitleaks/Semgrep scans remain gaps. No full release audit, independent judge install, production sharing or assets/submission is claimed.
 
 Historical Phase 00 fixture remains total60/revision1/one accepted event; Phase 01 development 2.2.0 and Phase 02 pure-engine source/CI remain in their dated reports. The phase status above controls progression. Phase 03 is PASS; the [complete Phase 04 prompt](../prompts/PHASE_04.md) does not start that phase.
+
+## Phase 04 active work —11 December 2026
+
+The user merged PR #4 into main `df297b89106864e4403294e26da9457307449da9`; its tree equals the verified Phase 03 head4726673. Actual CI48547192019 succeeded and all53 baseline checks passed again. Work is isolated on `phase/04-product-ui`. The user explicitly selected one additional DEVELOPMENT environment `phase04-ux` under the same registered app, on the existing owned Jira site, because the original installation has ten retained lifetime records. Its environment ID is `7e9ef94e-ab79-4303-8466-08448802359a`. It has been created, not yet deployed/installed or live-verified. Existing3.4.0 history remains intact. No production work, new site, paid plan or purchase.
+
+Native forms/workbench, permission-filtered discovery/current source review, public explicit synthetic demo setup and focused controlled tests are implemented. Fresh npm ci and local66-check verify pass before the final pending-retry refinement; final source validation and actual UI/browser/accessibility/network recovery are still required. No Phase 04 PASS or Phase 05 start is claimed.

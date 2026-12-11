@@ -9,6 +9,11 @@ export interface Actor {
   readonly installationId: string;
   readonly environmentType: string;
 }
+export interface ObservedContext extends Context {
+  readonly parentKey: string;
+  readonly sourceKey: string | null;
+  readonly sourceDocument: unknown;
+}
 // Runtime app/installation come from Forge, accountId is overwritten by resolver SDK principal.
 export function trustedActor(
   context: Readonly<{ accountId?: unknown; installContext?: unknown }>,
@@ -42,7 +47,7 @@ export async function observe(
   jira: JiraGateway,
   now: () => Date,
   restorationId?: string,
-): Promise<Context> {
+): Promise<ObservedContext> {
   // Parent first. Never fetch/return a cached source through an unreadable parent.
   const parent = await jira.readIssue(record.parentIssueId);
   if (parent.status !== 'READABLE' || parent.projectId !== record.projectId)
@@ -58,6 +63,12 @@ export async function observe(
     parent: { status: 'READABLE', issueId: parent.issueId, projectId: parent.projectId },
     edit: permission.EDIT_ISSUES,
     source: source.status === 'READABLE' ? source.evidence : { status: source.status },
+    parentKey: parent.key ?? parent.issueId,
+    sourceKey: source.status === 'READABLE' ? (source.key ?? source.issueId) : null,
+    sourceDocument:
+      source.status === 'READABLE' && source.evidence.status === 'READABLE'
+        ? source.description
+        : null,
     ...(restoration
       ? {
           restoration:

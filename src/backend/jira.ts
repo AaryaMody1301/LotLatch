@@ -8,6 +8,7 @@ export type IssueObservation =
   | {
       status: 'READABLE';
       issueId: string;
+      key?: string;
       projectId: string;
       evidence: Evidence;
       description: unknown;
@@ -109,9 +110,25 @@ export class Jira implements JiraGateway {
 
   async readIssue(id: string): Promise<IssueObservation> {
     if (!issueId(id)) throw new BackendFault('INVALID_INPUT');
+    return this.fetchIssue(id, id);
+  }
+
+  async resolveIssue(reference: string): Promise<IssueObservation> {
+    if (
+      typeof reference !== 'string' ||
+      !/^(?:[1-9][0-9]{0,19}|[A-Z][A-Z0-9_]{0,31}-[1-9][0-9]{0,19})$/.test(reference)
+    )
+      throw new BackendFault('INVALID_INPUT');
+    const selected = await this.fetchIssue(reference);
+    if (selected.status !== 'READABLE') return selected;
+    // Search/key resolution is discovery; the final observation is a direct numeric-ID read.
+    return this.readIssue(selected.issueId);
+  }
+
+  private async fetchIssue(reference: string, expectedId?: string): Promise<IssueObservation> {
     let response: APIResponse;
     try {
-      response = await this.get(route`/rest/api/3/issue/${id}?fields=project,description`);
+      response = await this.get(route`/rest/api/3/issue/${reference}?fields=project,description`);
     } catch (error) {
       if (error instanceof BackendFault && error.code === 'RATE_LIMITED') throw error;
       return { status: 'UNKNOWN' };
@@ -125,7 +142,8 @@ export class Jira implements JiraGateway {
       const body = await this.json(response);
       if (
         !object(body) ||
-        body.id !== id ||
+        !issueId(body.id) ||
+        (expectedId !== undefined && body.id !== expectedId) ||
         !object(body.fields) ||
         !object(body.fields.project) ||
         !issueId(body.fields.project.id)
@@ -134,13 +152,16 @@ export class Jira implements JiraGateway {
       const digest = await fingerprintDescription(body.fields.description);
       return {
         status: 'READABLE',
-        issueId: id,
+        issueId: body.id,
+        ...(typeof body.key === 'string' && /^[A-Z][A-Z0-9_]{0,31}-[1-9][0-9]*$/.test(body.key)
+          ? { key: body.key }
+          : {}),
         projectId: body.fields.project.id,
         description: body.fields.description,
         evidence: digest.ok
           ? {
               status: 'READABLE',
-              issueId: id,
+              issueId: body.id,
               descriptionDigest: digest.value.digest,
               observedAtUtc: new Date(this.now()).toISOString(),
               canonicalizationVersion: 1,
@@ -177,16 +198,43 @@ export class Jira implements JiraGateway {
   }
   async project(id: string): Promise<{ id: string; key: string }> {
     if (!issueId(id)) throw new BackendFault('INVALID_INPUT');
-    const response = await this.get(route`/rest/api/3/project/${id}`);
+    return this.resolveProject(id);
+  }
+  async resolveProject(reference: string): Promise<{ id: string; key: string }> {
+    if (
+      typeof reference !== 'string' ||
+      !/^(?:[1-9][0-9]{0,19}|[A-Z][A-Z0-9_]{0,31})$/.test(reference)
+    )
+      throw new BackendFault('INVALID_INPUT');
+    const response = await this.get(route`/rest/api/3/project/${reference}`);
     if (!response.ok) throw new BackendFault('PERMISSION_DENIED');
     const body = await this.json(response);
     if (
       !object(body) ||
-      body.id !== id ||
+      !issueId(body.id) ||
+      (issueId(reference) && body.id !== reference) ||
+      (!issueId(reference) && body.key !== reference) ||
       typeof body.key !== 'string' ||
       !/^[A-Z][A-Z0-9_]{1,31}$/.test(body.key)
     )
       throw new BackendFault('PLATFORM_UNAVAILABLE');
-    return { id, key: body.key };
+    return { id: body.id, key: body.key };
+  }
+  async projects(): Promise<readonly { id: string; key: string }[]> {
+    const response = await this.get(route`/rest/api/3/project/search?maxResults=10&orderBy=key`);
+    if (!response.ok) throw new BackendFault('PERMISSION_DENIED');
+    const body = await this.json(response);
+    if (!object(body) || !Array.isArray(body.values) || body.values.length > 10)
+      throw new BackendFault('PLATFORM_UNAVAILABLE');
+    return body.values.map((p: unknown) => {
+      if (
+        !object(p) ||
+        !issueId(p.id) ||
+        typeof p.key !== 'string' ||
+        !/^[A-Z][A-Z0-9_]{0,31}$/.test(p.key)
+      )
+        throw new BackendFault('PLATFORM_UNAVAILABLE');
+      return { id: p.id, key: p.key };
+    });
   }
 }

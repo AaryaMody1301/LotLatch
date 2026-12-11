@@ -1,7 +1,7 @@
 import { makeResolver } from '@forge/resolver';
 import { summarize } from '../domain/ledger';
 import type { Command } from '../domain/types';
-import { keys, object, uuid } from '../domain/validation';
+import { issueId, keys, object, uuid } from '../domain/validation';
 import type { Definitions } from '../shared/contracts';
 import { trustedActor } from './authorization';
 import { Demo } from './demo';
@@ -11,6 +11,7 @@ import { Jira } from './jira';
 import { policyControl, predicateControl } from './live-controls';
 import { Repository } from './repository';
 import { Service, safe } from './service';
+import { Workbench } from './workspace';
 
 function service(context: Parameters<typeof trustedActor>[0]) {
   return new Service(trustedActor(context), new Jira(), new Repository());
@@ -40,6 +41,72 @@ function operation(
 }
 
 export const handler = makeResolver<Definitions>({
+  async 'workspace.projects'({ payload, context }) {
+    return safe(async () => {
+      if (!object(payload) || !keys(payload, [])) throw new BackendFault('INVALID_INPUT');
+      const s = service(context);
+      return { ok: true, value: await (s.jira as Jira).projects() };
+    });
+  },
+  async 'workspace.open'({ payload, context }) {
+    return safe(() => {
+      if (!object(payload) || !keys(payload, ['project'])) throw new BackendFault('INVALID_INPUT');
+      const s = service(context);
+      return new Workbench(s, s.jira as Jira).open(payload.project);
+    });
+  },
+  async 'workspace.catalog'({ payload, context }) {
+    return safe(() => {
+      if (!object(payload) || !keys(payload, ['projectId', 'parentIssueId']))
+        throw new BackendFault('INVALID_INPUT');
+      const s = service(context);
+      return new Workbench(s, s.jira as Jira).catalog(payload.projectId, payload.parentIssueId);
+    });
+  },
+  async 'workspace.detail'({ payload, context }) {
+    return safe(() => {
+      const s = service(context);
+      return new Workbench(s, s.jira as Jira).detail(id(payload));
+    });
+  },
+  async 'workspace.source'({ payload, context }) {
+    return safe(() => {
+      if (!object(payload) || !keys(payload, ['reference', 'projectId']))
+        throw new BackendFault('INVALID_INPUT');
+      const s = service(context);
+      return new Workbench(s, s.jira as Jira).source(payload.reference, payload.projectId);
+    });
+  },
+  async 'workspace.parent'({ payload, context }) {
+    return safe(() => {
+      if (!object(payload) || !keys(payload, ['reference', 'projectId']))
+        throw new BackendFault('INVALID_INPUT');
+      const s = service(context);
+      return new Workbench(s, s.jira as Jira).parent(payload.reference, payload.projectId);
+    });
+  },
+  async 'demo.preview'({ payload, context }) {
+    return safe(() => {
+      if (!object(payload) || !keys(payload, ['projectId']) || !issueId(payload.projectId))
+        throw new BackendFault('INVALID_INPUT');
+      const s = service(context);
+      return new Demo(s, s.jira as Jira, s.repository as Repository, payload.projectId).preview();
+    });
+  },
+  async 'demo.step'({ payload, context }) {
+    return safe(() => {
+      if (
+        !object(payload) ||
+        !keys(payload, ['projectId', 'confirmation']) ||
+        !issueId(payload.projectId)
+      )
+        throw new BackendFault('INVALID_INPUT');
+      const s = service(context);
+      return new Demo(s, s.jira as Jira, s.repository as Repository, payload.projectId).step(
+        payload.confirmation,
+      );
+    });
+  },
   async 'phase03.negative'({ payload, context }) {
     return safe(async () => {
       if (!object(payload) || !keys(payload, [])) throw new BackendFault('INVALID_INPUT');

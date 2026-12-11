@@ -1,6 +1,6 @@
 # Real Phase03 proof runbook
 
-Live execution is the **native Jira development harness** in `src/frontend/verification.ts`, using typed bridge calls into the ordinary product resolvers. CLI metadata alone cannot impersonate an asUser resolver invocation. Nothing here runs automatically in `verify` or CI.
+Live execution is the **native Jira development harness** in `tests/live/phase03-driver.ts` (archived from the normal UI in Phase 04), using typed bridge calls into the ordinary product resolvers. CLI metadata alone cannot impersonate an asUser resolver invocation. Nothing here runs automatically in `verify` or CI.
 
 Use the existing registered app/environment/site in `docs/evidence/PHASE_03.md`, protected official CLI login and signed-in Jira browser. Never supply a token in chat, source, flags or artifacts. Development-only proof handlers additionally require the server variables `PHASE03_ENABLED=true`, `PHASE03_PROJECT_ID=10000`, and `PHASE03_OPERATOR_ACCOUNT_ID` matching the actual trusted operator. Keep the latter outside Git. These flags grant no Jira access: current administrator/Create Issues and per-operation parent/source/Edit/reviewer checks still apply. Production and other actors fail closed.
 

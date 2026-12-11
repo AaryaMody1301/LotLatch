@@ -123,3 +123,46 @@ test('MOCKED Jira: bounded Retry-After including dates, no early retry and no un
   assert.deepEqual(await failure.readIssue('10000'), { status: 'UNKNOWN' });
   assert.equal(failures, 3);
 });
+
+test('CONTROLLED Jira selection: keys resolve to a final direct ID read; a denied final observation never returns discovered content', async () => {
+  const paths: string[] = [];
+  const jira = new Jira(async (path) => {
+    paths.push(path.value);
+    const reply = (status: number, body: unknown) => new Response(JSON.stringify(body), { status });
+    if (path.value.includes('/project/search'))
+      return reply(200, {
+        values: [{ id: '100', key: 'SYN' }],
+        isLast: false,
+        nextPage: 'https://untrusted.invalid/',
+      });
+    if (path.value === '/rest/api/3/project/SYN') return reply(200, { id: '100', key: 'SYN' });
+    if (path.value.includes('/issue/SYN-7?'))
+      return reply(200, {
+        id: '20000',
+        key: 'SYN-7',
+        fields: {
+          project: { id: '100' },
+          description: {
+            version: 1,
+            type: 'doc',
+            content: [
+              {
+                type: 'paragraph',
+                content: [{ type: 'text', text: 'Synthetic discovered description' }],
+              },
+            ],
+          },
+        },
+      });
+    return reply(403, {});
+  });
+  assert.deepEqual(await jira.projects(), [{ id: '100', key: 'SYN' }]);
+  assert.deepEqual(await jira.resolveProject('SYN'), { id: '100', key: 'SYN' });
+  assert.deepEqual(await jira.resolveIssue('SYN-7'), { status: 'DENIED', httpStatus: 403 });
+  assert.match(paths.at(-1) ?? '', /\/issue\/20000\?fields=project,description$/);
+  const count = paths.length;
+  await assert.rejects(jira.resolveIssue('https://untrusted.invalid/SYN-7'), /INVALID_INPUT/);
+  await assert.rejects(jira.resolveProject('../100'), /INVALID_INPUT/);
+  assert.equal(paths.length, count);
+  assert.ok(!paths.some((p) => p.includes('untrusted.invalid')));
+});
