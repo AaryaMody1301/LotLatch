@@ -60,7 +60,7 @@ export function EvidenceView({
     <Box padding="space.150" backgroundColor="color.background.neutral">
       <Stack space="space.150">
         <Heading as="h3">{label}</Heading>
-        <Action onClick={() => router.open({ target: 'issue', issueKey: source.issue.key })}>
+        <Action onClick={() => router.navigate(`/browse/${encodeURIComponent(source.issue.key)}`)}>
           Open {source.issue.key} in Jira
         </Action>
         <AdfRenderer document={source.document as ComponentProps<typeof AdfRenderer>['document']} />
@@ -132,7 +132,7 @@ export function ReceiptView({
                 <Text>Human restoration assertion: {receipt.assertion}</Text>
                 <Action
                   onClick={() =>
-                    router.open({ target: 'issue', issueKey: receipt.restorationIssueId })
+                    router.navigate(`/browse/${encodeURIComponent(receipt.restorationIssueId)}`)
                   }
                 >
                   Open recorded restoration evidence

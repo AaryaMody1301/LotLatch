@@ -67,6 +67,11 @@ export function TerminalForm({
             onChange={setReason}
             disabled={locked}
             hint="At most 128 UTF-8 bytes. Suspension cannot be undone through this app."
+            error={
+              reason.length > 0 && !boundedText(reason, 128)
+                ? 'Use a nonblank reason within 128 UTF-8 bytes.'
+                : undefined
+            }
           />
           <Action
             disabled={locked || !boundedText(reason, 128)}
@@ -100,6 +105,11 @@ export function TerminalForm({
             }}
             disabled={locked}
             hint="At most 128 UTF-8 bytes. Record what the evidence establishes; this app does not independently verify physical restoration."
+            error={
+              assertion.length > 0 && !boundedText(assertion, 128)
+                ? 'Use a nonblank factual assertion within 128 UTF-8 bytes.'
+                : undefined
+            }
           />
           <Checkbox
             label="I reviewed this restoration evidence and deliberately confirm closure."

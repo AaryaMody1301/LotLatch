@@ -1,6 +1,6 @@
 import { Button, Checkbox, Form, Heading, Stack, Text } from '@forge/react';
 import { useState } from 'react';
-import { boundedText, uuid } from '../domain/validation';
+import { boundedText, utc, uuid } from '../domain/validation';
 import type { Definitions } from '../shared/contracts';
 import type { SourceObservation, Workspace } from '../shared/workspace';
 import { invoke, type MutationCall } from './client';
@@ -178,6 +178,11 @@ export function NewRequest({
             onChange={(v) => update('start', v)}
             disabled={locked}
             hint="ISO instant: YYYY-MM-DDTHH:mm:ssZ or explicit +05:30 offset. Start is inclusive."
+            error={
+              checked && !utc(fields.start)
+                ? 'Enter a valid calendar instant with Z or an explicit timezone offset.'
+                : undefined
+            }
           />
           <Field
             id="expiry"
@@ -186,6 +191,12 @@ export function NewRequest({
             onChange={(v) => update('expiry', v)}
             disabled={locked}
             hint="ISO instant with Z or explicit offset; later than start. Exact expiry is ineligible."
+            error={
+              checked &&
+              (!utc(fields.expiry) || (utc(fields.expiry) ?? '') <= (utc(fields.start) ?? ''))
+                ? 'Enter a valid timezone-qualified expiry later than start.'
+                : undefined
+            }
           />
           <Field
             id="revision-label"
@@ -195,6 +206,11 @@ export function NewRequest({
             disabled={locked}
             required={false}
             hint="Up to 64 UTF-8 bytes. A declared label is not a verified drawing revision."
+            error={
+              checked && !boundedText(fields.revisionLabel, 64, true)
+                ? 'Keep the label within 64 UTF-8 bytes.'
+                : undefined
+            }
           />
           <Field
             id="predecessor"
@@ -204,6 +220,11 @@ export function NewRequest({
             disabled={locked}
             required={false}
             hint="For corrections only: a suspended/closed record with the same parent and source. A successor uses another lifetime slot."
+            error={
+              checked && fields.predecessorId && !uuid(fields.predecessorId)
+                ? 'Enter the stopped predecessor’s full deviation UUID.'
+                : undefined
+            }
           />
           {fields.predecessorId && (
             <Field
@@ -213,6 +234,11 @@ export function NewRequest({
               onChange={(v) => update('justification', v)}
               disabled={locked}
               hint="Up to 128 UTF-8 bytes; no automatic transfer of unused allowance."
+              error={
+                checked && !boundedText(fields.justification, 128)
+                  ? 'Provide a factual justification within 128 UTF-8 bytes.'
+                  : undefined
+              }
             />
           )}
           <Checkbox
