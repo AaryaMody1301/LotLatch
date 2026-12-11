@@ -19,7 +19,10 @@ try {
   assert.equal(manifest.app.id, `ari:cloud:ecosystem::app/${appId}`);
   assert.equal(appId, '400d2e6b-d33d-46a2-8864-6c7850abfd2a', 'Unexpected registered app');
   assert.equal(site, 'aaryamody0113.atlassian.net', 'Unapproved live site');
-  assert.equal(environment, 'development', 'Only the authorized development target is supported');
+  assert.ok(
+    ['development', 'phase04-ux'].includes(environment),
+    'Only the recorded authorized development targets are supported',
+  );
   function forgeJson(args) {
     const command = spawnSync(process.execPath, ['scripts/forge.mjs', ...args], {
       shell: false,
@@ -38,7 +41,8 @@ try {
   assert.ok(installation, 'Recorded development installation is missing');
   assert.equal(installation.status, 'Up-to-date');
   const deployments = forgeJson(['deploy', 'list', '--json']);
-  const latest = deployments.find((entry) => entry.environmentKey === 'default');
+  const deploymentKey = environment === 'development' ? 'default' : environment;
+  const latest = deployments.find((entry) => entry.environmentKey === deploymentKey);
   assert.equal(latest?.status, 'Success', 'Latest development deployment is not successful');
   console.log(
     JSON.stringify({
