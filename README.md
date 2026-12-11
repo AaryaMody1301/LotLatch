@@ -2,7 +2,7 @@
 
 **Keep temporary exceptions temporary.** LotLatch is a Jira-native project for allocating authorized temporary manufacturing allowance to proposed lots. It does not measure physical usage or operate production.
 
-**Execution, 11 December 2026 IST:** Phases00/01/02/03 passed. Phase04 is **IN PROGRESS**: native product workflow and66 local checks/actual CI pass; real setup, creation/review, shortfall, source-UNKNOWN terminal actions and both native surfaces have passed recorded browser checks. The canonical60-unit network recovery and subsequent source-drift check are still pending. [Phase status](docs/PHASE_STATUS.md) · [Phase04 report](docs/evidence/PHASE_04.md).
+**Execution, 11 December 2026 IST:** Phases00/01/02/03 passed. Phase04 is **IN PROGRESS**: native product workflow and67 local checks pass; deployed2.1.0 has successful source CI; real setup, creation/review, shortfall, source-UNKNOWN terminal actions and both native surfaces have passed recorded browser checks. A final stale-catalog display correction is locally verified and awaits deployment after the active browser handoff. The canonical60-unit network recovery and subsequent source-drift check are still pending. [Phase status](docs/PHASE_STATUS.md) · [Phase04 report](docs/evidence/PHASE_04.md).
 
 
 ## Setup

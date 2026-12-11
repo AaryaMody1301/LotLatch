@@ -9,7 +9,7 @@ Updated **11 December 2026 IST**. **Phases 00–03 PASS. Phase 04 IN PROGRESS.**
 | 01 — Foundation | PASS,8 Dec | [Report](evidence/PHASE_01.md): reproducible scripts, clean install/CI and native development2.2.0 |
 | 02 — Domain engine | PASS,9 Dec | [Report](evidence/PHASE_02.md): pure policy/meaningful boundary tests and actual CI |
 | 03 — Live integration | PASS,10 Dec | [Report](evidence/PHASE_03.md), [capture](evidence/phase03-live-2026-12-10.json): actual workflow/atomicity/replay/caps; final head4726673 CI48547192019 SUCCESS |
-| 04 — Product UX | **IN PROGRESS** | [Report](evidence/PHASE_04.md): native2.1.0 installed,66 local checks/source CI pass; remaining real recovery/canonical60/drift gates pending |
+| 04 — Product UX | **IN PROGRESS** | [Report](evidence/PHASE_04.md): native2.1.0 installed/source CI pass;67 local checks pass; final display correction awaits deploy; remaining real recovery/canonical60/drift gates pending |
 | 05 — Differentiator | NOT STARTED | Product story; optional read-only Rovo only with verified access |
 | 06 — Quality | NOT STARTED | Broader release security/permission/failure review and measured costs |
 | 07 — Judge readiness | NOT STARTED | Production sharing, independent installation, January billing continuity and rollback |
@@ -20,7 +20,7 @@ Updated **11 December 2026 IST**. **Phases 00–03 PASS. Phase 04 IN PROGRESS.**
 
 Repository [AaryaMody1301/LotLatch](https://github.com/AaryaMody1301/LotLatch), branch `phase/04-product-ui`, [draft PR #5](https://github.com/AaryaMody1301/LotLatch/pull/5). The user merged Phase03 PR#4 into main `df297b89106864e4403294e26da9457307449da9`, whose tree equals verified4726673. Baseline53 checks passed again; the saved Phase03 capture was explicitly validated as saved (`freshLiveRun=false`), not presented as a fresh race.
 
-Current tested/deployed product runtime **ae1883ec87c35d520daa35ab8c23ef78db9cdb63**, actual [CI48734628952 SUCCESS](https://github.com/AaryaMody1301/LotLatch/actions/runs/48734628952). Initial native implementation5348ee0 also passed [CI48732418609](https://github.com/AaryaMody1301/LotLatch/actions/runs/48732418609). Support/reporting changes and their final head CI are recorded in the phase report before handoff.
+Current tested/deployed product runtime **ae1883ec87c35d520daa35ab8c23ef78db9cdb63**, actual [CI48734628952 SUCCESS](https://github.com/AaryaMody1301/LotLatch/actions/runs/48734628952). Initial native implementation5348ee0 also passed [CI48732418609](https://github.com/AaryaMody1301/LotLatch/actions/runs/48732418609). Support checkpoint42056c4 passed actual CI48774284013. A subsequent stale-catalog display correction adds one controlled Product test (67 total); its final CI/deployment remain pending while the2.1.0 manual network check is active.
 
 - Registered app **400d2e6b-d33d-46a2-8864-6c7850abfd2a**, same LotLatch Space/site/projectKAN/10000.
 - Explicitly user-authorized custom **DEVELOPMENT phase04-ux**, env **7e9ef94e-ab79-4303-8466-08448802359a**, **2.1.0** deployed11 Dec07:14:24.759Z. Installation **f805bb49-9b0f-4f3c-a12f-20ecab931403**, major2 Latest/Up-to-date; all16 indexes ACTIVE. Actual read-only deployment metadata smoke passed07:35:11.614Z; this is not a product mutation test.

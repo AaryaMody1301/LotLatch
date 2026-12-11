@@ -164,6 +164,22 @@
       "secretPatternMatches": 0,
       "privateEmailFiles": 0,
       "notAFullSecurityAudit": true
+    },
+    "finalReviewCorrection": {
+      "status": "LOCAL_PASS_NOT_YET_DEPLOYED",
+      "nonLiveTests": 67,
+      "domain": 28,
+      "unit": 20,
+      "integration": 19,
+      "failures": 0,
+      "skipped": 0,
+      "typecheck": "PASS",
+      "lint": "PASS",
+      "build": "PASS",
+      "verify": "PASS",
+      "forgeLint": "PASS",
+      "reason": "Clear earlier catalog scope after a detail denial and reauthorize before returning to Allowances.",
+      "liveNote": "Current manual recovery tab still runs2.1.0/ae1883e; no browser evidence of this final correction yet."
     }
   }
 }

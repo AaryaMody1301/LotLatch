@@ -5,10 +5,11 @@ import { test } from 'node:test';
 import { build } from 'esbuild';
 import { createElement } from 'react';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
+import { summarize } from '../../src/domain/ledger';
 import { apply } from '../../src/domain/transitions';
 import { draft, ist, proposal, whole } from '../../src/frontend/model';
 import type { Mutation } from '../../src/shared/contracts';
-import type { Detail } from '../../src/shared/workspace';
+import type { Catalog, Detail, Workspace } from '../../src/shared/workspace';
 import { allocation, description, fixture } from '../domain/fixtures';
 
 // Use the installed SDK's actual native component tags, without initializing a host bridge.
@@ -351,4 +352,66 @@ test('CONTROLLED submission: Retry-After prevents early sends without polling or
   await session.run();
   assert.equal(calls, 2);
   assert.deepEqual(session.pending, request);
+});
+
+test('CONTROLLED product: a denied detail clears earlier rows; returning to the list reauthorizes instead of redisplaying stored scope', async () => {
+  const d = await detail();
+  const workspace: Workspace = {
+    project: { id: d.record.projectId, key: 'SYN' },
+    actorAccountId: d.actorAccountId,
+    administrator: 'DENIED',
+    reviewer: true,
+    configured: true,
+    settings: null,
+  };
+  const projection = summarize(d.record);
+  assert.ok(projection.ok);
+  const catalog: Catalog = {
+    observedAtUtc: d.observedAtUtc,
+    entries: [
+      {
+        kind: 'VISIBLE',
+        summary: projection.value,
+        parentKey: 'SYN-1',
+        partId: 'PREVIOUSLY-READ-SCOPE',
+        siteId: 'SITE',
+      },
+    ],
+  };
+  let reads = 0;
+  ui.setReader(async (name) => {
+    if (name === 'workspace.open') return { ok: true, value: workspace };
+    if (name === 'workspace.catalog') {
+      reads++;
+      return {
+        ok: true,
+        value: reads === 1 ? catalog : { entries: [], observedAtUtc: d.observedAtUtc },
+      };
+    }
+    if (name === 'workspace.detail') return { ok: false, reasons: ['SOURCE_UNAVAILABLE'] };
+    throw new Error('Unexpected test call');
+  });
+  const mounted: { root?: ReactTestRenderer } = {};
+  await act(async () => {
+    mounted.root = create(createElement(ui.Product, { initialProject: d.record.projectId }));
+  });
+  const r = mounted.root;
+  assert.ok(r);
+  assert.match(text(r), /PREVIOUSLY-READ-SCOPE/);
+  const open = all(r, 'Button').find((n) =>
+    JSON.stringify(n.props.children).includes('Open allowance'),
+  );
+  assert.ok(open);
+  await act(async () => {
+    await open.props.onClick();
+  });
+  assert.doesNotMatch(text(r), /PREVIOUSLY-READ-SCOPE/);
+  assert.match(text(r), /source/i);
+  await act(async () => {
+    button(r, 'Allowances')?.props.onClick();
+  });
+  assert.equal(reads, 2);
+  assert.doesNotMatch(text(r), /PREVIOUSLY-READ-SCOPE/);
+  assert.match(text(r), /No currently readable allowances/);
+  r.unmount();
 });

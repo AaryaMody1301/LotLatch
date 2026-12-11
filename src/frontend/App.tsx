@@ -133,6 +133,7 @@ export function Product({
   async function choose(id: string) {
     if (locked) return;
     setSelected(id);
+    setCatalog(null);
     setDetail(null);
     setReceipt(null);
     setFailure(null);
@@ -183,6 +184,7 @@ export function Product({
     let acknowledged = false;
     setBusy(true);
     setFailure(null);
+    setCatalog(null);
     setDetail(null);
     setReceipt(null);
     try {
@@ -222,6 +224,10 @@ export function Product({
   }
   function navigate(next: Panel) {
     if (locked) return;
+    if (next === 'list' && workspace) {
+      void open(workspace.project.id);
+      return;
+    }
     setPanel(next);
     setFailure(null);
     setReceipt(null);
@@ -435,6 +441,12 @@ export function Product({
                     required={false}
                     hint="Local search of this bounded authorized set: parent, part, site or lifecycle."
                   />
+                  {!catalog && !busy && workspace.configured && (
+                    <Notice title="Allowance list not currently verified" warning>
+                      Recheck the project to fetch currently authorized allowances. Previously
+                      observed rows have been cleared.
+                    </Notice>
+                  )}
                   {catalog?.entries.length === 0 && (
                     <Notice title="No currently readable allowances">
                       Use existing work items to create a request, or explicitly prepare a synthetic

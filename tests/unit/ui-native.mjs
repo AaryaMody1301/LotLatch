@@ -2,3 +2,6 @@
 
 export { AdfRenderer } from '../../node_modules/@forge/react/out/components/adf-renderer.js';
 export * from '../../node_modules/@forge/react/out/components/ui-kit-components.js';
+
+// Product receives explicit test context; the outer host hook is never executed.
+export const useProductContext = () => undefined;

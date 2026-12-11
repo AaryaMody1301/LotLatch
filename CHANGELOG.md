@@ -50,3 +50,5 @@ Tool readiness: local Forge CLI installed; official Forge toolkit package saved 
 - Native issue/project workflow, human review and exact-source display, creation/allocation/terminal forms, immutable receipts and explicit uncertainty.
 - Permission-checked bounded discovery and redacted UNKNOWN protective actions; public explicit resumable synthetic demo setup.
 - Focused React/controller/adapter tests; exact-pinned free renderer tooling. Existing domain/storage/scopes/module identity preserved. Authorized phase04-ux DEVELOPMENT2.1.0 deployed/installed; source CI and66 local checks pass. Real onboarding/seed/refusal/create/review/UNKNOWN terminal/accessibility/navigation checks passed; browser recovery/canonical60/duplicate/drift remain open.
+
+- Final review: clear earlier catalog rows before detail/mutation checks and reauthorize when returning to Allowances. Added a controlled Product denial regression;67 local tests/strict/lint/build and Forge lint pass. Deployment waits until the active manual recovery check ends.
