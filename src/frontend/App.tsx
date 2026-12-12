@@ -10,6 +10,7 @@ import {
   useProductContext,
 } from '@forge/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { Receipt } from '../domain/types';
 import type { Mutation } from '../shared/contracts';
 import type {
   Catalog,
@@ -59,7 +60,9 @@ export function Product({
     [panel, setPanel] = useState<Panel>('list'),
     [busy, setBusy] = useState(false),
     [failure, setFailure] = useState<Failure | null>(null),
-    [receipt, setReceipt] = useState<Mutation | null>(null),
+    [receipt, setReceipt] = useState<
+      Mutation | { disposition: 'HISTORY'; receipt: Receipt } | null
+    >(null),
     [declined, setDeclined] = useState<string | null>(null),
     [pending, setPending] = useState(false),
     [query, setQuery] = useState(''),
@@ -132,7 +135,7 @@ export function Product({
       alive = false;
     };
   }, [initialProject, open]);
-  async function choose(id: string) {
+  async function choose(id: string, receiptId?: string) {
     if (locked) return;
     setSelected(id);
     setCatalog(null);
@@ -144,8 +147,15 @@ export function Product({
     setPanel('detail');
     try {
       const r = await invoke('workspace.detail', { deviationId: id });
-      if (r.ok) setDetail(r.value);
-      else setFailure(r);
+      if (!r.ok) setFailure(r);
+      else {
+        setDetail(r.value);
+        if (receiptId && 'record' in r.value) {
+          const event = r.value.record.journal.find((e) => e.operationId === receiptId);
+          if (event) setReceipt({ disposition: 'HISTORY', receipt: event });
+          else setFailure({ reasons: ['VERSION_CONFLICT'] });
+        }
+      }
     } catch {
       setFailure({ reasons: ['PLATFORM_UNAVAILABLE'] });
     } finally {
@@ -249,10 +259,6 @@ export function Product({
   return (
     <Stack space="space.200">
       <Heading as="h2">LotLatch</Heading>
-      <Text>
-        Development verification · 300 ms first wait for the synthetic 60-unit test. Real Jira
-        requests and ledger.
-      </Text>
       <Text>Keep temporary exceptions temporary.</Text>
       {!parent && (
         <Text>
@@ -266,9 +272,9 @@ export function Product({
       {pending && (
         <>
           <Notice title="Submission pending verification" warning>
-            The original operation and input are retained while this page stays open. Restore
-            connectivity and retry safely. Do not reload or start another operation. After a reload,
-            inspect the accepted journal before proceeding.
+            The server may already have recorded this request. Keep this page open. When connected,
+            retry with the same ID and inputs. An accepted request returns its original receipt.
+            After a reload, check the journal before starting another request.
           </Notice>
           <Text size="small">
             Pending operation:{' '}
@@ -547,6 +553,13 @@ export function Product({
                   {detail && (
                     <DeviationDetail
                       key={selected}
+                      openReceipt={(operationId) => choose(selected, operationId)}
+                      unavailable={(problem) => {
+                        setReceipt(null);
+                        setCatalog(null);
+                        setDetail(null);
+                        setFailure(problem);
+                      }}
                       detail={detail}
                       projectId={workspace.project.id}
                       locked={locked}

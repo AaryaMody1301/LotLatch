@@ -19,12 +19,12 @@ export const reasonText: Record<BackendCode, string> = {
   NOT_STARTED: 'Not yet valid: the recorded start is in the future.',
   EXPIRED: 'Expired: new allocations are unavailable. Expiry does not record restoration.',
   SOURCE_CHANGED:
-    'Review required: the source description differs from the pinned version. Suspend and create a separately reviewed successor; the active envelope cannot be edited.',
+    'Review required. The source description differs from the approved version. Existing allocations keep their original evidence.',
   SUSPENDED: 'Suspended: no new allocation is permitted.',
   CLOSED: 'Closed: restoration was recorded; no new allocation is permitted.',
   INSUFFICIENT_ALLOWANCE: 'The request exceeds the remaining allocated allowance.',
   ALREADY_ALLOCATED:
-    'ALREADY_ALLOCATED: this normalized lot already has an allocation. A new UUID cannot allocate it again.',
+    'This lot already has an allocation. Check the original receipt in the journal. A new request ID cannot allocate it again.',
   IDEMPOTENCY_CONFLICT:
     'This operation ID was used with different semantics. Its accepted receipt cannot be changed.',
   VERSION_CONFLICT:
@@ -36,6 +36,8 @@ export const reasonText: Record<BackendCode, string> = {
   TERMINAL_TOO_LARGE:
     'This terminal change exceeds its 1 KiB increment. Shorten the factual assertion or reason.',
   SUMMARY_TOO_LARGE: 'The summary would exceed 1 KiB; the transaction was refused.',
+  RESTORATION_CHANGED:
+    'Review restoration again. The current description differs from the one you reviewed, or the review is missing. Reopen the allowance and read the evidence before confirming.',
   RESTORATION_UNAVAILABLE:
     'Readable, supported restoration evidence is required for closure and closed-history access.',
   REVIEW_REQUIRED:

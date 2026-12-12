@@ -208,6 +208,7 @@ test('MOCKED SDK: concurrent creation reserves the final lifetime slot, closed r
         type: 'CLOSE',
         operationId: id(200),
         restorationIssueId: '30000',
+        reviewedRestorationDigest: 'a'.repeat(64),
         assertion: 'Synthetic restoration',
       })
     ).ok,

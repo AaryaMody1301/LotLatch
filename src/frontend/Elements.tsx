@@ -88,7 +88,7 @@ export function Problems({
   return (
     <Stack space="space.100">
       {reasons.map((r) => (
-        <Notice key={r} title={r.replaceAll('_', ' ')} warning>
+        <Notice key={r} title={r} warning>
           {reasonText[r]}
         </Notice>
       ))}
@@ -102,7 +102,7 @@ export function Instant({ label, value }: { label: string; value: string }) {
   return (
     <Stack space="space.0">
       <Text>
-        {label}: {ist(value)}
+        {label} · {ist(value)}
       </Text>
       <Text size="small">UTC: {value}</Text>
     </Stack>
@@ -122,7 +122,9 @@ export function EvaluationView({
           preview
             ? value.eligible
               ? 'Preview fits — confirmation still required'
-              : 'Preview does not fit'
+              : value.reasons.includes('SOURCE_CHANGED')
+                ? 'Review required before allocation'
+                : 'Preview does not fit'
             : value.eligible
               ? 'New 1-unit lot eligible as observed'
               : 'New allocation unavailable'
@@ -141,12 +143,13 @@ export function EvaluationView({
           </Text>
           {preview && (
             <Text>
-              Requested {value.quantity.requested} units; short by {value.quantity.shortfall} units.
+              {value.quantity.requested} units requested ·{' '}
+              {value.quantity.shortfall > 0
+                ? `short by ${value.quantity.shortfall} units`
+                : 'within the quantity limit'}
             </Text>
           )}
-          {value.quantity.remaining === 0 && (
-            <Text>Exhausted: no allocated allowance remains.</Text>
-          )}
+          {value.quantity.remaining === 0 && <Text>No unallocated units remain.</Text>}
         </>
       )}
       <Problems reasons={value.reasons} />

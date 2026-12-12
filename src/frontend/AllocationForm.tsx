@@ -1,18 +1,20 @@
 import { Button, Form, Heading, Stack, Text } from '@forge/react';
 import { useState } from 'react';
-import type { Evaluation } from '../domain/types';
+import type { AllocationPreview } from '../shared/contracts';
 import type { Detail } from '../shared/workspace';
 import type { MutationCall } from './client';
 import { invoke } from './client';
-import { Action, EvaluationView, Field, Problems } from './Elements';
-import { Confirm } from './Evidence';
+import { Action, EvaluationView, Field, Instant, Notice, Problems } from './Elements';
+import { Confirm, Fingerprint } from './Evidence';
 import { normalized, proposal, whole } from './model';
 
 export function AllocationForm({
   detail,
   locked,
   mutate,
+  unavailable,
 }: {
+  unavailable?: (error: Parameters<typeof Problems>[0]) => void;
   detail: Detail;
   locked: boolean;
   mutate: (c: MutationCall) => Promise<void>;
@@ -25,7 +27,7 @@ export function AllocationForm({
   });
   const [checked, setChecked] = useState(false),
     [busy, setBusy] = useState(false),
-    [preview, setPreview] = useState<Evaluation | null>(null),
+    [preview, setPreview] = useState<AllocationPreview | null>(null),
     [failure, setFailure] = useState<Parameters<typeof Problems>[0] | null>(null),
     [confirm, setConfirm] = useState(false);
   const input = proposal(fields);
@@ -48,9 +50,9 @@ export function AllocationForm({
         proposal: input,
       });
       if (r.ok) setPreview(r.value);
-      else setFailure(r);
+      else (unavailable ?? setFailure)(r);
     } catch {
-      setFailure({ reasons: ['PLATFORM_UNAVAILABLE'] });
+      (unavailable ?? setFailure)({ reasons: ['PLATFORM_UNAVAILABLE'] });
     } finally {
       setBusy(false);
     }
@@ -119,16 +121,47 @@ export function AllocationForm({
         </Stack>
       </Form>
       {failure && <Problems {...failure} />}
-      {preview && <EvaluationView value={preview} preview />}
-      {preview?.eligible && input && (
-        <Action
-          primary
-          disabled={disabled || detail.edit !== 'GRANTED'}
-          onClick={() => setConfirm(true)}
-        >
-          Record allocation
-        </Action>
+      {preview && input && (
+        <>
+          <Heading as="h4">
+            Lot {input.lot} · {input.partId} / {input.siteId}
+          </Heading>
+          <EvaluationView value={preview} preview />
+          <Instant label="Evaluated on server" value={preview.evaluatedAtUtc} />
+          <Fingerprint label="Source at preview" digest={preview.descriptionDigest} />
+          {detail.record.approval && (
+            <>
+              <Fingerprint
+                label="Source at approval"
+                digest={detail.record.approval.descriptionDigest}
+              />
+              <Instant
+                label="Approved source observed"
+                value={detail.record.approval.sourceObservedAtUtc}
+              />
+            </>
+          )}
+          {(preview.revision !== detail.record.revision ||
+            preview.descriptionDigest !== detail.source.evidence.descriptionDigest) && (
+            <Notice title="This preview is newer than the open detail" warning>
+              Recheck the selected allowance to update the description, revision and journal before
+              proceeding.
+            </Notice>
+          )}
+        </>
       )}
+      {preview?.eligible &&
+        input &&
+        preview.revision === detail.record.revision &&
+        preview.descriptionDigest === detail.source.evidence.descriptionDigest && (
+          <Action
+            primary
+            disabled={disabled || detail.edit !== 'GRANTED'}
+            onClick={() => setConfirm(true)}
+          >
+            Record allocation
+          </Action>
+        )}
       {detail.edit !== 'GRANTED' && <Problems reasons={['EDIT_REQUIRED']} />}
       {confirm && input && (
         <Confirm

@@ -92,6 +92,12 @@ export function NewRequest({
         time, cap and source description. Correct an approved record through suspension and a
         separately reviewed linked successor.
       </Notice>
+      {predecessorId && (
+        <Notice title="Replacement with independent limits">
+          Use the stopped allowance’s parent and source. Observe the description again. Choose a cap
+          and time window based on the new review, with a written rationale. No units carry over.
+        </Notice>
+      )}
       {workspace.settings?.recordsFull && <Problems reasons={['DEVIATION_CAPACITY']} />}
       <Field
         id="parent-reference"
@@ -214,10 +220,10 @@ export function NewRequest({
           />
           <Field
             id="predecessor"
-            label="Stopped predecessor ID (optional)"
+            label={predecessorId ? 'Stopped predecessor ID' : 'Stopped predecessor ID (optional)'}
             value={fields.predecessorId}
             onChange={(v) => update('predecessorId', v)}
-            disabled={locked}
+            disabled={locked || !!predecessorId}
             required={false}
             hint="For corrections only: a suspended/closed record with the same parent and source. A successor uses another lifetime slot."
             error={
@@ -290,6 +296,12 @@ export function NewRequest({
             {parent.issue.key} · {envelope.envelope.partId} / {envelope.envelope.siteId} ·{' '}
             {envelope.envelope.quantityLimit} whole units
           </Text>
+          {envelope.predecessor && (
+            <>
+              <Text>Stopped predecessor · {envelope.predecessor.deviationId}</Text>
+              <Text>Reason for the new limits · {envelope.predecessor.justification}</Text>
+            </>
+          )}
           <Instant label="Start (inclusive)" value={envelope.envelope.startsAtUtc} />
           <Instant label="Expiry (exclusive)" value={envelope.envelope.expiresAtUtc} />
           <Text>

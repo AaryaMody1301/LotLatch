@@ -98,3 +98,31 @@ test('CONTROLLED review UI contract: displayed current description and approval 
   assert.ok(!result.ok && result.reasons.includes('REVIEW_REQUIRED'));
   assert.equal((await f.repository.record(draft.record.deviationId))?.lifecycle, 'DRAFT');
 });
+
+test('CONTROLLED preview ties the current digest and arithmetic to one authorized observation, with a separate decision instant', async () => {
+  const f = await backendFixture();
+  const later = new Date(Date.parse(f.ctx.nowUtc) + 5000);
+  const s = new Service(f.actor, f.jira, f.repository, () => later);
+  const proposal = {
+    lot: 'pilot-1',
+    partId: f.record.envelope.partId,
+    siteId: f.record.envelope.siteId,
+    quantity: 10,
+  };
+  f.driftSource();
+  const r = await s.preview(f.record.deviationId, proposal);
+  assert.equal(r.value.eligible, false);
+  assert.deepEqual(r.value.reasons, ['SOURCE_CHANGED']);
+  assert.equal(r.value.descriptionDigest, 'f'.repeat(64));
+  assert.equal(r.value.observedAtUtc, f.ctx.nowUtc);
+  assert.equal(r.value.evaluatedAtUtc, later.toISOString());
+  assert.equal(r.value.quantity?.shortfall, 0);
+  assert.equal(r.value.revision, f.record.revision);
+  assert.equal(f.reads(), 2);
+  f.denySource();
+  assert.deepEqual(await safe(() => s.preview(f.record.deviationId, proposal)), {
+    ok: false,
+    reasons: ['SOURCE_UNAVAILABLE'],
+  });
+  assert.deepEqual(await f.repository.record(f.record.deviationId), f.record);
+});

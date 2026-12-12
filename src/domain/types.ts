@@ -38,6 +38,7 @@ export type Reason =
   | 'TERMINAL_TOO_LARGE'
   | 'SUMMARY_TOO_LARGE'
   | 'RESTORATION_UNAVAILABLE'
+  | 'RESTORATION_CHANGED'
   | 'REVIEW_REQUIRED'
   | 'INVALID_TRANSITION'
   | 'DEVIATION_CAPACITY'
@@ -97,7 +98,13 @@ export type Command = Transport &
     | { readonly type: 'APPROVE'; readonly reviewedEnvelopeDigest: string }
     | ({ readonly type: 'ALLOCATE' } & Proposal)
     | { readonly type: 'SUSPEND'; readonly reason: string }
-    | { readonly type: 'CLOSE'; readonly restorationIssueId: string; readonly assertion: string }
+    | {
+        readonly type: 'CLOSE';
+        readonly restorationIssueId: string;
+        readonly assertion: string;
+        // Legacy accepted commands predate this field. Required for every new closure.
+        readonly reviewedRestorationDigest?: string;
+      }
   );
 export interface CreateCommand extends Transport {
   readonly type: 'CREATE';

@@ -121,7 +121,16 @@ export class Service {
       throw new BackendFault('INVALID_INPUT');
     const r = await this.record(id),
       ctx = await this.readable(r);
-    return { ok: true as const, value: evaluate(r, proposal, ctx) };
+    if (ctx.source.status !== 'READABLE') throw new BackendFault('SOURCE_UNAVAILABLE');
+    return {
+      ok: true as const,
+      value: {
+        ...evaluate(r, proposal, ctx),
+        evaluatedAtUtc: ctx.nowUtc,
+        revision: r.revision,
+        descriptionDigest: ctx.source.descriptionDigest,
+      },
+    };
   }
   async configure(input: ConfigureRequest): Promise<ApiResult<ProjectPolicy>> {
     if (
