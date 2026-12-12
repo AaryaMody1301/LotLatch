@@ -190,6 +190,12 @@ export async function terminal(s: DemoState) {
     type: 'CLOSE',
     operationId: s.body.closeId,
     restorationIssueId: restoration.id,
+    reviewedRestorationDigest: value(
+      await invoke('workspace.source', {
+        reference: restoration.id,
+        projectId: s.projectId,
+      }),
+    ).evidence.descriptionDigest,
     assertion: 'Synthetic human-recorded restoration evidence; no physical verification claim',
   };
   const closed = value(await invoke('deviation.close', { ...id(s, 2), command: close }));

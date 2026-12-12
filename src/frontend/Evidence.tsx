@@ -49,6 +49,14 @@ export function Confirm({
     </ModalTransition>
   );
 }
+export function Fingerprint({ label, digest }: { label: string; digest: string }) {
+  // Keep long fingerprints readable even in a narrow Jira panel.
+  return (
+    <Text size="small">
+      {label} · SHA-256 · {digest.match(/.{1,8}/g)?.join(' ')}
+    </Text>
+  );
+}
 export function EvidenceView({
   source,
   label = 'Current source description',
@@ -64,9 +72,7 @@ export function EvidenceView({
           Open {source.issue.key} in Jira
         </Action>
         <AdfRenderer document={source.document as ComponentProps<typeof AdfRenderer>['document']} />
-        <Text size="small">
-          Canonical description v1 SHA-256: {source.evidence.descriptionDigest}
-        </Text>
+        <Fingerprint label="Observed description v1" digest={source.evidence.descriptionDigest} />
         <Instant label="Description observed" value={source.evidence.observedAtUtc} />
         <Text>
           This is the selected Jira description, not an authoritative drawing revision or an
@@ -107,20 +113,21 @@ export function ReceiptView({
         ) : (
           <>
             <Text>
-              Accepted revision {receipt.revision}; reviewer-policy revision{' '}
+              Accepted revision {receipt.revision} · Reviewer policy revision{' '}
               {receipt.policyRevision}.
             </Text>
             {receipt.type === 'ALLOCATE' && (
               <>
                 <Text>
-                  Lot {receipt.lot}: {receipt.quantity} units · {receipt.partId} / {receipt.siteId}
+                  Lot {receipt.lot} · {receipt.quantity} units · {receipt.partId} / {receipt.siteId}
                 </Text>
                 <Text>
-                  Allocated before {receipt.allocatedBefore}; after {receipt.allocatedAfter}.
+                  Allocated {receipt.allocatedBefore} → {receipt.allocatedAfter} units.
                   {limit !== undefined
                     ? ` Remaining after this receipt ${limit - receipt.allocatedAfter} units.`
                     : ''}
                 </Text>
+                <Fingerprint label="Source at acceptance" digest={receipt.descriptionDigest} />
                 <Instant
                   label="Source observed for this receipt"
                   value={receipt.sourceObservedAtUtc}
@@ -129,7 +136,16 @@ export function ReceiptView({
             )}
             {receipt.type === 'CLOSE' && (
               <>
-                <Text>Human restoration assertion: {receipt.assertion}</Text>
+                <Heading as="h4">Human restoration statement</Heading>
+                <Text>{receipt.assertion}</Text>
+                <Text>
+                  LotLatch checked the Jira evidence at closure. Physical restoration remains a
+                  human declaration.
+                </Text>
+                <Fingerprint
+                  label="Restoration description at closure"
+                  digest={receipt.restorationDigest}
+                />
                 <Action
                   onClick={() =>
                     router.navigate(`/browse/${encodeURIComponent(receipt.restorationIssueId)}`)
@@ -143,7 +159,13 @@ export function ReceiptView({
                 />
               </>
             )}
-            {receipt.type === 'SUSPEND' && <Text>Reason: {receipt.reason}</Text>}
+            {receipt.type === 'SUSPEND' && <Text>Suspension reason · {receipt.reason}</Text>}
+            {receipt.type === 'APPROVE' && (
+              <>
+                <Fingerprint label="Approved description" digest={receipt.descriptionDigest} />
+                <Instant label="Reviewed source observed" value={receipt.sourceObservedAtUtc} />
+              </>
+            )}
           </>
         )}
         <Inline space="space.100" shouldWrap>
@@ -151,7 +173,7 @@ export function ReceiptView({
           <User accountId={receipt.actorAccountId} />
         </Inline>
         <Instant label="Accepted at" value={receipt.atUtc} />
-        <Text size="small">Operation ID: {receipt.operationId}</Text>
+        <Text size="small">Operation ID · {receipt.operationId}</Text>
         <Text>
           Accepted receipts are historical. They do not authorize another allocation. No refund,
           cancel, split, edit or extension is available.

@@ -138,3 +138,14 @@ Official rules and platform evidence control factual requirements. PRODUCT_REQUI
 | D86 | First manual network handoff did not yield an automation-observed pending request; its original tab later disappeared and a fresh server observation still showed420/revision3/three events. | Do not infer user-reported success or replay a lost UUID. Prepare one fresh offline-before-confirmation check on the unchanged record; remaining browser gates and phase exit stay open. |
 
 | D87 | Review found an earlier catalog could remain in local state after a selected-detail denial. Invalidate it before selection/mutation, reauthorize on returning to Allowances, and distinguish an unverified list from a verified empty list. | Controlled Product regression proves previously displayed scope is removed after denial and does not reappear from stale local state. One added unit test; live deployment is pending the active manual network check. |
+
+## Phase 05 decisions — 12 December 2026
+
+| ID | Decision | Reason and evidence |
+|---|---|---|
+| D88 | Resolve the outstanding Phase 04 browser gates on the same installation before changing the experience. | A fresh read still showed 420. A labeled development build shortened only the first wait for one synthetic request. A second live read established 480 before replay. The normal 25-second deadline is restored. |
+| D89 | Show both duplicate-lot and revision conflicts for a stale confirmation that lost to the same lot. | A second UUID cannot recover the first receipt. Access checks and exact UUID replay still precede conflict reporting. |
+| D90 | Return the observed fingerprint, record revision and evaluation time with a preview. Reauthorize history on selection. | Users can see why a quantity fits but evidence fails. An incompatible preview cannot enable confirmation, and failed reads clear sensitive views. |
+| D91 | Bind a fresh CLOSE to the restoration digest actually reviewed. | A new or missing digest on recheck requires another review. Keep the original semantic payload for legacy exact UUID replay after authorization. The persisted entity schema stays unchanged. |
+| D92 | Show the stopped predecessor as fixed on the linked path. Require fresh limits, rationale and review. | No allowance transfers. The live check stopped at the empty form to conserve lifetime slots. |
+| D93 | Omit Rovo for this build and claim no agent bonus. | Site administration showed Jira Free and enabled feature policy. Remaining Rovo credits, agent execution authority and a lasting entitlement could not be established. The core ran without an agent. |

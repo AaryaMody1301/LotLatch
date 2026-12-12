@@ -136,7 +136,15 @@ test('CONTROLLED native form: previews reserve nothing, changed fields invalidat
     assert.equal(name, 'deviation.preview');
     assert.ok(payload);
     previews++;
-    return { ok: true, value: d.evaluation };
+    return {
+      ok: true,
+      value: {
+        ...d.evaluation,
+        evaluatedAtUtc: d.observedAtUtc,
+        revision: d.record.revision,
+        descriptionDigest: d.source.evidence.descriptionDigest,
+      },
+    };
   });
   const received: unknown[] = [];
   const r = create(
@@ -203,7 +211,7 @@ test('CONTROLLED native form: distinct rate-limit errors remove favorable previe
   await act(async () => {
     await all(r, 'Form')[0]?.props.onSubmit();
   });
-  assert.match(text(r), /RATE LIMITED/);
+  assert.match(text(r), /RATE_LIMITED/);
   assert.match(text(r), /at least /);
   assert.equal(button(r, 'Record allocation'), undefined);
   r.unmount();
@@ -254,6 +262,8 @@ test('CONTROLLED submission: double submits share one flight; post-commit acknow
   const retry = await session.run();
   assert.ok(retry.ok);
   assert.deepEqual(requests[0], requests[1]);
+  assert.deepEqual(requests[0], requests[2]);
+  assert.deepEqual(retry.value.receipt, accepted.value.response);
   assert.equal(session.pending, null);
   assert.equal(calls, 3);
 });
@@ -279,9 +289,11 @@ test('CONTROLLED receipt/state: a historical allocation receipt is distinct from
       locked: false,
       mutate: async () => {},
       successor: () => {},
+      openReceipt: () => {},
+      unavailable: () => {},
     }),
   );
-  assert.match(text(current), /SOURCE CHANGED/);
+  assert.match(text(current), /SOURCE_CHANGED/);
   assert.match(text(current), /Review required/);
   current.unmount();
   const unknown = create(
@@ -297,6 +309,8 @@ test('CONTROLLED receipt/state: a historical allocation receipt is distinct from
       locked: false,
       mutate: async () => {},
       successor: () => {},
+      openReceipt: () => {},
+      unavailable: () => {},
     }),
   );
   assert.equal(all(unknown, 'AdfRenderer').length, 0);
@@ -413,5 +427,58 @@ test('CONTROLLED product: a denied detail clears earlier rows; returning to the 
   assert.equal(reads, 2);
   assert.doesNotMatch(text(r), /PREVIOUSLY-READ-SCOPE/);
   assert.match(text(r), /No currently readable allowances/);
+  r.unmount();
+});
+
+test('CONTROLLED native preview explains evidence drift even with enough units, and removes an old confirmation after a changed revision', async () => {
+  const d = await detail();
+  let drift = true;
+  ui.setReader(async () => ({
+    ok: true,
+    value: {
+      ...d.evaluation,
+      eligible: !drift,
+      reasons: drift ? ['SOURCE_CHANGED'] : [],
+      descriptionDigest: drift ? 'e'.repeat(64) : d.source.evidence.descriptionDigest,
+      evaluatedAtUtc: '2026-12-09T06:00:03.000Z',
+      revision: drift ? d.record.revision : d.record.revision + 1,
+      quantity: { limit: 500, allocated: 480, remaining: 20, requested: 10, shortfall: 0 },
+    },
+  }));
+  const r = create(
+    createElement(ui.AllocationForm, {
+      detail: d,
+      locked: false,
+      mutate: async () => {
+        throw new Error('invalid confirmation');
+      },
+    }),
+  );
+  await act(async () => {
+    for (const [id, value] of [
+      ['lot', 'trial-4'],
+      ['quantity', '10'],
+    ])
+      all(r, 'Textfield')
+        .find((n) => n.props.id === id)
+        ?.props.onChange({ target: { value } });
+  });
+  await act(async () => {
+    await all(r, 'Form')[0]?.props.onSubmit();
+  });
+  const view = text(r);
+  assert.match(view, /TRIAL-4/);
+  assert.match(view, /within the quantity limit/);
+  assert.match(view, /Review required before allocation/);
+  assert.match(view, /eeeeeeee eeeeeeee/);
+  assert.ok(view.includes(d.source.evidence.descriptionDigest.slice(0, 8)));
+  assert.match(view, /2026-12-09T06:00:03.000Z/);
+  assert.equal(button(r, 'Record allocation'), undefined);
+  drift = false;
+  await act(async () => {
+    await all(r, 'Form')[0]?.props.onSubmit();
+  });
+  assert.match(text(r), /newer than the open detail/);
+  assert.equal(button(r, 'Record allocation'), undefined);
   r.unmount();
 });

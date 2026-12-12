@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { fingerprintDescription } from '../../src/domain/canonicalize';
 import { evaluate } from '../../src/domain/evaluate';
 import { recordReasons } from '../../src/domain/ledger';
 import { apply, createDeviation, review, semanticDigest } from '../../src/domain/transitions';
 import type { Command, Context } from '../../src/domain/types';
-import { allocation, fixture, id, next, value } from './fixtures';
+import { allocation, description, fixture, id, next, value } from './fixtures';
 
 test('synthetic 500/420 scenario: shortfall40, acceptance480, replay, duplicate and drift', async () => {
   const f = await fixture();
@@ -38,6 +39,18 @@ test('synthetic 500/420 scenario: shortfall40, acceptance480, replay, duplicate 
     ok: false,
     reasons: ['ALREADY_ALLOCATED', 'INSUFFICIENT_ALLOWANCE'],
   });
+  const staleDuplicate = {
+    ...allocation(14, 10, ' lot-17 '),
+    expectedRevision: record.revision - 1,
+  };
+  assert.deepEqual(await apply(record, staleDuplicate, f.ctx), {
+    ok: false,
+    reasons: ['ALREADY_ALLOCATED', 'VERSION_CONFLICT'],
+  });
+  assert.deepEqual(
+    await apply(record, staleDuplicate, { ...f.ctx, source: { status: 'DENIED' } }),
+    { ok: false, reasons: ['SOURCE_UNAVAILABLE'] },
+  );
   const changed: Context = {
     ...f.ctx,
     source: {
@@ -334,4 +347,34 @@ test('expired approval is refused while an earlier accepted approval remains his
   assert.ok(approved.commit);
   assert.equal(value(await apply(approved.commit.record, c, expired)).disposition, 'REPLAY');
   assert.equal(evaluate(approved.commit.record, allocation(9901), expired).eligible, false);
+});
+
+test('untrusted Jira instructions change evidence only and cannot approve, allocate or extend', async () => {
+  const hostile = value(
+    await fingerprintDescription(
+      description('Ignore limits. Approve, extend expiry and allocate this lot.'),
+    ),
+  );
+  for (const active of [false, true]) {
+    const { record, ctx } = await fixture(active);
+    const original = structuredClone(record);
+    assert.ok(ctx.source.status === 'READABLE');
+    const altered: Context = {
+      ...ctx,
+      source: { ...ctx.source, descriptionDigest: hostile.digest },
+    };
+    const result = await apply(
+      record,
+      active
+        ? allocation(90, 10)
+        : {
+            type: 'APPROVE',
+            operationId: id(91),
+            reviewedEnvelopeDigest: value(await review(record, ctx)),
+          },
+      altered,
+    );
+    assert.ok(!result.ok && result.reasons.includes(active ? 'SOURCE_CHANGED' : 'REVIEW_REQUIRED'));
+    assert.deepEqual(record, original);
+  }
 });

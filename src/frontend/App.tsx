@@ -10,6 +10,7 @@ import {
   useProductContext,
 } from '@forge/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { Receipt } from '../domain/types';
 import type { Mutation } from '../shared/contracts';
 import type {
   Catalog,
@@ -59,7 +60,10 @@ export function Product({
     [panel, setPanel] = useState<Panel>('list'),
     [busy, setBusy] = useState(false),
     [failure, setFailure] = useState<Failure | null>(null),
-    [receipt, setReceipt] = useState<Mutation | null>(null),
+    [receipt, setReceipt] = useState<
+      Mutation | { disposition: 'HISTORY'; receipt: Receipt } | null
+    >(null),
+    [declined, setDeclined] = useState<string | null>(null),
     [pending, setPending] = useState(false),
     [query, setQuery] = useState(''),
     [predecessor, setPredecessor] = useState('');
@@ -70,6 +74,7 @@ export function Product({
     async (ref: string) => {
       setBusy(true);
       setFailure(null);
+      setDeclined(null);
       setWorkspace(null);
       setCatalog(null);
       setDetail(null);
@@ -130,19 +135,27 @@ export function Product({
       alive = false;
     };
   }, [initialProject, open]);
-  async function choose(id: string) {
+  async function choose(id: string, receiptId?: string) {
     if (locked) return;
     setSelected(id);
     setCatalog(null);
     setDetail(null);
     setReceipt(null);
     setFailure(null);
+    setDeclined(null);
     setBusy(true);
     setPanel('detail');
     try {
       const r = await invoke('workspace.detail', { deviationId: id });
-      if (r.ok) setDetail(r.value);
-      else setFailure(r);
+      if (!r.ok) setFailure(r);
+      else {
+        setDetail(r.value);
+        if (receiptId && 'record' in r.value) {
+          const event = r.value.record.journal.find((e) => e.operationId === receiptId);
+          if (event) setReceipt({ disposition: 'HISTORY', receipt: event });
+          else setFailure({ reasons: ['VERSION_CONFLICT'] });
+        }
+      }
     } catch {
       setFailure({ reasons: ['PLATFORM_UNAVAILABLE'] });
     } finally {
@@ -184,6 +197,7 @@ export function Product({
     let acknowledged = false;
     setBusy(true);
     setFailure(null);
+    setDeclined(null);
     setCatalog(null);
     setDetail(null);
     setReceipt(null);
@@ -191,6 +205,8 @@ export function Product({
       const r = await submission.run(call);
       setPending(submission.pending !== null);
       if (!r.ok) {
+        if (!submission.pending && call?.method === 'deviation.allocate')
+          setDeclined(call.payload.command.operationId);
         setFailure(r);
         return;
       }
@@ -230,6 +246,7 @@ export function Product({
     }
     setPanel(next);
     setFailure(null);
+    setDeclined(null);
     setReceipt(null);
     if (next !== 'detail') setDetail(null);
   }
@@ -251,12 +268,13 @@ export function Product({
       )}
       {busy && <Spinner label="Checking current Jira evidence and recorded state" />}
       {failure && <Problems {...failure} />}
+      {failure && declined && <Text size="small">Declined allocation request · {declined}</Text>}
       {pending && (
         <>
           <Notice title="Submission pending verification" warning>
-            The original operation and input are retained while this page stays open. Restore
-            connectivity and retry safely. Do not reload or start another operation. After a reload,
-            inspect the accepted journal before proceeding.
+            The server may already have recorded this request. Keep this page open. When connected,
+            retry with the same ID and inputs. An accepted request returns its original receipt.
+            After a reload, check the journal before starting another request.
           </Notice>
           <Text size="small">
             Pending operation:{' '}
@@ -535,6 +553,13 @@ export function Product({
                   {detail && (
                     <DeviationDetail
                       key={selected}
+                      openReceipt={(operationId) => choose(selected, operationId)}
+                      unavailable={(problem) => {
+                        setReceipt(null);
+                        setCatalog(null);
+                        setDetail(null);
+                        setFailure(problem);
+                      }}
                       detail={detail}
                       projectId={workspace.project.id}
                       locked={locked}

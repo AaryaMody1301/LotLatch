@@ -54,13 +54,18 @@ function normalizeCommand(c: Command): DomainResult<Command> {
     APPROVE: ['reviewedEnvelopeDigest'],
     ALLOCATE: ['lot', 'quantity', 'partId', 'siteId'],
     SUSPEND: ['reason'],
-    CLOSE: ['restorationIssueId', 'assertion'],
+    CLOSE: ['restorationIssueId', 'assertion', 'reviewedRestorationDigest'],
   };
   if (!Object.hasOwn(extras, c.type)) return fail('UNSUPPORTED_COMMAND');
   if (!keys(c, [...transport, 'type', ...(extras[c.type] ?? [])])) return fail('INVALID_INPUT');
   if (c.type === 'APPROVE' && !digest(c.reviewedEnvelopeDigest)) return fail('INVALID_INPUT');
   if (c.type === 'SUSPEND' && !boundedText(c.reason, 128)) return fail('INVALID_INPUT');
-  if (c.type === 'CLOSE' && (!boundedText(c.assertion, 128) || !issueId(c.restorationIssueId)))
+  if (
+    c.type === 'CLOSE' &&
+    (!boundedText(c.assertion, 128) ||
+      !issueId(c.restorationIssueId) ||
+      (c.reviewedRestorationDigest !== undefined && !digest(c.reviewedRestorationDigest)))
+  )
     return fail('INVALID_INPUT');
   if (c.type === 'ALLOCATE') {
     const lot = normalizeLot(c.lot),
@@ -213,8 +218,13 @@ export async function apply(
       }),
     );
   }
-  if (c.expectedRevision !== undefined && c.expectedRevision !== record.revision)
+  if (c.expectedRevision !== undefined && c.expectedRevision !== record.revision) {
+    // A second confirmed preview can lose its race to the same normalized lot.
+    // Keep the conflict and explain why submitting again cannot help.
+    if (c.type === 'ALLOCATE' && evaluate(record, c, ctx).reasons.includes('ALREADY_ALLOCATED'))
+      return fail('ALREADY_ALLOCATED', 'VERSION_CONFLICT');
     return fail('VERSION_CONFLICT');
+  }
   const common = {
     operationId: c.operationId,
     semanticDigest: semantic.value,
@@ -262,6 +272,9 @@ export async function apply(
   } else {
     if (record.lifecycle === 'CLOSED' || ctx.restoration?.status !== 'READABLE')
       return fail('INVALID_TRANSITION');
+    // Legacy UUIDs can replay above. A new closure must match the evidence the reviewer saw.
+    if (c.reviewedRestorationDigest !== ctx.restoration.descriptionDigest)
+      return fail('RESTORATION_CHANGED');
     lifecycle = 'CLOSED';
     receipt = {
       ...common,

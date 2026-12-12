@@ -1,6 +1,6 @@
 # Phase 04 — native Jira product workflow
 
-**11 December 2026 IST. IN PROGRESS.** Real browser recovery, the canonical 60-unit acceptance and subsequent source-drift checks are still required. Phase 05 has not started.
+**PASS, 12 December 2026 IST.** The 11 December observations below describe the original run. [The next day's follow-up](PHASE_05.md) resolves the outstanding canonical browser gates before the Phase 05 product changes.
 
 ## Source and prerequisite evidence
 
@@ -26,7 +26,7 @@ Implementation commit [5348ee0000772627cedf5fcebd01a89684223588](https://github.
 | Custom environment | `phase04-ux`, DEVELOPMENT, `7e9ef94e-ab79-4303-8466-08448802359a` |
 | Installation | `f805bb49-9b0f-4f3c-a12f-20ecab931403`, major2 Latest/Up-to-date |
 | First native product deploy |2.0.0 /5348ee0,11 Dec06:58:49.531Z |
-| Current runtime deploy |2.1.0 /ae1883e,11 Dec07:14:24.759Z |
+| Runtime on 11 December | 2.1.0 / ae1883e, 11 Dec 07:14:24.759Z |
 | Storage indexes | All16 ACTIVE |
 | Manifest | Node24/256MiB/arm64; native issueContext/projectPage; storage:app, read:jira-work, write:jira-work unchanged |
 
@@ -62,8 +62,8 @@ Controlled tests cover shared integer/zone/ASCII validation, named fields and fo
 3. Ordinary request form: fractional cap1.5 gave an associated integer error; cap50 with explicit IST instants created`e8c22d88-fd79-4a45-b804-26dd0724efa7` at07:08:00.710Z. Human observed-source review approved at07:08:47.215Z. Label and UTC/IST rendering were actual.
 4. Real source navigation initially opened a blank new tab. Supported relative `router.navigate('/browse/…')` fixed it; actual KAN-8 and parent issue navigation passed after2.1.0. Field errors for invalid dates/order/labels/predecessor and terminal byte limits were named explicitly.
 5. Clearing only recorded synthetic KAN-8's description in Jira produced minimal source UNKNOWN discovery/detail. Ordinary activation/allocation absent. Authorized SUSPEND at07:22:37.998Z and deliberate CLOSE with readable KAN-9 restoration at07:24:25.190Z returned redacted UNKNOWN receipts. Fresh catalog retained the protective row; closing did not free a slot. This was unavailable description on a readable issue, not revoked access.
-6. Canonical60 recovery is not yet a pass. The first manual handoff's reported pending state was not observed by automation. Its original tab later disappeared; a fresh current read at11:28:49.551Z still showed420/revision3/three events. No replay/success was inferred. A new confirmation for PH04-NEW-60 was prepared for a genuine offline-before-submit check, with no automated second allocation.
-7. Canonical duplicate-lot/source-edit/new10 checks remain dependent on resolving that pending request first.
+6. On 11 December, automation could not observe the original pending state. Its tab disappeared and an independent read at 11:28:49.551Z still showed 420 at revision 3. No success was inferred. A fresh read on 12 December again showed 420 before a controlled browser timeout on the same real installation.
+7. On 12 December a second tab verified revision 4 at 480 before the first tab retried. The same UUID returned that receipt. An independent UUID for the same normalized lot was rejected. Editing the selected description invalidated a previous confirmation and a fresh 10-unit proposal. See [the before-retry journal](phase05-screenshots/before-retry.jpg) and [recovered receipt](phase05-screenshots/replay.jpg).
 
 ## Accessibility and visual evidence
 
@@ -87,16 +87,16 @@ Jira reads and Forge commits are separate systems; observation time describes th
 
 ## Exit gate
 
-**IN PROGRESS.** Native implementation, reproducible local checks, successful source CI, actual development deployment/install and most core UI gates pass. Required canonical60/same-UUID browser recovery/duplicate/source-drift evidence is still pending. Do not advance to Phase05. Complete independent documentation and verification while the necessary manual network control is pending; report the exact outcome before closing this phase.
+**PASS.** The native workflow was completed with a controlled 300 ms client deadline for one real synthetic allocation on development build 2.2.0. Physical network loss remains unverified. The original [11 December capture](phase04-live-2026-12-11.json) is preserved as a point-in-time record. [12 December evidence](phase05-live-2026-12-12.json) supersedes its pending fields. The later build 2.3.0 restores the ordinary deadline.
 
 ## Official references consulted
 
 Fresh official UI Kit, form/modal/ADF renderer/component, issue-context/project-page, bridge router, Jira issue/project and Forge environment documentation was read alongside the installed SDK types. Relevant primary references: [UI Kit](https://developer.atlassian.com/platform/forge/ui-kit/), [issue context](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-issue-context/), [project page](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-project-page/), [router](https://developer.atlassian.com/platform/forge/apis-reference/ui-api-bridge/router/), [Node runtime](https://developer.atlassian.com/platform/forge/function-reference/nodejs-runtime/). No callable Forge documentation MCP was available; official pages and installed declarations supplied the current API evidence. The already-installed official Forge builder guidance was used without its unsafe Python deployment wrapper.
 
-## Final-review correction in progress
+## Final review and verification
 
-Review found that an old authorized catalog could remain in local UI state after a selected-detail denial. The coordinator now invalidates the catalog before selecting/mutating and re-fetches current project/catalog authority when returning to Allowances. A missing catalog has an explicit unverified state rather than an empty-success claim. A controlled Product regression proves a previously displayed scope is removed after denial and never reappears when the current catalog is empty. This adds one meaningful unit check (67 total,20 unit); typecheck/lint/build/full verify and Forge lint pass, while its deployment/CI are pending and are not included in the earlier2.1.0 screenshots or network handoff. Domain/service/storage semantics are unchanged.
+A prior catalog could remain in browser state after a selected-detail denial. The coordinator now invalidates it before selection and mutation, then checks authority again on return. A controlled regression proves earlier scope stays hidden after denial. [PR #5](https://github.com/AaryaMody1301/LotLatch/pull/5) head `325c465` passed [CI 48774929523](https://github.com/AaryaMody1301/LotLatch/actions/runs/48774929523). Merge `eab9125` has the same tree and passed [CI 48786208145](https://github.com/AaryaMody1301/LotLatch/actions/runs/48786208145). Both later development builds contain the correction.
 
-The support checkpoint42056c4fa260bf1875f72e86409959a5238ced5c passed actual [CI48774284013](https://github.com/AaryaMody1301/LotLatch/actions/runs/48774284013), with npm ci/verify. It preserves the open browser gate rather than claiming completion.
+The earlier support checkpoint `42056c4` passed [CI 48774284013](https://github.com/AaryaMody1301/LotLatch/actions/runs/48774284013) while the browser gate was still open.
 
 During construction of this regression, typecheck caught an incorrect helper import and lint rejected non-null assertions. Both were corrected; no checks were weakened. The final verify has28 domain +20 unit +19 integration, zero failures/skips. Forge lint again exited0/no issues.

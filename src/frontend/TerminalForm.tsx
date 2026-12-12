@@ -34,6 +34,7 @@ export function TerminalForm({
   async function observeRestoration() {
     setBusy(true);
     setSource(null);
+    setConfirmed(false);
     setError(null);
     try {
       const r = await invoke('workspace.source', {
@@ -60,25 +61,34 @@ export function TerminalForm({
         <Problems reasons={['REVIEWER_REQUIRED']} />
       ) : (
         <>
-          <Field
-            id="suspend-reason"
-            label="Factual suspension reason"
-            value={reason}
-            onChange={setReason}
-            disabled={locked}
-            hint="At most 128 UTF-8 bytes. Suspension cannot be undone through this app."
-            error={
-              reason.length > 0 && !boundedText(reason, 128)
-                ? 'Use a nonblank reason within 128 UTF-8 bytes.'
-                : undefined
-            }
-          />
-          <Action
-            disabled={locked || !boundedText(reason, 128)}
-            onClick={() => setModal('SUSPEND')}
-          >
-            Suspend allowance
-          </Action>
+          {!protectedOnly && detail.record.lifecycle === 'SUSPENDED' ? (
+            <Notice title="Suspension recorded">
+              New allocations are unavailable. Only a reviewer can record restoration and close the
+              allowance. Expiry alone cannot establish restoration.
+            </Notice>
+          ) : (
+            <>
+              <Field
+                id="suspend-reason"
+                label="Factual suspension reason"
+                value={reason}
+                onChange={setReason}
+                disabled={locked}
+                hint="At most 128 UTF-8 bytes. Suspension cannot be undone through this app."
+                error={
+                  reason.length > 0 && !boundedText(reason, 128)
+                    ? 'Use a nonblank reason within 128 UTF-8 bytes.'
+                    : undefined
+                }
+              />
+              <Action
+                disabled={locked || !boundedText(reason, 128)}
+                onClick={() => setModal('SUSPEND')}
+              >
+                Suspend allowance
+              </Action>
+            </>
+          )}
           <Field
             id="restoration-reference"
             label="Restoration evidence work item"
@@ -148,6 +158,7 @@ export function TerminalForm({
                     operationId: crypto.randomUUID(),
                     ...(expectedRevision === undefined ? {} : { expectedRevision }),
                     restorationIssueId: source?.issue.id ?? '',
+                    reviewedRestorationDigest: source?.evidence.descriptionDigest ?? '',
                     assertion,
                   }
                 : {
@@ -167,6 +178,16 @@ export function TerminalForm({
               ? `Record restoration based on ${source?.issue.key ?? 'unavailable evidence'} and close this allowance?`
               : `Suspend this allowance for: ${reason}`}
           </Text>
+          {modal === 'CLOSE' && (
+            <>
+              <Text>Your restoration statement</Text>
+              <Text>{assertion}</Text>
+              <Text>
+                LotLatch checks the description again. If it changed, review it again before
+                closing.
+              </Text>
+            </>
+          )}
           <Text>
             Accepted history is retained. This action does not operate production or restore any
             units.

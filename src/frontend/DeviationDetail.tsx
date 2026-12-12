@@ -1,12 +1,11 @@
 import { Box, Heading, Inline, Stack, Text, User } from '@forge/react';
 import { useState } from 'react';
-import type { Receipt } from '../domain/types';
 import { bytes } from '../domain/validation';
 import type { Detail, ProtectiveDetail } from '../shared/workspace';
 import { AllocationForm } from './AllocationForm';
 import type { MutationCall } from './client';
 import { Action, EvaluationView, Instant, Notice, Problems } from './Elements';
-import { Confirm, EvidenceView, ReceiptView } from './Evidence';
+import { Confirm, EvidenceView, Fingerprint } from './Evidence';
 import { TerminalForm } from './TerminalForm';
 
 export function DeviationDetail({
@@ -15,15 +14,18 @@ export function DeviationDetail({
   locked,
   mutate,
   successor,
+  openReceipt,
+  unavailable,
 }: {
+  openReceipt: (id: string) => void;
+  unavailable: (error: Parameters<typeof Problems>[0]) => void;
   detail: Detail | ProtectiveDetail;
   projectId: string;
   locked: boolean;
   mutate: (c: MutationCall) => Promise<void>;
   successor: (id: string) => void;
 }) {
-  const [confirm, setConfirm] = useState(false),
-    [historical, setHistorical] = useState<Receipt | null>(null);
+  const [confirm, setConfirm] = useState(false);
   if ('sourceStatus' in detail)
     return (
       <Stack space="space.200">
@@ -48,9 +50,42 @@ export function DeviationDetail({
       </Text>
       <Text size="small">Deviation ID: {r.deviationId}</Text>
       <EvaluationView value={detail.evaluation} />
+      <Instant label="Evaluated on server" value={detail.observedAtUtc} />
+      {r.approval && (
+        <Box padding="space.150" backgroundColor="color.background.neutral">
+          <Stack space="space.100">
+            <Heading as="h3">Description evidence · {detail.source.issue.key}</Heading>
+            <Fingerprint label="Approved" digest={r.approval.descriptionDigest} />
+            <Instant label="Approved source observed" value={r.approval.sourceObservedAtUtc} />
+            <Fingerprint
+              label="Current observation"
+              digest={detail.source.evidence.descriptionDigest}
+            />
+            <Text>Human revision label · {r.revisionLabel || 'None supplied'}</Text>
+            {r.lifecycle === 'ACTIVE' && detail.evaluation.reasons.includes('SOURCE_CHANGED') && (
+              <Text>
+                A reviewer can suspend this allowance below. To replace it, link a new draft,
+                justify fresh limits and review the changed description. No balance transfers.
+              </Text>
+            )}
+          </Stack>
+        </Box>
+      )}
+      {r.predecessor && (
+        <Box padding="space.150" backgroundColor="color.background.neutral">
+          <Stack space="space.100">
+            <Heading as="h3">Separate replacement request</Heading>
+            <Text>Stopped predecessor · {r.predecessor.deviationId}</Text>
+            <Text>Reason for the new limits · {r.predecessor.justification}</Text>
+            <Text>
+              This allowance has its own cap, validity window and review. No units transfer from the
+              predecessor.
+            </Text>
+          </Stack>
+        </Box>
+      )}
       <Instant label="Start (inclusive)" value={r.envelope.startsAtUtc} />
       <Instant label="Expiry (exclusive)" value={r.envelope.expiresAtUtc} />
-      <Instant label="Latest server observation" value={detail.observedAtUtc} />
       <Text>
         Jira evidence reads and the Forge commit are separate systems. Each action rechecks the
         source as observed; this is not an instantaneous production interlock.
@@ -72,16 +107,10 @@ export function DeviationDetail({
         </Notice>
       )}
       {r.lifecycle === 'ACTIVE' && (
-        <AllocationForm detail={detail} locked={locked} mutate={mutate} />
+        <AllocationForm detail={detail} locked={locked} mutate={mutate} unavailable={unavailable} />
       )}
-      <EvidenceView source={detail.source} />
-      <Text>Human revision label: {r.revisionLabel || 'not supplied'}.</Text>
-      {r.approval && (
-        <>
-          <Text size="small">Pinned description fingerprint: {r.approval.descriptionDigest}</Text>
-          <Instant label="Approval source observation" value={r.approval.sourceObservedAtUtc} />
-        </>
-      )}
+      <EvidenceView source={detail.source} label="Description at last detail check" />
+      {!r.approval && <Text>Human revision label · {r.revisionLabel || 'None supplied'}</Text>}
       {r.lifecycle === 'DRAFT' && (
         <>
           <Heading as="h3">Human review and approval</Heading>
@@ -116,23 +145,21 @@ export function DeviationDetail({
               {e.type === 'ALLOCATE' ? ` · ${e.lot} · ${e.quantity} units` : ''}
             </Text>
             <Instant label="Accepted" value={e.atUtc} />
-            <Action disabled={locked} onClick={() => setHistorical(e)}>
+            <Action disabled={locked} onClick={() => openReceipt(e.operationId)}>
               View receipt {e.revision}
             </Action>
           </Stack>
         </Box>
       ))}
-      {historical && (
-        <ReceiptView receipt={historical} mode="HISTORY" limit={r.envelope.quantityLimit} />
-      )}
       {r.lifecycle !== 'CLOSED' && (
         <TerminalForm detail={detail} projectId={projectId} locked={locked} mutate={mutate} />
       )}
       {['SUSPENDED', 'CLOSED'].includes(r.lifecycle) && (
         <>
           <Notice title="Corrections require another reviewed request">
-            A successor must link this stopped record and justify its new limits. No units are
-            automatically carried over; another lifetime slot is required.
+            Link a new draft to this stopped record using the same parent and source. Enter a fresh
+            cap and window, explain the limits and request a separate review. No units transfer. The
+            new record occupies another lifetime slot.
           </Notice>
           <Action disabled={locked} onClick={() => successor(r.deviationId)}>
             Create linked successor request
@@ -163,6 +190,9 @@ export function DeviationDetail({
             Record human review for {r.envelope.partId} / {r.envelope.siteId}, cap{' '}
             {r.envelope.quantityLimit} units?
           </Text>
+          {r.predecessor && (
+            <Text>New limits justified by the author · {r.predecessor.justification}</Text>
+          )}
           <Instant label="Start" value={r.envelope.startsAtUtc} />
           <Instant label="Expiry" value={r.envelope.expiresAtUtc} />
           <Text>

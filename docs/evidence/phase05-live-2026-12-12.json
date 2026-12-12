@@ -1,0 +1,191 @@
+{
+  "status": "PASS",
+  "evidenceLevel": "Transcribed native Jira browser observations, synthetic data, one signed-in account",
+  "dateUtc": "2026-12-12",
+  "target": {
+    "appId": "400d2e6b-d33d-46a2-8864-6c7850abfd2a",
+    "environment": "phase04-ux",
+    "environmentId": "7e9ef94e-ab79-4303-8466-08448802359a",
+    "type": "DEVELOPMENT",
+    "version": "2.3.0",
+    "site": "aaryamody0113.atlassian.net",
+    "installationId": "f805bb49-9b0f-4f3c-a12f-20ecab931403",
+    "project": "KAN",
+    "projectId": "10000"
+  },
+  "builds": [
+    {
+      "version": "2.2.0",
+      "commit": "19c47e7b7ad8b60c676341b0599f93fd2753aa3f",
+      "deployedAtUtc": "2026-12-12T04:20:40.974Z",
+      "scope": "Controlled 300 ms first wait for one synthetic allocation, real Jira and Forge responses"
+    },
+    {
+      "version": "2.3.0",
+      "commit": "4e7646f24564c0730ae19507c622401b2c270add",
+      "deployedAtUtc": "2026-12-12T04:31:37.056Z",
+      "scope": "Normal 25 s wait, deployed evidence and closure changes",
+      "coordinateSmokeUtc": "2026-12-12T04:32:23.222Z"
+    }
+  ],
+  "fixture": {
+    "deviationId": "14f0195b-b39f-4954-9253-84571f99e44f",
+    "parent": "KAN-6",
+    "source": "KAN-7",
+    "syntheticSeedRun": "eb5395aa-951d-46ef-964e-a2283f0cc3a1",
+    "limit": 500,
+    "acceptedInitialAllocation": {
+      "units": 420,
+      "lot": "DEMO-INITIAL-420",
+      "atUtc": "2026-12-11T07:02:43.973Z",
+      "revision": 3
+    }
+  },
+  "approved": {
+    "observedAtUtc": "2026-12-11T07:02:41.781Z",
+    "descriptionSha256": "ec18ef302647b8d1e996788106fdaeb76d79d2443db371981ddc5680e74d7ed8"
+  },
+  "preview": {
+    "lot": "PH05-OVER-120",
+    "quantity": 120,
+    "allocated": 420,
+    "remaining": 80,
+    "shortfall": 40,
+    "reason": "INSUFFICIENT_ALLOWANCE",
+    "observedAtUtc": "2026-12-12T04:21:49.463Z"
+  },
+  "initialClientResult": {
+    "operationId": "d753b18e-62eb-47a7-9287-d0b2730e7b51",
+    "status": "OUTCOME_UNKNOWN"
+  },
+  "beforeRetry": {
+    "observedAtUtc": "2026-12-12T04:22:52.408Z",
+    "receipt": {
+      "operationId": "d753b18e-62eb-47a7-9287-d0b2730e7b51",
+      "lot": "PH04-NEW-60",
+      "quantity": 60,
+      "revision": 4,
+      "atUtc": "2026-12-12T04:22:35.114Z",
+      "before": 420,
+      "after": 480
+    },
+    "events": 4,
+    "bytes": 4228
+  },
+  "afterRetry": {
+    "observedAtUtc": "2026-12-12T04:23:13.543Z",
+    "disposition": "REPLAY",
+    "receipt": {
+      "operationId": "d753b18e-62eb-47a7-9287-d0b2730e7b51",
+      "lot": "PH04-NEW-60",
+      "quantity": 60,
+      "revision": 4,
+      "atUtc": "2026-12-12T04:22:35.114Z",
+      "before": 420,
+      "after": 480
+    },
+    "events": 4,
+    "bytes": 4228
+  },
+  "duplicate": {
+    "operationId": "e91c18da-135e-4d09-a5c1-500d8ba2003a",
+    "normalizedLot": "PH04-NEW-60",
+    "quantity": 10,
+    "expectedRevision": 3,
+    "reasons": [
+      "ALREADY_ALLOCATED",
+      "VERSION_CONFLICT"
+    ]
+  },
+  "sourceChange": {
+    "editedIssue": "KAN-7",
+    "descriptionSha256": "210cb0fe9b04173090f52083dd6b79f3a12f89f9f85f275d2269b1932f50d212",
+    "staleConfirmation": {
+      "lot": "PH05-REVIEW-10",
+      "quantity": 10,
+      "operationId": "bfae6ea7-f476-414f-aca0-576529106532",
+      "reason": "SOURCE_CHANGED"
+    },
+    "freshPreview": {
+      "lot": "PH05-FINAL-10",
+      "quantity": 10,
+      "allocated": 480,
+      "remaining": 20,
+      "shortfall": 0,
+      "reason": "SOURCE_CHANGED",
+      "evaluatedAtUtc": "2026-12-12T04:32:47.441Z"
+    }
+  },
+  "suspension": {
+    "revision": 5,
+    "operationId": "fd93097f-148d-4fc0-8be3-089531f530be",
+    "atUtc": "2026-12-12T04:33:07.154Z",
+    "bytes": 4661
+  },
+  "closure": {
+    "revision": 6,
+    "operationId": "d89d1484-57d6-4ee6-ae44-5baafb427276",
+    "atUtc": "2026-12-12T04:33:43.092Z",
+    "restorationIssue": "KAN-9",
+    "descriptionSha256": "49e5f60b44ed244547654109b9342c1f63feb4a73399e742258600ced99652c6",
+    "reviewedAtUtc": "2026-12-12T04:33:19.083Z",
+    "bytes": 5273
+  },
+  "finalRead": {
+    "evaluatedAtUtc": "2026-12-12T04:34:41.530Z",
+    "lifecycle": "CLOSED",
+    "allocated": 480,
+    "remaining": 20,
+    "events": 6,
+    "receipt": {
+      "operationId": "d753b18e-62eb-47a7-9287-d0b2730e7b51",
+      "lot": "PH04-NEW-60",
+      "quantity": 60,
+      "revision": 4,
+      "atUtc": "2026-12-12T04:22:35.114Z",
+      "before": 420,
+      "after": 480
+    },
+    "successorSaved": false
+  },
+  "protectiveRead": {
+    "observedAtUtc": "2026-12-12T04:34:18.747Z",
+    "status": "UNKNOWN",
+    "cause": "Empty description on separate readable synthetic work item",
+    "sourceOrBalanceOrJournalShown": false
+  },
+  "usage": {
+    "period": "Dec 1–12, 2026",
+    "allEnvironments": true,
+    "maximumLagHours": 1,
+    "computeGBSeconds": 62.122,
+    "readsGB": 0.0005,
+    "writesGB": 0.0001,
+    "roundedLogsGB": 0,
+    "extraUSD": 0,
+    "forecastUSD": 0
+  },
+  "rovo": "OMITTED",
+  "unverified": [
+    "Physical network outage",
+    "Second-user revocation",
+    "200% zoom",
+    "Rovo credits and agent invocation"
+  ],
+  "screenshotSha256": {
+    "before-edit.jpg": "8ac72fd52df01c748749daac49973023d4c9b4070f7ea2135c9d8283aa702f06",
+    "before-retry.jpg": "019a890d47e2a60d89656f44dfacba5f3b0f5b8a16deb452b4e358409540aaa9",
+    "closure.jpg": "d27b8bac024d82df35316adb328cca373c710cd1c0a4857da5c11a1381d013fd",
+    "confirm-close.jpg": "da473212a050b188c401cfc6e6bed89de477a79c6fde3d6c86e30b978a2178ac",
+    "decision.jpg": "50d1b1ff00d37cdba93eb7ee3bae18fa4197264a600b74c8b3ca3553311b778e",
+    "duplicate.jpg": "7ac89085fe2973a0e8f9dbb55cfdd71fbc41b34d6f5a1d196e24710f0cea0f79",
+    "history.jpg": "d0145facc230f0b83f7309f53da85bb70f5e699935debb9b37cc323d3c044efc",
+    "pending.jpg": "0aebeba2f6210bd06c0f3e784df9bfb75be8e9569eb12142f4d83ab0cf881bc9",
+    "replay.jpg": "ce4f909c0d6f7b0cc7ddb5881f2139a52ae71a7630f116f7a1a8fb85da554bea",
+    "shortfall.jpg": "20896f7185eedcf604e6b9a9f1d921027f92cc40c30f7d8c0153ced94b893fc4",
+    "stale-confirmation.jpg": "dd305c5556c527f2021fd0e6b4ba17136632e267f578983132862ed16336d4d6",
+    "successor.jpg": "355d6a3a56d630d7c6c6ffe52e97953e1ab5b77d88dd86aa2c9e37b862a93c23",
+    "suspend.jpg": "ddada2420ef9ffd9dc78d17678c00e220bcaaf2e0d3b169e001290a65029a55e",
+    "unknown.jpg": "14585d89298524b8819095edfb45ef22a995e6f7310461743ea454d1b1d5458c"
+  }
+}

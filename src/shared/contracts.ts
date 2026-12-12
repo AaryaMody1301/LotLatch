@@ -24,6 +24,12 @@ export type ApiResult<T> =
       readonly reasons: readonly BackendCode[];
       readonly retryAfterMs?: number;
     };
+// Produced together from one authorized record and one server observation.
+export interface AllocationPreview extends Evaluation {
+  readonly evaluatedAtUtc: string;
+  readonly revision: number;
+  readonly descriptionDigest: string;
+}
 export interface View {
   readonly record: Deviation;
   readonly source: Evidence;
@@ -155,7 +161,7 @@ export type Definitions = {
   ) => Promise<ApiResult<{ readonly reviewedEnvelopeDigest: string; readonly source: Evidence }>>;
   'deviation.preview': (
     request: IdRequest & { readonly proposal: import('../domain/types').Proposal },
-  ) => Promise<ApiResult<Evaluation>>;
+  ) => Promise<ApiResult<AllocationPreview>>;
   'deviation.approve': (request: OperationRequest<'APPROVE'>) => Promise<ApiResult<Mutation>>;
   'deviation.allocate': (request: OperationRequest<'ALLOCATE'>) => Promise<ApiResult<Mutation>>;
   'deviation.suspend': (request: OperationRequest<'SUSPEND'>) => Promise<ApiResult<Mutation>>;

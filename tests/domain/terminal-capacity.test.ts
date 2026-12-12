@@ -12,6 +12,7 @@ const close = {
   type: 'CLOSE' as const,
   operationId: id(91),
   restorationIssueId: '30000',
+  reviewedRestorationDigest: 'a'.repeat(64),
   assertion: 'Synthetic human-recorded restoration only',
 };
 function restoration(ctx: Context): Context {
@@ -264,4 +265,40 @@ test('terminal input escaping cannot consume more than its reserved1024 bytes; a
   );
   assert.equal(f.record.lifecycle, 'ACTIVE');
   assert.equal(f.record.journal.length, 2);
+});
+
+test('closure binds the observed restoration version and preserves an accepted receipt after later edits', async () => {
+  const f = await fixture();
+  const initial = restoration(f.ctx);
+  const changed: Context = {
+    ...initial,
+    restoration: {
+      status: 'READABLE',
+      issueId: '30000',
+      descriptionDigest: 'b'.repeat(64),
+      observedAtUtc: f.ctx.nowUtc,
+      canonicalizationVersion: 1,
+    },
+  };
+  const { reviewedRestorationDigest: _omitted, ...legacy } = close;
+  for (const command of [legacy, close]) {
+    assert.deepEqual(await apply(f.record, command, changed), {
+      ok: false,
+      reasons: ['RESTORATION_CHANGED'],
+    });
+  }
+  const accepted = value(await apply(f.record, close, initial));
+  assert.ok(accepted.commit);
+  const retry = value(await apply(accepted.commit.record, close, changed));
+  assert.equal(retry.disposition, 'REPLAY');
+  assert.equal(retry.commit, null);
+  assert.deepEqual(retry.response, accepted.response);
+  assert.deepEqual(
+    await apply(
+      accepted.commit.record,
+      { ...close, reviewedRestorationDigest: 'b'.repeat(64) },
+      changed,
+    ),
+    { ok: false, reasons: ['IDEMPOTENCY_CONFLICT'] },
+  );
 });

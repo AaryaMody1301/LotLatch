@@ -156,3 +156,11 @@ The actual backend now comprises Jira/asUser and permission adapters, trusted ru
 A finite development-only operator harness invokes the same product resolvers. Four synthetic Jira Tasks and all operation IDs/progress are persisted; POST intent is saved before one creation attempt, then uncertain outcomes require bounded marker discovery/direct read. Real accepted420/60, race/replay/drift/closure/cap results are in [Phase 03 evidence](evidence/PHASE_03.md). Isolated CES policy-cap controls use synthetic project/admin observations, not product policy or extra Jira projects. No generic reset/deletion exists. The ten development slots remain full, including the closed fixture.
 
 Flat physical CES attributes omit absent top-level null/blank optional values and reconstruct domain null/blank on strict reads; no accepted journal is rewritten or evicted. Actual source reads and Forge commits still have the documented freshness gap. No external service, SQL, production deployment or scheduler was added.
+
+## Phase 05 observation and recovery flow
+
+The native workbench reads through the existing asUser resolvers. A preview returns the domain evaluation plus record revision, current description digest and server evaluation time from the same authorized context. The UI compares this result to the last detail read, labels each observation and requires a refresh when they disagree. Only the server decides eligibility. Every mutation rechecks its own evidence before the existing revision-conditioned record and summary transaction. A Jira edit can still occur between observation and commit.
+
+The browser freezes a command and UUID while its outcome is unknown. Retry reuses both. Opening a historical receipt requests authorized detail again. Source loss restricts return to the minimal protective view for eligible reviewers. A new closure binds the reviewed restoration description to the command. The stored assertion is a human declaration. Neither expiry nor a matching digest proves restoration.
+
+The normal deadline is 25 seconds. The development deadline experiment ended with version 2.2.0. Version 2.3.0 has no scenario-specific behavior. The native modules, storage schema and Jira scopes are unchanged. No Rovo module, action, remote or model is present. [Live evidence](evidence/PHASE_05.md)
