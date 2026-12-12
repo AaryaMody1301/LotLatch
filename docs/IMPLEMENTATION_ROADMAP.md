@@ -2,7 +2,7 @@
 
 ## Target and feasibility gate
 
-Execution update, **11 December 2026 IST: Phases 00/01/02/03 PASS; Phase04 IN PROGRESS**. Phase 00 closed 4 December; Phase 01 completed 8 December with real native development 2.2.0; Phase 02 pure policy/tests and actual CI passed 9 December. [Domain evidence](evidence/PHASE_02.md) records contracts and limitations. Phase 03 live integration passed9–10 December with actual CI; Phase 04 native implementation/development2.1.0 and most UI checks are real; browser recovery/canonical drift gates remain open. Resolve the January billing continuity watch before judge readiness.
+**12 December 2026 IST · Phases 00–05 PASS.** The remaining native recovery and drift checks passed before the Phase 05 evidence and closure changes. [Phase 05](evidence/PHASE_05.md) finished ahead of its 14–15 December target. The next planned window is 16–17 December for Phase 06. January billing continuity remains open before judge access.
 
 **Replan, 8 December IST:** Phase 01 actually started today on the merged Phase 00 base. Remaining dates below are revised forecasts, not completed work. The same internal deadline leaves about twelve calendar days; roughly 42–65 focused hours remain after the foundation. Optional Rovo/polish are first cuts. Subsequent phases still require their own prompts and all exit gates.
 

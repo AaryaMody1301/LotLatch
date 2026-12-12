@@ -1,133 +1,57 @@
-# LotLatch — proposed 4:15 demonstration
+# LotLatch · Keep temporary exceptions temporary
 
-**Status: storyboard and narration template only. No application, recording or test result exists yet.** Record this script only after the depicted behavior passes `TEST_PLAN.md`. Replace any unverified scene with an honest limitation or remove the claim. Total planned duration: **255 seconds / 4 minutes 15 seconds**. English narration and readable captions are planned. This fits the organizer's recommendation to keep the public YouTube demonstration under five minutes. [S1]
+**4 minutes 15 seconds · Native Jira walkthrough.** The [12 December development journey](evidence/PHASE_05.md) is complete. This is a recording script. No video has been published. Use English narration and captions, readable native controls and only synthetic data. Keep credentials, email addresses and unrelated tabs out of frame.
 
-## 1. Story and recording contract
+## 0:00–0:25 · The allowance
 
-The story is a quality engineer managing a temporary allowance in Jira. The important moment is simple: **500 units allowed, 420 already allocated, a 120-unit request refused because it is 40 over the remaining allowance**. A later valid 60-unit request reaches 480, and retrying its same command does not reach 540. The product assigns prospective allowance to proposed lots. It does not measure factory consumption or block production.
+Show the [Jira issue context](evidence/phase04-screenshots/issue-context.jpg) and switch to the native project page. Label the fixture synthetic and identify any dated stills.
 
-Show the actual installed Jira issue context and project page. Use synthetic data and an explicitly identified demo account. Keep the browser readable at 1080p; zoom sufficiently to see quantities and reason text. Captions must match observed facts. Cuts, speed changes and transitions are permitted for clarity, but never fabricate a backend response or splice together states to imply a transaction that did not occur.
+> A temporary exception has a limit and an end date. How does the next person know what is still available? LotLatch records an approved allowance in Jira. The reviewer has authorized 500 units for this part at this site. An earlier lot already has 420, so 80 remain.
 
-Prepare an actual deployed retry/concurrency test harness during implementation if needed. Identify it on screen as a **developer verification harness calling the deployed app**. It must send real authorized commands and display real responses. A mock response or animation is not proof. Pressing Submit a second time normally creates a new request; that is not the same-UUID replay scene.
+## 0:25–0:50 · What was reviewed
 
-## 2. Exact storyboard and complete narration
+Show the authorized approval receipt, part, site, IST window, UTC detail and selected description observation for KAN-7.
 
-The narration below is proposed wording. Bracketed action notes are not spoken. Read at a clear conversational pace and leave time for the results to appear. The nine intervals total exactly 4:15.
+> A reviewer checks the scope, time window and source description. LotLatch records which version of that description the reviewer saw, with a timestamp. A human supplies the revision label. In this demonstration one account performs both the author and reviewer steps.
 
-### 00:00–00:20 — The problem
+## 0:50–1:15 · Forty short
 
-**Visual:** LotLatch title for two seconds, then the installed synthetic deviation issue with **Limit 500 / Allocated 420 / Remaining 80** visible. Small label: “Synthetic demonstration. Prospective allocation.”
+Show the [120-unit proposal](evidence/phase05-screenshots/shortfall.jpg). Pause on the remaining allowance and the reason. A denied preview creates no journal event.
 
-**Narration:**
+> The next proposed lot needs 120 units. Only 80 remain. The preview shows the 40-unit shortfall. It reserves nothing, so the accepted total stays at 420. LotLatch manages proposed allocations. It cannot measure physical consumption or operate a production line.
 
-> A temporary manufacturing deviation needs a clear limit and a clear ending. In Jira, LotLatch records the approved conditions and allocates that allowance to proposed lots. Here, the limit is five hundred units. Four hundred and twenty are already allocated. Eighty remain.
+## 1:15–1:55 · Did that request go through?
 
-### 00:20–00:45 — Establish the approved scope
+Label the [pending result](evidence/phase05-screenshots/pending.jpg) as a real development request with a controlled first wait. Show the [independent read](evidence/phase05-screenshots/before-retry.jpg), then the [replayed receipt](evidence/phase05-screenshots/replay.jpg) and [competing confirmation](evidence/phase05-screenshots/duplicate.jpg). Highlight the last six characters of each request ID.
 
-**Visual:** Expand the LotLatch issue context. Show the allowed synthetic part, site, active date window, designated reviewer, source issue, human revision label and observed fingerprint/time. Do not show a token or developer console secret.
+> A different lot needs 60 units. For this test we shortened the browser's first wait. The page timed out before it could confirm the result. In another tab we can see that Jira's app already recorded the allocation. The total is 480. Retrying the same request returns the original receipt. The timestamp and identifier match. A second request with a different identifier and the same normalized lot is refused. Twenty units remain.
 
-**Narration:**
+## 1:55–2:30 · Ten units fit, but the source changed
 
-> This record names the part, site, time window and whole-unit limit. It also captures the selected Jira specification description, its fingerprint, and a human-declared revision. An authorized reviewer activates the allowance. In this solo demonstration, I am both author and reviewer; the app does not claim independent approval.
+Show the [initial preview](evidence/phase05-screenshots/before-edit.jpg), the synthetic Jira description edit, the [confirmation refusal](evidence/phase05-screenshots/stale-confirmation.jpg) and the [fresh comparison](evidence/phase05-screenshots/decision.jpg). Keep both hashes, time and reason visible.
 
-### 00:45–01:15 — Refuse the oversized allocation
+> Another lot needs only 10 units. Its preview fits. Before confirmation, the selected Jira description changes. LotLatch reads the source again and refuses the allocation. Even a fresh 10-unit proposal needs review. The quantity fits, but the fingerprint now differs from the one approved. The observation time matters because a Jira read and a Forge commit are separate operations.
 
-**Visual:** Enter a fresh lot reference and 120 units. Submit once. Keep **Refused: 40 units over the remaining allowance** and unchanged **420 / 500** visible. Briefly show the unchanged accepted-history count if it is actually available and authorized.
+## 2:30–3:05 · How it ends
 
-**Narration:**
+Show [suspension](evidence/phase05-screenshots/suspend.jpg), the readable synthetic restoration record KAN-9, [explicit confirmation](evidence/phase05-screenshots/confirm-close.jpg) and [the closure receipt](evidence/phase05-screenshots/closure.jpg).
 
-> A proposed lot requests one hundred and twenty units. LotLatch refuses it: only eighty remain, so the request exceeds the allowance by forty. The accepted total stays at four hundred and twenty. This is a deterministic allocation decision, not an AI estimate. It prevents this app from recording an over-allocation; it does not stop a machine or a Jira transition.
+> The reviewer suspends this allowance. Expiry alone cannot tell us that restoration happened. The reviewer reads a separate Jira item and records a statement. LotLatch checks the description again before it closes the record. The statement remains a human declaration. Closing preserves the accepted total and the original evidence.
 
-### 01:15–01:45 — Accept once; safely retry
+## 3:05–3:40 · Review and access
 
-**Visual:** Submit a different fresh lot for 60. Show **Allocated 480 / Remaining 20**. In a labelled real-request harness or actual uncertain-response retry flow, replay the identical UUID and semantic payload; show original receipt and unchanged 480. Highlight the same request ID, without exposing private data.
+Show [receipt 4 after closure](evidence/phase05-screenshots/history.jpg), the [linked draft](evidence/phase05-screenshots/successor.jpg) and the separate [UNKNOWN example](evidence/phase05-screenshots/unknown.jpg).
 
-**Narration:**
+> The old receipt still shows the original 60 units. It gives no permission for another allocation. A correction needs a linked request with a fresh limit, a reason and another review. Nothing transfers automatically. On this other record the selected description is missing. The authorized reviewer sees only protective actions. The source, quantities and history stay hidden.
 
-> A different lot requests sixty units and is accepted. The total is now four hundred and eighty. I retry that exact command with the same request identifier, as a network retry would. The app returns the original receipt and keeps the total at four hundred and eighty. A new identifier for that same normalized lot is separately refused as already allocated.
+## 3:40–4:15 · Why the ledger matters
 
-### 01:45–02:15 — Observe changed specification evidence
+Identify the [10 December race](evidence/PHASE_03.md) as a separate, dated development test. Use its real evidence or omit that claim. Return to the current closed state.
 
-**Visual:** Edit the selected synthetic source description in Jira. Return to the allowance and attempt a new otherwise valid allocation for a new lot. Show drift refusal with observed time. Do not imply that the UI detected the edit before its next read.
+> What if two people request the same remaining allowance? In a separate development test, two different lots each requested 60 against a limit of 100. Only one succeeded. Forge checks the record and policy versions when it writes the ledger and its summary. The team can return to Jira and see what was authorized, what changed and how the exception ended. LotLatch. Keep temporary exceptions temporary.
 
-**Narration:**
+## Recording constraints
 
-> Now the source description changes. On the next action, LotLatch observes a different fingerprint and refuses another allocation. The receipt records which content was observed and when. Jira edits and Forge storage are separate operations, so this is evidence checking at observation time, not a real-time engineering interlock. The human revision label alone cannot make changed content match.
+The installed KAN-6 allowance `14f0195b` is now **CLOSED at 480/500**. The full ID and timestamps are in the [evidence index](evidence/phase05-live-2026-12-12.json). The development 2.2.0 timeout experiment ended before 2.3.0. Label historical material with its date and build. Do not present stills as a new live run or a physical outage. For fresh footage, budget a distinct approved synthetic record with its own accepted 420 event and fresh UUIDs. Never reset a ledger. Ten total deviations and ten project policies are independent installation limits. Closed records retain their slots.
 
-### 02:15–02:40 — Suspend and document restoration
-
-**Visual:** Use the reviewer action to suspend the record. Select a prepared synthetic restoration-evidence issue, review the closure preview and close. Show final status and evidence link. State “Human-provided restoration evidence” on screen.
-
-**Narration:**
-
-> The reviewer suspends the allowance and closes it with readable restoration evidence. If the original source disappears, authorized protective closure remains possible with an UNKNOWN, redacted source receipt. The evidence records a human declaration, not proof of physical restoration. Accepted allocations are irreversible; corrections require a separately reviewed linked record.
-
-### 02:40–03:10 — Prove the important race
-
-**Visual:** Open a separate prepared 100-unit allowance. Label the deployed verification harness. Launch two distinct 60-unit requests concurrently for different normalized lots. Show both actual responses and a fresh authoritative read of the aggregate and summary. If this has not passed live, do not record a success scene; apply the fallback decision.
-
-**Narration:**
-
-> The most important technical test uses a separate hundred-unit allowance. Two different sixty-unit requests arrive together. Only one is accepted; the final allocated total is sixty. Conditional Forge storage transactions update the authoritative record and its compact summary together. This is a live test of the deployed build, with the requests and final state visible.
-
-### 03:10–03:45 — Optional read-only Rovo, or core explanation
-
-**Use this narration only if native Rovo has passed its actual permission, read-only and entitlement tests.**
-
-**Visual:** Ask the installed agent, “Why can this record no longer allocate another lot?” Show its explanation of the record's **current** authorized state: CLOSED. If the live evaluator also reports an observed source change, show that condition and observation time. The recorded remainder of 20 may appear only when current access permits. Do not ask the agent to retrieve the earlier rejected 120-unit attempt; rejected attempts are not journaled and `explainDeviation` only explains current state.
-
-**Narration with Rovo:**
-
-> On an entitled site, native Rovo explains the record's current authorized state. I ask why it cannot allocate another lot. It is closed. The explanation can also show observed source changes and the recorded remainder when access permits. The agent cannot approve or allocate, and it does not reconstruct rejected requests. The deterministic core works without Rovo or Forge LLM.
-
-**Alternative if Rovo is omitted — same 35-second interval:**
-
-**Visual:** Show the real authorized project page, then the current CLOSED-state explanation. Show observed source drift and the recorded remainder of 20 only when the current evaluator and access checks support them. No Rovo logo, module claim, Agents-bonus claim or historical rejected-attempt retrieval appears.
-
-**Narration without Rovo:**
-
-> The project page brings visible, authorized records together. This record is closed, so no new lot can be allocated. Where current access permits, the explanation also shows observed source changes and the recorded remainder; unused units do not reopen it. These are current-state explanations, not a history of rejected attempts. The core works in ordinary Jira without AI.
-
-### 03:45–04:15 — Close with value, scope and access
-
-**Visual:** Reuse the actual earlier demonstration footage or clearly labelled recap cards for **120 refused / 40 short** and **concurrent requests / one accepted**. These recap observed tests; they are not presented as a historical-denial retrieval screen. Then show Jira, Forge, UI Kit and Custom Entity Store. Display the actual Devpost project/installation route only after it exists and is verified.
-
-**Narration:**
-
-> LotLatch makes a temporary allowance explicit, bounds each proposed allocation, and retains the evidence used for the decision. It is deliberately small: a Jira issue context, a project page, and bounded Forge storage. It complements quality systems; it does not replace factory accounting or certify compliance. The submission includes installation instructions and reproducible checks for the behavior you have seen.
-
-## 3. Fixture and rehearsal plan
-
-Use one selected synthetic test project. The setup preview must list the issues and storage records it will create before the user authorizes that execution-phase action. Existing authorization can cover the action; do not repeatedly ask for permission already given. Jira may apply its ordinary creation notifications; this app adds no separate email service.
-
-| Fixture | Required starting state | Purpose |
-|---|---|---|
-| Allowance A | 500-unit cap; valid part/site/window; approved source snapshot; 420 allocated through real commands | Main arithmetic, retry, drift and restoration story |
-| Allowance B | 100-unit cap; no prior allocation; independently valid scope | Two concurrent distinct 60-unit requests |
-| Source issue | Readable synthetic description, declared revision, stable initial content | Deliberate observed drift |
-| Approval/restoration evidence | Readable synthetic issues with clearly labelled human declarations | Real activation/closure references |
-
-These are proposed fixtures, not pre-existing objects. Record the actual generated Jira issue keys. The source/evidence issues are not additional deviation records, but every created LotLatch deviation counts toward the **10 total stored deviations per installation** cap. Closed records continue to count. Budget rehearsals before creating records. Do not add a hidden reset, cancellation, refund or deletion endpoint to make the video easier. If using a separate test installation for rehearsal, identify it and include its usage in the cost estimate.
-
-Accepted lot references normalize by trimming, rejecting non-ASCII, and uppercasing ASCII letters; the result must start alphanumeric and then use only letters, digits, `.`, `_`, or `-`, with total length1–40. One allocation per normalized lot per deviation. The retry command retains its UUID and semantic payload; transport revision/retry metadata does not change its semantic identity. At most ten project policies may be configured per installation; registry CAS enforces that separate cap.
-
-## 4. Recording and publication gate
-
-- [ ] Actual submitted commit, app version, site plan and fixture identities recorded.
-- [ ] All visible success claims have corresponding real passing evidence.
-- [ ] Retry uses the same UUID; concurrency uses different UUIDs and different lots.
-- [ ] Source-drift scene says “observed” and shows its timestamp.
-- [ ] No synthetic customer metric, invented revenue, safety certification or “immutable forever” claim.
-- [ ] Demo labels self-review and prospective allocation accurately.
-- [ ] Permission-restricted titles, tokens, email addresses and unrelated tabs excluded.
-- [ ] Optional Rovo scene/bonus included only if the deployed release actually supports it.
-- [ ] Exported duration is 4:15, captions readable, audio intelligible, UI legible.
-- [ ] Public YouTube playback and installation route checked from a clean viewer context.
-
-Publication and submission are future execution steps. This research stage has not uploaded a video, created a live installation link or submitted an entry.
-
-## Sources
-
-- S1: [Codegeist 2026 submission requirements](https://codegeist2026.devpost.com/) and [official rules](https://codegeist2026.devpost.com/rules).
-- [Forge Custom Entity Store transactions](https://developer.atlassian.com/platform/forge/storage-reference/entities-transactions/) — platform capability to verify in the implementation.
-- [Jira issue context module](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-issue-context/) and [project page module](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-project-page/).
+Before publication, verify the submitted release and access route, remove private information, time the export, check captions and verify public playback. No agent or bonus scene. [Competition](https://codegeist2026.devpost.com/) · [Rules](https://codegeist2026.devpost.com/rules) · [Forge transactions](https://developer.atlassian.com/platform/forge/storage-reference/entities-transactions/).

@@ -1,5 +1,18 @@
 # Changelog
 
+## Phase 05 — 12 December 2026 · PASS
+
+- Display approved and observed source fingerprints, decision time, reason codes and quantity arithmetic. Reauthorize historical receipts and clear stale evidence on failure.
+- Bind new closures to the reviewed restoration description. Preserve immutable receipts and require independently justified successor limits.
+- Verified the synthetic 420 → 480 sequence, same-UUID recovery, duplicate refusal, source edit, suspension and closure on Jira Free. The controlled deadline was removed in development 2.3.0. All 71 local tests and source CI passed.
+- Omitted optional Rovo after the entitlement check. No new scopes, dependencies or paid services. [Phase 05 evidence](docs/evidence/PHASE_05.md).
+
+## Phase 04 — 11–12 December 2026 · PASS
+
+- Delivered native issue and project views, setup, review, allocation, restoration, immutable receipts and explicit uncertainty. Added redacted UNKNOWN handling and resumable synthetic setup.
+- Corrected stale catalog display after denial. Verified 67 local tests and the merged branch's CI.
+- Closed the remaining browser gates on 12 December with real requests against the existing development installation. [Phase 04 evidence](docs/evidence/PHASE_04.md).
+
 ## Phase 03 —9–10 December 2026, PASS
 
 - Implement direct asUser Jira/permission observations, trusted actor/installation authorization, typed service/resolvers and revision-conditioned CES record+summary/policy/registry transactions.
@@ -43,12 +56,3 @@ Prepared source-backed rules, competitive research, product selection, branding 
 Reviewed 21 distinct concepts and 33 comparison products/projects. Selected LotLatch conditionally, with Restoration Receipt as the reduced-scope fallback. Runtime proof and customer validation remain outstanding.
 
 Tool readiness: local Forge CLI installed; official Forge toolkit package saved in the workspace. These setup actions are separate from application implementation. No app repository, Forge app, demo video or competition submission was created.
-
-
-## Phase 04 —11 December 2026 (in progress)
-
-- Native issue/project workflow, human review and exact-source display, creation/allocation/terminal forms, immutable receipts and explicit uncertainty.
-- Permission-checked bounded discovery and redacted UNKNOWN protective actions; public explicit resumable synthetic demo setup.
-- Focused React/controller/adapter tests; exact-pinned free renderer tooling. Existing domain/storage/scopes/module identity preserved. Authorized phase04-ux DEVELOPMENT2.1.0 deployed/installed; source CI and66 local checks pass. Real onboarding/seed/refusal/create/review/UNKNOWN terminal/accessibility/navigation checks passed; browser recovery/canonical60/duplicate/drift remain open.
-
-- Final review: clear earlier catalog rows before detail/mutation checks and reauthorize when returning to Allowances. Added a controlled Product denial regression;67 local tests/strict/lint/build and Forge lint pass. Deployment waits until the active manual recovery check ends.

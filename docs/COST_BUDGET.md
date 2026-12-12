@@ -143,3 +143,18 @@ Actual Dec1–11 app table: **$0 extra/$0 forecast**, functions **51.7268/200,00
 User approved one fresh custom DEVELOPMENT environment/install on the same app/site to test real creation without erasing the original ten lifetime slots. Two reviewed development deployments2.0/2.1, four synthetic Tasks, ordinary commands and finite browser checks; no polling/load/reset or production change. The new environment shares the app's overall usage allowance. Exact-pinned free test renderer tooling and public standard CI; no paid service/model/card/plan/new integration or credential request. **Additional purchases₹0**. January billing continuity remains unresolved before judge readiness; payment screens were not re-audited.
 
 Native catalog reads at most ten summaries plus bounded records for permitted scope display. Repeated parent/source/permission reads are memoized only within that one current-user invocation. A worst-case ten-record list can read about330KiB plus policy/registry, rather than the original summary-only10KiB forecast. Live data is small and observed reads remain far below allowance; Phase06 must include this actual projection path in its measured budget and avoid claiming the old summary-only forecast as measured consumption.
+
+## Phase 05 actual usage — 12 December 2026
+
+The Forge console's app table for **1–12 December** displayed **$0 extra and $0 forecast**. Additional purchases were **₹0**. This snapshot covers all environments and preceded the last few browser checks. Values may be rounded or up to one hour behind. Charges exclude taxes and discounts. It provides neither a final invoice nor a hard cap.
+
+| Meter | Used | Included |
+|---|---:|---:|
+| Functions | 62.122 GB-seconds | 200,000 GB-seconds |
+| Key-value reads | 0.0005 GB | 0.1 GB |
+| Key-value writes | 0.0001 GB | 0.1 GB |
+| Logs | 0 GB displayed | 1 GB |
+
+The table showed zero Forge LLM input/output, containers, object requests and SQL. No paid plan, runner, new service or card. January billing continuity remains open for the judge-readiness review.
+
+Jira Free showed one user. The organization allowed Rovo features, but the usage page listed only automation steps. It provided no verified remaining Rovo credits, applicable demo expiry or agent invocation permission. [Rovo credits](https://www.atlassian.com/licensing/rovo) are pooled and reset monthly under the applicable plan. [Atlassian's clarification](https://community.developer.atlassian.com/t/who-is-billed-for-rovo-credits-when-a-forge-rovo-agent-runs/103666) attributes agent usage to the installing site. No trial or 90-day site was provisioned. Rovo was omitted and no agent bonus is claimed.

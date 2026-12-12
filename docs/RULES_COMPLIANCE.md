@@ -70,7 +70,7 @@ The entry needs a working Forge app integrated with an eligible Atlassian capabi
 | Judging availability | [Rules §§1,4](https://codegeist2026.devpost.com/rules), [dates](https://codegeist2026.devpost.com/details/dates) | Working project accessible for judging | Mandatory access; 15 February retention is our buffer | Maintain tested release/link through expected announcement | Operating plan only |
 | Five judging criteria | [Official criteria](https://codegeist2026.devpost.com/) | Five dimensions, 20% each | Evaluation basis | Evidence map in `JUDGING_EVIDENCE.md` | Criteria verified; product evidence pending |
 | Main category | [Requirements](https://codegeist2026.devpost.com/) | Select fitting category | Mandatory | Apps for Specialized Industries/manufacturing | Proposed; form selection pending |
-| Best Agents bonus | [Bonus update](https://codegeist2026.devpost.com/updates/47933-24-bonus-prizes-is-your-app-eligible) | Eligible agent/module and supporting evidence | Optional | Read-only native `rovo:agent` only if deployed/tested | Conditional; not claimed yet |
+| Best Agents bonus | [Bonus update](https://codegeist2026.devpost.com/updates/47933-24-bonus-prizes-is-your-app-eligible) | Eligible agent/module and supporting evidence | Optional | Omitted in Phase 05 | No eligibility evidence or claim |
 | Atlassian MCP bonus | [Rules §4](https://codegeist2026.devpost.com/rules), [resources](https://codegeist2026.devpost.com/resources) | Tools through qualifying `rovo:mcp` route | Optional | Omit from frozen scope | Intentionally not pursued |
 | Teamwork Graph bonus | [Bonus update](https://codegeist2026.devpost.com/updates/47933-24-bonus-prizes-is-your-app-eligible) | Real graph ingestion/API integration | Optional | Omit from frozen scope | Intentionally not pursued |
 | Marketplace bonus | [Rules §4](https://codegeist2026.devpost.com/rules), [resources](https://codegeist2026.devpost.com/resources) | Listing or submitted-review ticket | Optional | Omit; protect normal sharing route | Intentionally not pursued |
@@ -96,12 +96,12 @@ The official bonus resources and update describe four routes. A working implemen
 
 | Bonus | Published qualifying route, abbreviated | Frozen scope decision |
 |---|---|---|
-| Best Agents — Rovo/Assignable agents | Eligible Forge agent/connector or reusable skill/action modules | **Optional:** native read-only `rovo:agent`, only if tested |
+| Best Agents — Rovo/Assignable agents | Eligible Forge agent/connector or reusable skill/action modules | **Omitted.** The site credit balance and a permission-safe invocation were unverified. |
 | Best app with Atlassian MCP | Tools exposed via `rovo:mcp` | Omit |
 | Best apps with Teamwork Graph integration | Data ingestion and/or API consumption | Omit |
 | Best Marketplace published app | Published listing or submitted-listing review ticket | Omit |
 
-The optional Rovo agent explains authorized structured results. It cannot approve or allocate, and its absence cannot break the core. Native Rovo credits depend on the installing site; ordinary Jira Free is not a universal Rovo entitlement. [Rovo licensing](https://www.atlassian.com/licensing/rovo), [Atlassian billing clarification](https://community.developer.atlassian.com/t/who-is-billed-for-rovo-credits-when-a-forge-rovo-agent-runs/103666)
+The native workflow ran without Rovo. No agent, model output or bonus is represented in the [evidence](evidence/PHASE_05.md). Site credits depend on the installing site. See [Rovo licensing](https://www.atlassian.com/licensing/rovo) and the [Atlassian billing clarification](https://community.developer.atlassian.com/t/who-is-billed-for-rovo-credits-when-a-forge-rovo-agent-runs/103666).
 
 Skipping three bonuses is a product/schedule decision. It avoids distributing an unfinished integration merely to claim category eligibility.
 

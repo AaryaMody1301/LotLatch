@@ -133,3 +133,9 @@ Live proofs establish real positive KAN administration/Edit/reviewer actions, at
 Public captures replace actor IDs with operator-1 and contain synthetic IDs/hashes/observations, not email, source bodies or credentials. Provider diagnostics log bounded code/status only; Jira descriptions/raw payloads/provider bodies are not logged. A full-desktop capture was auto-rejected for unrelated-window privacy; browser-scoped rendered evidence completed verification. No protection was reduced and no screenshot is claimed. Protected credentials remained outside Git and were not inspected.
 
 Flat CES optional-field mapping fixes the observed422 rejection without weakening domain validation, byte bounds or journal retention. Final direct project secret-pattern scan is recorded in the report; dated dependency findings and unrun scanners are still gaps. Full release review, second-site installation, production sharing and broader permission schemes remain future gates. The residual Jira-read/Forge-commit freshness boundary is unchanged; this is not a production interlock or certification.
+
+## Phase 05 review boundary
+
+A restoration reference can stay constant while its description changes between review and confirmation. A fresh closure checks the reviewed digest on a new authorized read and refuses mismatches. An exact replay first rechecks access. Opening history reauthorizes the detail, and a failed preview removes prior receipt and record data. There is no continuous revocation signal for an already open screen. Separate Jira reads and Forge commits leave a freshness interval.
+
+Controlled tests cover denied source, parent and reviewer access, and instruction-like ADF asking for approval or extension. The text only affects the fingerprint. There is no agent or text-to-command path. The live UNKNOWN case used a missing synthetic description on a readable issue. A second identity with genuinely revoked access remains untested.
