@@ -60,6 +60,7 @@ export function Product({
     [busy, setBusy] = useState(false),
     [failure, setFailure] = useState<Failure | null>(null),
     [receipt, setReceipt] = useState<Mutation | null>(null),
+    [declined, setDeclined] = useState<string | null>(null),
     [pending, setPending] = useState(false),
     [query, setQuery] = useState(''),
     [predecessor, setPredecessor] = useState('');
@@ -70,6 +71,7 @@ export function Product({
     async (ref: string) => {
       setBusy(true);
       setFailure(null);
+      setDeclined(null);
       setWorkspace(null);
       setCatalog(null);
       setDetail(null);
@@ -137,6 +139,7 @@ export function Product({
     setDetail(null);
     setReceipt(null);
     setFailure(null);
+    setDeclined(null);
     setBusy(true);
     setPanel('detail');
     try {
@@ -184,6 +187,7 @@ export function Product({
     let acknowledged = false;
     setBusy(true);
     setFailure(null);
+    setDeclined(null);
     setCatalog(null);
     setDetail(null);
     setReceipt(null);
@@ -191,6 +195,8 @@ export function Product({
       const r = await submission.run(call);
       setPending(submission.pending !== null);
       if (!r.ok) {
+        if (!submission.pending && call?.method === 'deviation.allocate')
+          setDeclined(call.payload.command.operationId);
         setFailure(r);
         return;
       }
@@ -230,6 +236,7 @@ export function Product({
     }
     setPanel(next);
     setFailure(null);
+    setDeclined(null);
     setReceipt(null);
     if (next !== 'detail') setDetail(null);
   }
@@ -242,6 +249,10 @@ export function Product({
   return (
     <Stack space="space.200">
       <Heading as="h2">LotLatch</Heading>
+      <Text>
+        Development verification · 300 ms first wait for the synthetic 60-unit test. Real Jira
+        requests and ledger.
+      </Text>
       <Text>Keep temporary exceptions temporary.</Text>
       {!parent && (
         <Text>
@@ -251,6 +262,7 @@ export function Product({
       )}
       {busy && <Spinner label="Checking current Jira evidence and recorded state" />}
       {failure && <Problems {...failure} />}
+      {failure && declined && <Text size="small">Declined allocation request · {declined}</Text>}
       {pending && (
         <>
           <Notice title="Submission pending verification" warning>

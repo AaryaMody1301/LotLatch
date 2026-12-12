@@ -38,6 +38,18 @@ test('synthetic 500/420 scenario: shortfall40, acceptance480, replay, duplicate 
     ok: false,
     reasons: ['ALREADY_ALLOCATED', 'INSUFFICIENT_ALLOWANCE'],
   });
+  const staleDuplicate = {
+    ...allocation(14, 10, ' lot-17 '),
+    expectedRevision: record.revision - 1,
+  };
+  assert.deepEqual(await apply(record, staleDuplicate, f.ctx), {
+    ok: false,
+    reasons: ['ALREADY_ALLOCATED', 'VERSION_CONFLICT'],
+  });
+  assert.deepEqual(
+    await apply(record, staleDuplicate, { ...f.ctx, source: { status: 'DENIED' } }),
+    { ok: false, reasons: ['SOURCE_UNAVAILABLE'] },
+  );
   const changed: Context = {
     ...f.ctx,
     source: {

@@ -213,8 +213,13 @@ export async function apply(
       }),
     );
   }
-  if (c.expectedRevision !== undefined && c.expectedRevision !== record.revision)
+  if (c.expectedRevision !== undefined && c.expectedRevision !== record.revision) {
+    // A second confirmed preview can lose its race to the same normalized lot.
+    // Keep the conflict and explain why submitting again cannot help.
+    if (c.type === 'ALLOCATE' && evaluate(record, c, ctx).reasons.includes('ALREADY_ALLOCATED'))
+      return fail('ALREADY_ALLOCATED', 'VERSION_CONFLICT');
     return fail('VERSION_CONFLICT');
+  }
   const common = {
     operationId: c.operationId,
     semanticDigest: semantic.value,

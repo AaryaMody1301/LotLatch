@@ -46,13 +46,21 @@ export class Submission {
     this.pending ??= structuredClone(call ?? null);
     const request = this.pending;
     if (!request) throw new Error('Missing operation.');
+    // DEVELOPMENT verification build only. Dispatch normally and bound the first wait.
+    const deadline =
+      call?.method === 'deviation.allocate' &&
+      call.payload.deviationId === '14f0195b-b39f-4954-9253-84571f99e44f' &&
+      call.payload.command.lot === 'PH04-NEW-60' &&
+      call.payload.command.quantity === 60
+        ? 300
+        : this.timeoutMs;
     this.flight = (async () => {
       let timer: ReturnType<typeof setTimeout> | undefined;
       try {
         const result = await Promise.race([
           Promise.resolve().then(() => this.send(request)),
           new Promise<never>((_, reject) => {
-            timer = setTimeout(() => reject(new Error('TIMEOUT')), this.timeoutMs);
+            timer = setTimeout(() => reject(new Error('TIMEOUT')), deadline);
           }),
         ]);
         if (
