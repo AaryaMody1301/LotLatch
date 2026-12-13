@@ -101,18 +101,18 @@ Keep the competition release and judge materials available through at least 15 F
 
 ## 8. Release blockers
 
-All unchecked until actual evidence is attached:
+Phase 06 checks cover the scenarios in the [evidence and residual risks](evidence/PHASE_06.md). The deployment race, recovery and budget observations are live. Permission revocation, rollback, size bounds and competing policy creation use controlled tests. Submission review remains open.
 
-- [ ] No unauthorized read, approval or record mutation in meaningful negative tests.
-- [ ] Deployed concurrent allocations and idempotent replay preserve all invariants.
-- [ ] Summary and authoritative record never diverge after accepted or failed transactions.
-- [ ] Permission/source failures do not leak titles, hidden counts or cached content.
-- [ ] Missing specification source does not block authorized suspension or closure with readable restoration evidence; only UNKNOWN/redacted terminal receipts are returned.
-- [ ] Concurrent policy configuration cannot exceed ten configured projects.
-- [ ] All size/count bounds leave enough space for suspension and closure.
-- [ ] No cancellation, refund, extension, paid inference or remote dependency exists in the release.
-- [ ] Rovo is read-only or omitted; its failure does not break the core.
-- [ ] Real usage remains within the approved free budget; actual evidence recorded.
+- [x] No unauthorized read, approval or record mutation in meaningful negative tests.
+- [x] Deployed concurrent allocations and idempotent replay preserve all invariants.
+- [x] Summary and authoritative record remain consistent in tested commits and rollbacks. Mixed-version reads fail closed.
+- [x] Permission/source failures do not leak titles, hidden counts or cached content.
+- [x] Missing specification source does not block authorized suspension or closure with readable restoration evidence; only UNKNOWN/redacted terminal receipts are returned.
+- [x] Concurrent policy configuration cannot exceed ten configured projects.
+- [x] All size/count bounds leave enough space for suspension and closure.
+- [x] No cancellation, refund, extension, paid inference or remote dependency exists in the release.
+- [x] Rovo is read-only or omitted; its failure does not break the core.
+- [x] Real usage remains within the approved free budget; actual evidence recorded.
 - [ ] No credentials, unsupported security guarantees or synthetic-as-real outcomes appear in submission materials.
 
 ## Sources
@@ -139,3 +139,11 @@ Flat CES optional-field mapping fixes the observed422 rejection without weakenin
 A restoration reference can stay constant while its description changes between review and confirmation. A fresh closure checks the reviewed digest on a new authorized read and refuses mismatches. An exact replay first rechecks access. Opening history reauthorizes the detail, and a failed preview removes prior receipt and record data. There is no continuous revocation signal for an already open screen. Separate Jira reads and Forge commits leave a freshness interval.
 
 Controlled tests cover denied source, parent and reviewer access, and instruction-like ADF asking for approval or extension. The text only affects the fingerprint. There is no agent or text-to-command path. The live UNKNOWN case used a missing synthetic description on a readable issue. A second identity with genuinely revoked access remains untested.
+
+## Phase 06 review · 13 December 2026
+
+A readable issue can move outside the selected project. Rebind direct evidence and restoration reads to the project, including list paths. Refuse mixed record/summary revisions and contradictory source, parent or restoration IDs. Clear stale selections, catalog and demo information on failed access or a protective downgrade. The server authorizes each action independently.
+
+Reject late Jira responses and bodies. A readable observation must have age in [0, 12,000) ms at the decision. A definite 429 for a demo create records a retry time. Uncertain creation retains reconciliation intent. Source loss permits only the minimal protective path with parent read, reviewer and Edit Issues, plus readable restoration for closure. Approval and allocation still fail closed.
+
+See [ranked risks](evidence/PHASE_06.md#ranked-residual-risks) for the Jira-to-Forge freshness boundary, single-user test gap, transitive advisories, incomplete FSRT coverage, cost and recovery limits.

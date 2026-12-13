@@ -1,0 +1,170 @@
+{
+  "dateUTC": "2026-12-13",
+  "method": "Manually transcribed from signed-in Jira UI, CLI coordinates and developer console. Synthetic data. All times UTC. No raw session data.",
+  "site": "aaryamody0113.atlassian.net",
+  "project": "KAN",
+  "parent": "KAN-6",
+  "source": "KAN-7",
+  "environment": "phase04-ux",
+  "runtimeCommit": "c1281abb279d4f4d4f42e54451f63323baa46cc9",
+  "smokes": [
+    [
+      "06:39:19.840",
+      "2.3.0"
+    ],
+    [
+      "06:48:00.710",
+      "2.4.0"
+    ],
+    [
+      "06:53:13.531",
+      "2.5.0"
+    ]
+  ],
+  "race": {
+    "version": "2.4.0",
+    "difference": "Verification UI with 300 ms first response wait for two named 60-unit proposals. Same resolver and domain code.",
+    "deviation": "154b1e23-4943-4bdb-be14-3e4fb42e812c",
+    "cap": 100,
+    "eventsUTC_revision_bytes": [
+      [
+        "06:46:27.212",
+        1,
+        803
+      ],
+      [
+        "06:46:45.166",
+        2,
+        2951
+      ],
+      [
+        "06:47:18.544",
+        3,
+        3556
+      ]
+    ],
+    "startRevision": 2,
+    "dispatchWindowMs": 1045,
+    "initialUI": "OUTCOME_UNKNOWN for both",
+    "A": {
+      "lot": "P6-RACE-A",
+      "id": "ea92e109-4424-40dc-8f8e-e6de8b705376",
+      "retry": "VERSION_CONFLICT"
+    },
+    "B": {
+      "lot": "P6-RACE-B",
+      "id": "6f397150-6d93-4d40-90bc-13b5d9b34c3a",
+      "retryUTC": "06:47:44.930",
+      "retry": "original receipt"
+    },
+    "independentReadBeforeRetryUTC": "06:47:41.241",
+    "beforeReplayAndAfterNormalDeploy": {
+      "acceptedLots": [
+        "P6-RACE-B"
+      ],
+      "allocated": 60,
+      "remaining": 40,
+      "events": 3,
+      "recordBytes": 3556
+    }
+  },
+  "canonical": {
+    "version": "2.5.0",
+    "deviation": "8c665eff-453f-4dd4-aa4b-8b91e4aeafa7",
+    "cap": 500,
+    "eventsUTC_revision_bytes": [
+      [
+        "06:49:39.800",
+        1,
+        804
+      ],
+      [
+        "06:49:49.114",
+        2,
+        2954
+      ],
+      [
+        "06:50:02.018",
+        3,
+        3568
+      ],
+      [
+        "06:50:20.990",
+        4,
+        4176
+      ]
+    ],
+    "accepted": [
+      [
+        "P6-INITIAL-420",
+        420,
+        "0ea24ac7-5491-45ed-a15c-e9f51344b95d"
+      ],
+      [
+        "P6-NEW-60",
+        60,
+        "3ebfa0e4-e83f-491d-886c-0362b2b53ff7"
+      ]
+    ],
+    "refused": [
+      [
+        "P6-OVER-120",
+        120,
+        "INSUFFICIENT_ALLOWANCE",
+        40
+      ],
+      [
+        " p6-new-60 ",
+        10,
+        "ALREADY_ALLOCATED"
+      ],
+      [
+        "P6-EDIT-10",
+        10,
+        "SOURCE_CHANGED",
+        "cdd029fd-b061-4a59-84e7-8ad2294b9ca2"
+      ],
+      [
+        "P6-FRESH-10",
+        10,
+        "SOURCE_CHANGED"
+      ]
+    ],
+    "approvedDigest": "210cb0fe9b04173090f52083dd6b79f3a12f89f9f85f275d2269b1932f50d212",
+    "changedDigest": "988b3728e98e44d436c8919d8ded4ab549db07f79619adb427c60ffbb54edd40",
+    "afterSourceEdit": {
+      "readUTC": "06:51:51.637",
+      "allocated": 480,
+      "remaining": 20,
+      "events": 4,
+      "recordBytes": 4176,
+      "freshPreviewUTC": "06:51:53.524"
+    }
+  },
+  "normalBrowserMs": {
+    "raceDetail": 2326,
+    "parent": 1951,
+    "source": 1568,
+    "create": 4071,
+    "approve": 4072,
+    "preview420": 1473,
+    "allocate420": 3757,
+    "preview120": 1536,
+    "preview60": 2031,
+    "allocate60": 3723,
+    "duplicatePreview": 1233,
+    "preview10": 2036,
+    "staleConfirm": 2957,
+    "detailAfterEdit": 1157,
+    "freshPreview10": 1728
+  },
+  "decemberAppMeterBeforeAndAfter": {
+    "functionGBSeconds": 67.2853,
+    "readGB": 0.0006,
+    "writeGB": 0.0001,
+    "roundedLogGB": 0,
+    "extraUSD": 0,
+    "forecastUSD": 0,
+    "possibleLagMinutes": 60
+  }
+}

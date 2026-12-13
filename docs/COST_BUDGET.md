@@ -1,6 +1,6 @@
 # ₹0 additional-cost plan
 
-Checked 2 December 2026. This is an engineering budget and operating assumption, not a hard platform guarantee or an observed invoice.
+Revised 13 December 2026. This is an engineering budget and operating assumption, not a hard platform guarantee or an observed invoice.
 
 ## Phase 01 observation — 8 December 2026
 
@@ -63,7 +63,7 @@ The development column includes local tests, bounded real integration tests and 
 | Service | Purpose | Free allowance / basis | Development usage forecast | Judging usage forecast | Overage risk | Mitigation | Official source |
 |---|---|---|---|---|---|---|---|
 | Forge Functions | Evaluation/resolvers | 200,000 GB-seconds/month | 1,200 GB-seconds in December | 1,300 GB-seconds across January/February | Execution time, memory or traffic can grow | No scheduled work; bounded requests/retries; inspect meters | [Pricing](https://developer.atlassian.com/platform/forge/forge-platform-pricing/) |
-| KVS / Custom Entity Store reads | State, summaries, policy | 0.1 GB/month | 49.36 MB | 53.04 MB across two months | Full-journal listing, retries, unexpected reads | Small summaries, on-demand refresh, measured transaction sizes | [Pricing](https://developer.atlassian.com/platform/forge/forge-platform-pricing/) |
+| KVS / Custom Entity Store reads | State, summaries, policy | 0.1 GB/month | 78.03 MB | 108.75 MB across two months | Full-journal listing, retries, unexpected reads | Small summaries, on-demand refresh, measured transaction sizes | [Pricing](https://developer.atlassian.com/platform/forge/forge-platform-pricing/) |
 | KVS / Custom Entity Store writes | Atomic accepted state | 0.1 GB/month | 14.14 MB | 18.14 MB across two months | Large journals, configuration writes, reseeding | 32-KiB cap, ten records/projects, no hot-loop writes | [Pricing](https://developer.atlassian.com/platform/forge/forge-platform-pricing/) |
 | Forge log writes | Sanitized diagnostics | 1 GB/month | 2.46 MB | 2.66 MB across two months | Logging entire source payloads or loops | <=1 KiB assumed per invocation; no issue bodies | [Pricing](https://developer.atlassian.com/platform/forge/forge-platform-pricing/) |
 | Jira Free | Host application/user context | Free-plan limits for the selected site | One small developer project | Judge's eligible Jira environment | Trial expiry/user growth/feature upgrade | Verify actual plan; no paid workflow/permission dependency | [Jira plans](https://www.atlassian.com/software/jira/pricing), [Free permissions](https://support.atlassian.com/jira-cloud-administration/docs/permissions-and-issue-level-security-in-free-plans/) |
@@ -82,7 +82,7 @@ Use conservative decimal MB in this table (1 MB = 1,000,000 bytes). Budget maxim
 Assumptions per operation:
 
 - Detail/evaluation read: up to 32 KiB authoritative record.
-- Project list: up to ten 1 KiB summaries, not ten full journals.
+- Full catalog reads up to ten 1 KiB summaries plus ten matching 32 KiB records for scope and access checks.
 - Policy/registry/missing-read allowance: budget 2 KiB per invocation.
 - Accepted mutation writes: up to 32 KiB state + 1 KiB summary.
 - Additional initialization/migration/demo allowance: 2 MB writes monthly.
@@ -92,19 +92,19 @@ Assumptions per operation:
 
 | Month / activity | Detail/evaluation reads | List reads | Accepted mutations | Total invocation budget |
 |---|---:|---:|---:|---:|
-| December: development, demo, fresh-site verification | 600 | 250 | 150 | 1,200 |
-| January: judge traffic, bounded maintenance checks | 400 | 150 | 100 | 800 |
-| February: remaining judging and announcement buffer | 250 | 100 | 50 | 500 |
+| December: development, demo, fresh-site verification | 600 | 50 | 150 | 1,200 |
+| January: judge traffic, bounded maintenance checks | 400 | 50 | 100 | 800 |
+| February: remaining judging and announcement buffer | 250 | 40 | 50 | 500 |
 
 Detail count includes the authoritative read of mutations; do not add it again. Invocation count is larger than visible actions to allow setup and auxiliary calls. These totals are assumptions, not per-user quotas or a guarantee about the number of judges.
 
 | Month | Reads with 2× margin | Writes with 2× margin | Logs with 2× margin | Function duration with 2× margin |
 |---|---:|---:|---:|---:|
-| December | 49.36 MB | 14.14 MB | 2.46 MB | 1,200 GB-seconds |
-| January | 32.56 MB | 10.76 MB | 1.64 MB | 800 GB-seconds |
-| February | 20.48 MB | 7.38 MB | 1.02 MB | 500 GB-seconds |
+| December | 78.03 MB | 14.14 MB | 2.46 MB | 1,200 GB-seconds |
+| January | 63.28 MB | 10.76 MB | 1.64 MB | 800 GB-seconds |
+| February | 45.47 MB | 7.38 MB | 1.02 MB | 500 GB-seconds |
 
-Formula: reads = 2 × (detail × 32,768 + list × 10 × 1,024 + invocations × 2,048). Writes = 2 × (mutations × 33,792 + 2,000,000). Logs = 2 × invocations × 1,024. Function duration = 2 × invocations × 2 × 0.25.
+Formula: reads = 2 × (detail × 32,768 + list × 10 × 33,792 + invocations × 2,048). Writes = 2 × (mutations × 33,792 + 2,000,000). Logs = 2 × invocations × 1,024. Function duration = 2 × invocations × 2 × 0.25.
 
 The assumptions yield a ₹0 projected platform invoice for the selected capabilities. Recalculate if measured transaction metering counts additional bytes, records approach the cap, a listing performs full-state scans, extra installs increase traffic, or memory/execution time changes. A 0.5 GiB function doubles compute but not read/write estimates.
 
@@ -113,7 +113,7 @@ At-rest state is bounded at roughly 330 KiB plus policy/registry per installatio
 ## Usage management
 
 1. Keep ordinary mutations below 30 KiB, reserving 2 KiB for two terminal events and an overall 32 KiB state cap.
-2. Use small summaries for lists, no background scans, no recurring triggers and no auto-refresh loops.
+2. Bound catalog reads and avoid redundant refreshes. No background scans, recurring triggers or auto-refresh loops.
 3. Reuse one deliberate read response for a UI view. Invalidate after action; do not poll every second.
 4. Bound API retries, per-invocation work and fixture count. Run algebra/unit tests locally; use only meaningful limited live concurrency proofs.
 5. Inspect console meters after the first live slice and before each release; investigate at 25% of the smallest allowance. At 50%, stop optional load and reforecast.
@@ -125,7 +125,7 @@ At-rest state is bounded at roughly 330 KiB plus policy/registry per installatio
 
 ## Gate
 
-Phase 00 current-plan, usage and payment observations are LIVE VERIFIED within the limits above. Product forecasts are not measured invoices. Phase 06 must measure representative product deltas; Phase 07 must recheck remaining allowances, invoice state and the January billing notice before judge access. If the workflow cannot stay within budget, remove optional features or pause with the concrete reason.
+Phase 00 current-plan, usage and payment observations are LIVE VERIFIED within the limits above. Product forecasts are not measured invoices. See the Phase 06 before/after measurements below. Phase 07 must recheck remaining allowances, invoice state and the January billing notice before judge access. If the workflow cannot stay within budget, remove optional features or pause with the concrete reason.
 
 
 ## Phase 03 observation —10 December 2026
@@ -158,3 +158,14 @@ The Forge console's app table for **1–12 December** displayed **$0 extra and $
 The table showed zero Forge LLM input/output, containers, object requests and SQL. No paid plan, runner, new service or card. January billing continuity remains open for the judge-readiness review.
 
 Jira Free showed one user. The organization allowed Rovo features, but the usage page listed only automation steps. It provided no verified remaining Rovo credits, applicable demo expiry or agent invocation permission. [Rovo credits](https://www.atlassian.com/licensing/rovo) are pooled and reset monthly under the applicable plan. [Atlassian's clarification](https://community.developer.atlassian.com/t/who-is-billed-for-rovo-credits-when-a-forge-rovo-agent-runs/103666) attributes agent usage to the installing site. No trial or 90-day site was provisioned. Rovo was omitted and no agent bonus is claimed.
+
+## Phase 06 measurements
+
+13 December 2026 · [Sanitized measurements](evidence/phase06-live-2026-12-13.json) · [Quality review](evidence/PHASE_06.md).
+
+Before and after the controlled run, the Dec 1–13 app table displayed **67.2853 / 200,000 GB-seconds**, **0.0006 / 0.1 GB reads** (0.6%), **0.0001 / 0.1 GB writes** (0.1%), **0 rounded / 1 GB logs**, zero LLM usage and **$0 extra / $0 forecast**. Additional purchases **₹0**. Displayed deltas were zero despite seven accepted writes. Aggregation, rounding and up to one hour of lag preclude exact incremental billing or log bytes. No paid service, card, LLM, Container, scheduled job or external backend was introduced. Recheck January billing continuity before sharing.
+
+- The seven record snapshots total 18,812 application JSON bytes, plus at most 7,168 summary bytes and two registry updates. Final two records total 7,732 bytes. UI sizes include domain fields that can be omitted physically. Rereads, conditions, retries and backend overhead affect metering. A current four-slot catalog can read up to 135,168 record and summary bytes plus registry and policy. No polling or full-tenant query.
+- The old 250-list December model reaches **213.20 MB** at ten maximum-size records with the existing margin, exceeding the 100 MB allowance. The revised table uses 50, 50 and 40 worst-case full catalogs per month. These are planning scenarios, not enforced quotas. Scale using actual sizes and counts. At full occupancy each extra catalog adds 0.676 MB with margin before auxiliary reads. Monitor at 25%, stop optional activity at 50% and reforecast. A successful mutation now refreshes only workspace and selected detail until returning to the list.
+- Signed-in Chrome, normal 2.5.0, click to visible result including navigation/reauthorization, 15 samples. Nearest-rank median **2,031 ms**, p95 **4,072 ms**, 11 under 3 s. Four successful writes took 3,723–4,072 ms. All six allocation previews took 1,233–2,036 ms. Omitted verification-build timeouts. The Forge 24-hour metrics panel paired latency percentiles with zero invocations and no success rate, so it cannot establish server duration for this run.
+- Local Node 24 fixture with create, approval, 46 allocations, suspension and closure reached 50 events, 29,844 bytes and 307 summary bytes. 100 pure evaluations via `node --import ./scripts/test-typescript.mjs --experimental-strip-types --input-type=module` measured median 0.706 ms, p95 0.939 ms, max 1.473 ms. Local CPU timings exclude network and Forge billing.

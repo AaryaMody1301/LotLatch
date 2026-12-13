@@ -205,3 +205,17 @@ Final-review controlled Product regression: after a selected-detail denial, prev
 [Evidence, timings and screenshots](evidence/PHASE_05.md) cover native Jira against the existing development installation. Inspect the independent read before retry, compare receipt identity and event count after retry, and compare the same receipt after closure. Two previews at revision 3 allowed a second confirmation with different UUID and the same normalized lot. A separate new lot fit before a Jira edit, failed confirmation after it, and a fresh preview required review at 480/500. Check the human assertion, restoration SHA-256 and closed slot, then verify minimal UNKNOWN discovery on the other record. The saved journey must never be rerun as a reset.
 
 Local checks passed at `4e7646f` with 30 domain, 21 unit and 20 controlled integration tests. These cover instruction-like ADF, denied observations, stale duplicate and preview, a changed restoration before closure, semantic conflict and historical replay after later edits. The browser timeout used a shortened development wait. There was no live identity revocation or Rovo invocation.
+
+## Phase 06 · 13 December 2026
+
+[Review and results](evidence/PHASE_06.md) · [Live samples](evidence/phase06-live-2026-12-13.json). Final local verify passed 31 domain, 21 unit and 24 integration tests. Retain these regression checks.
+
+| Level | Test and expected result |
+|---|---|
+| Pure | At 12,000 ms or future observation time deny fresh use and replay. Check start, expiry, canonical drift, ß rejection, quantity, scope, semantics, history and reserved capacity. |
+| UI with controlled bridge | Downgrade or deny automatic selection after a multi-row catalog. No stale catalog or detail survives. |
+| Controlled adapters | Move evidence across projects, interleave close and list reads, revoke access, delay either HTTP headers or body, return 401/403/404/429 or lose a commit response. Fail closed, respect retry time and recover exact receipts. Reconcile uncertain seed progress without blind Jira POST. |
+| Controlled CES | Race two projects for policy ten and two creates for deviation ten. Exactly one last slot, no orphan. Retain closed slots and roll back paired writes on failure. |
+| Live native Jira | Two 60s from 0/100, verify one acceptance independently before replay. Then use the ordinary client for 420/500, 120 short by 40, 60 to 480, duplicate and edited-source refusals. Preserve records. |
+
+Measured previews fit the 3 s goal. Successful write journeys exceeded it. No fresh-install timing, second-user revocation, load test or physical outage claim. Reuse recorded evidence unless testing a relevant change.

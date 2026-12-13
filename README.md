@@ -2,7 +2,7 @@
 
 **Keep temporary exceptions temporary.** LotLatch is a Jira-native project for allocating authorized temporary manufacturing allowance to proposed lots. It does not measure physical usage or operate production.
 
-**12 December 2026 IST · Phases 00–05 passed.** LotLatch runs in native Jira on the authorized development site. A 120-unit proposal was 40 short. A different lot moved the accepted total from 420 to 480 of 500 exactly once. A changed source required review even though 10 more units fit. A reviewer then suspended and closed the synthetic allowance. [Live evidence](docs/evidence/PHASE_05.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Phase status](docs/PHASE_STATUS.md).
+**13 December 2026 IST · Phases 00–06 passed.** LotLatch runs in native Jira on the authorized development site. A 120-unit proposal was 40 short. A different lot moved the accepted total from 420 to 480 of 500 exactly once. A changed source required review even though 10 more units fit. A reviewer then suspended and closed the synthetic allowance. [Phase 05 closure](docs/evidence/PHASE_05.md) · [Phase 06 live review and residual risks](docs/evidence/PHASE_06.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Phase status](docs/PHASE_STATUS.md).
 
 
 ## Setup
@@ -73,7 +73,7 @@ Lists use wrapping native cards and local filtering over at most ten authorized 
 - Repository: [AaryaMody1301/LotLatch](https://github.com/AaryaMody1301/LotLatch). Phase 00 PR #1 was merged into main on **5 December IST**; Phase 01 starts from merge `fd741e827a477b2f9daeb2bfb6935b92623b85f5`.
 - Registered app: `ari:cloud:ecosystem::app/400d2e6b-d33d-46a2-8864-6c7850abfd2a`.
 - Existing development environment: `f0bc6d98-81ad-4fe2-9087-cc6077114f9d`; site `aaryamody0113.atlassian.net`, Jira Free.
-- Product UI runs in custom DEVELOPMENT **phase04-ux / 2.3.0**, environment `7e9ef94e-ab79-4303-8466-08448802359a`, source `4e7646f24564c0730ae19507c622401b2c270add`, installation `f805bb49-9b0f-4f3c-a12f-20ecab931403`.
+- Product UI runs in custom DEVELOPMENT **phase04-ux / 2.5.0**, environment `7e9ef94e-ab79-4303-8466-08448802359a`, source `c1281abb279d4f4d4f42e54451f63323baa46cc9`, installation `f805bb49-9b0f-4f3c-a12f-20ecab931403`.
 - Original development remains **3.4.0**, source `8f72bdd7e85525cdb55e756205f79809396f5398`, with all ten accepted lifetime records preserved. Historical deployments remain in their dated reports.
 - Node `nodejs24.x`, 256 MiB, arm64; `read:jira-work`, `storage:app` and endpoint-justified `write:jira-work` for explicit synthetic Jira creation/edits. No external egress, SQL, web trigger, scheduler or paid runtime service.
 
@@ -106,7 +106,7 @@ Deployment remains manual on the established authorized development target, afte
 
 The repository is public. The short GitHub Actions workflow uses standard `ubuntu-24.04`, verified SHA-pinned actions, read-only contents permission, no retained artifacts/cache and no secrets/deployment. GitHub documents standard public-repository runners as independently free. Actual run results belong in the Phase 01 report; queued or missing CI is not a pass.
 
-Maintain **₹0 additional spending**. The Dec 1–12 app table showed $0 extra and $0 forecast, 62.122 of 200,000 GB-seconds, 0.0005 of 0.1 GB reads and 0.0001 of 0.1 GB writes. It aggregates environments and may lag by an hour. See [costs](docs/COST_BUDGET.md) for the January billing watch. No Rovo feature, AI credit usage or bonus is claimed.
+Maintain **₹0 additional spending**. The Dec 1–13 app table showed $0 extra and $0 forecast, 67.2853 of 200,000 GB-seconds, 0.0006 of 0.1 GB reads and 0.0001 of 0.1 GB writes. It aggregates environments and may lag by an hour. See [costs](docs/COST_BUDGET.md) for the January billing watch. No Rovo feature, AI credit usage or bonus is claimed.
 
 The existing [MIT license](LICENSE) and decision D18 cover original LotLatch code. Preserve [third-party terms/notices](THIRD_PARTY_NOTICES.md), including Atlassian SDK terms; dependencies are not relicensed as MIT.
 

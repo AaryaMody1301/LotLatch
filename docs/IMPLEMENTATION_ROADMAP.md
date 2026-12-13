@@ -2,7 +2,7 @@
 
 ## Target and feasibility gate
 
-**12 December 2026 IST · Phases 00–05 PASS.** The remaining native recovery and drift checks passed before the Phase 05 evidence and closure changes. [Phase 05](evidence/PHASE_05.md) finished ahead of its 14–15 December target. The next planned window is 16–17 December for Phase 06. January billing continuity remains open before judge access.
+**13 December 2026 IST · Phases 00–06 PASS.** [Release review](evidence/PHASE_06.md) completed ahead of 16–17 December. Phase 07 remains planned for 18 December, subject to separate authorization. Verify January billing continuity and independent installation before judge access.
 
 **Replan, 8 December IST:** Phase 01 actually started today on the merged Phase 00 base. Remaining dates below are revised forecasts, not completed work. The same internal deadline leaves about twelve calendar days; roughly 42–65 focused hours remain after the foundation. Optional Rovo/polish are first cuts. Subsequent phases still require their own prompts and all exit gates.
 
