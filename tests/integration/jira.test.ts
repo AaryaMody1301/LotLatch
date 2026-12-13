@@ -166,3 +166,30 @@ test('CONTROLLED Jira selection: keys resolve to a final direct ID read; a denie
   assert.equal(paths.length, count);
   assert.ok(!paths.some((p) => p.includes('untrusted.invalid')));
 });
+
+test('Timed-out Jira responses cannot turn into favorable evidence even when the transport ignores abort', async () => {
+  for (const delayedBody of [false, true]) {
+    let now = 0,
+      calls = 0;
+    const j = new Jira(
+      async () => {
+        calls++;
+        const r = response(200, {
+          id: '10000',
+          fields: { project: { id: '100' }, description: description() },
+        });
+        if (!delayedBody) now = 12001;
+        return {
+          ...r,
+          text: async () => {
+            now = 12001;
+            return r.text();
+          },
+        };
+      },
+      () => now,
+    );
+    assert.deepEqual(await j.readIssue('10000'), { status: 'UNKNOWN' });
+    assert.equal(calls, 1);
+  }
+});

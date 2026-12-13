@@ -2,7 +2,7 @@ import { getAppContext } from '@forge/api';
 import type { Context, Deviation, ProjectPolicy } from '../domain/types';
 import { accountId, uuid } from '../domain/validation';
 import { BackendFault } from './errors';
-import type { JiraGateway } from './jira';
+import type { IssueObservation, JiraGateway } from './jira';
 
 export interface Actor {
   readonly accountId: string;
@@ -40,6 +40,11 @@ export function trustedActor(
   };
 }
 
+// Match direct observations to the chosen project, even for callers bypassing discovery.
+function inProject(item: IssueObservation, projectId: string): IssueObservation {
+  return item.status === 'READABLE' && item.projectId !== projectId ? { status: 'UNKNOWN' } : item;
+}
+
 export async function observe(
   actor: Actor,
   record: Pick<Deviation, 'parentIssueId' | 'projectId' | 'sourceIssueId'>,
@@ -54,8 +59,12 @@ export async function observe(
     throw new BackendFault('PARENT_UNAVAILABLE');
   const permission = await jira.permissions({ issueId: parent.issueId });
   const source =
-    record.sourceIssueId === parent.issueId ? parent : await jira.readIssue(record.sourceIssueId);
-  const restoration = restorationId ? await jira.readIssue(restorationId) : null;
+    record.sourceIssueId === parent.issueId
+      ? parent
+      : inProject(await jira.readIssue(record.sourceIssueId), record.projectId);
+  const restoration = restorationId
+    ? inProject(await jira.readIssue(restorationId), record.projectId)
+    : null;
   return {
     actorAccountId: actor.accountId,
     nowUtc: now().toISOString(),

@@ -142,6 +142,9 @@ export function DemoSetup({
     [error, setError] = useState<Parameters<typeof Problems>[0] | null>(null);
   const flight = useRef(false);
   async function inspect() {
+    setPreview('');
+    setState(null);
+    setConsent(false);
     setBusy(true);
     setError(null);
     try {
@@ -163,6 +166,7 @@ export function DemoSetup({
     setError(null);
     try {
       for (let i = 0; i < 10; i++) {
+        setState(null);
         const r = await invoke('demo.step', {
           projectId: workspace.project.id,
           confirmation: DEMO_CONFIRMATION,
@@ -250,8 +254,8 @@ export function DemoSetup({
           </Text>
           {state.body.progress === 3 && (
             <Notice title="Synthetic ledger ready">
-              A real accepted 420-unit entry exists under cap 500. Open the record to preview a new
-              120-unit lot and inspect its 40-unit shortfall.
+              Setup recorded an initial 420 units under a cap of 500. Open the allowance to check
+              its current balance, evidence and status.
             </Notice>
           )}
         </>

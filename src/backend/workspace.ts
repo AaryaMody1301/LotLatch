@@ -196,6 +196,16 @@ export class Workbench {
         continue;
       const r = await this.service.repository.record(id);
       if (!r) continue;
+      // A close can commit between the two reads. Never combine versions or skip its evidence.
+      if (r.revision !== summary.revision) throw new BackendFault('VERSION_CONFLICT');
+      const closure = r.journal.find((e) => e.type === 'CLOSE');
+      if (
+        r.parentIssueId !== summary.parentIssueId ||
+        r.sourceIssueId !== summary.sourceIssueId ||
+        r.projectId !== summary.projectId ||
+        (closure?.restorationIssueId ?? null) !== summary.restorationIssueId
+      )
+        throw new BackendFault('INVALID_RECORD');
       try {
         const ctx = await observe(
           this.service.actor,

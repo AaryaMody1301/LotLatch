@@ -104,11 +104,17 @@ export function Product({
             const id = entryId(first);
             setSelected(id);
             const d = await invoke('workspace.detail', { deviationId: id });
-            if (d.ok) setDetail(d.value);
-            else setFailure(d);
+            if (d.ok) {
+              if (first.kind === 'VISIBLE' && !('record' in d.value)) setCatalog(null);
+              setDetail(d.value);
+            } else {
+              setCatalog(null);
+              setFailure(d);
+            }
           }
         }
       } catch {
+        setCatalog(null);
         setFailure({ reasons: ['PLATFORM_UNAVAILABLE'] });
       } finally {
         setBusy(false);
@@ -162,7 +168,7 @@ export function Product({
       setBusy(false);
     }
   }
-  async function refresh() {
+  async function refresh(includeCatalog = true) {
     if (!workspace) return;
     setCatalog(null);
     setDetail(null);
@@ -177,7 +183,7 @@ export function Product({
       return;
     }
     setWorkspace(w.value);
-    if (w.value.configured) {
+    if (includeCatalog && w.value.configured) {
       const r = await invoke('workspace.catalog', {
         projectId: w.value.project.id,
         ...(parent ? { parentIssueId: parent } : {}),
@@ -214,7 +220,7 @@ export function Product({
       acknowledged = true;
       setSelected(id);
       setPanel('detail');
-      await refresh();
+      await refresh(false);
       const d = await invoke('workspace.detail', { deviationId: id });
       if (d.ok) {
         setDetail(d.value);
@@ -229,7 +235,7 @@ export function Product({
     }
   }
   async function demoDone(id?: string) {
-    await refresh();
+    await refresh(!id);
     if (id) {
       setSelected(id);
       const d = await invoke('workspace.detail', { deviationId: id });

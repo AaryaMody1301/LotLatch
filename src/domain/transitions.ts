@@ -22,6 +22,7 @@ import {
 import {
   boundedText,
   bytes,
+  currentObservation,
   digest,
   envelope,
   fail,
@@ -199,8 +200,7 @@ export async function apply(
       r.issueId !== c.restorationIssueId ||
       !digest(r.descriptionDigest) ||
       r.canonicalizationVersion !== 1 ||
-      !utc(r.observedAtUtc) ||
-      (utc(r.observedAtUtc) ?? '') > now
+      !currentObservation(r.observedAtUtc, now)
     )
       return fail('RESTORATION_UNAVAILABLE');
   }

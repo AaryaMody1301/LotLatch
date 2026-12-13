@@ -341,7 +341,12 @@ test('expired approval is refused while an earlier accepted approval remains his
       operationId: id(9900),
       reviewedEnvelopeDigest: value(await review(f.record, f.ctx)),
     };
-  const expired = { ...f.ctx, nowUtc: f.record.envelope.expiresAtUtc };
+  assert.ok(f.ctx.source.status === 'READABLE');
+  const expired = {
+    ...f.ctx,
+    nowUtc: f.record.envelope.expiresAtUtc,
+    source: { ...f.ctx.source, observedAtUtc: f.record.envelope.expiresAtUtc },
+  };
   assert.deepEqual(await apply(f.record, c, expired), { ok: false, reasons: ['EXPIRED'] });
   const approved = value(await apply(f.record, c, f.ctx));
   assert.ok(approved.commit);
@@ -377,4 +382,22 @@ test('untrusted Jira instructions change evidence only and cannot approve, alloc
     assert.ok(!result.ok && result.reasons.includes(active ? 'SOURCE_CHANGED' : 'REVIEW_REQUIRED'));
     assert.deepEqual(record, original);
   }
+});
+
+test('A source observation expires at the Jira work deadline, including when an accepted command is retried', async () => {
+  const f = await fixture(),
+    c = allocation(813, 1);
+  const ctx = (ms: number) => ({
+    ...f.ctx,
+    nowUtc: new Date(Date.parse(f.ctx.nowUtc) + ms).toISOString(),
+  });
+  const record = next(await apply(f.record, c, ctx(11999)));
+  assert.equal(record.allocatedUnits, 1);
+  for (const command of [c, allocation(814, 1)]) {
+    assert.deepEqual(await apply(record, command, ctx(12000)), {
+      ok: false,
+      reasons: ['SOURCE_UNAVAILABLE'],
+    });
+  }
+  assert.equal(evaluate(record, allocation(815), ctx(12001)).quantity, null);
 });

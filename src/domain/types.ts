@@ -10,6 +10,7 @@ export const LIMITS = {
   deviations: 10,
   projects: 10,
   reviewers: 10,
+  observationMs: 12_000,
 } as const;
 export type Reason =
   | 'INVALID_INPUT'

@@ -96,6 +96,9 @@ export class Demo {
   async step(confirmation: string): Promise<ApiResult<DemoState>> {
     if (confirmation !== DEMO_CONFIRMATION) throw new BackendFault('INVALID_INPUT');
     await this.authorize();
+    let s = await this.state();
+    const wait = (s?.body.retryAtMs ?? 0) - this.service.now().getTime();
+    if (wait > 0) throw new BackendFault('RATE_LIMITED', wait);
     const policy = await this.repository.policy(this.projectId);
     if (!policy) {
       if (this.product) throw new BackendFault('CONFIGURATION_REQUIRED');
@@ -107,7 +110,6 @@ export class Demo {
       if (!configured.ok) return configured;
     } else if (!policy.reviewerAccountIds.includes(this.service.actor.accountId))
       throw new BackendFault('REVIEWER_REQUIRED');
-    let s = await this.state();
     if (!s) {
       if ((await this.repository.registry()).deviationCount >= 10)
         throw new BackendFault('DEVIATION_CAPACITY');
@@ -266,14 +268,20 @@ export class Demo {
     } catch {
       throw new BackendFault('OUTCOME_UNKNOWN');
     }
-    if ([400, 401, 403].includes(response.status)) {
+    if ([400, 401, 403, 429].includes(response.status)) {
+      const retry = response.status === 429 ? Math.max(1000, this.jira.retryAfter(response)) : 0;
       // Definite rejection created no issue. Clear transport intent, never accepted app history.
       const rejected = {
         ...intent,
         revision: intent.revision + 1,
-        body: { ...intent.body, pendingIssue: null },
+        body: {
+          ...intent.body,
+          pendingIssue: null,
+          ...(retry ? { retryAtMs: this.service.now().getTime() + retry } : {}),
+        },
       };
       await this.save(rejected, intent.revision);
+      if (retry) throw new BackendFault('RATE_LIMITED', retry);
       console.warn('DEMO_CREATE_REJECTED', response.status);
       throw new BackendFault(
         response.status === 400 ? 'CONFIGURATION_REQUIRED' : 'PERMISSION_DENIED',

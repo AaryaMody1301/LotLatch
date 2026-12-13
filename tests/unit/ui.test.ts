@@ -428,6 +428,40 @@ test('CONTROLLED product: a denied detail clears earlier rows; returning to the 
   assert.doesNotMatch(text(r), /PREVIOUSLY-READ-SCOPE/);
   assert.match(text(r), /No currently readable allowances/);
   r.unmount();
+  // A denied auto-selection on a multi-record issue must also discard earlier scope buttons.
+  const entry = catalog.entries[0];
+  assert.ok(entry?.kind === 'VISIBLE');
+  ui.setReader(async (name) => {
+    if (name === 'workspace.open') return { ok: true, value: workspace };
+    if (name === 'workspace.catalog')
+      return {
+        ok: true,
+        value: {
+          ...catalog,
+          entries: [
+            entry,
+            {
+              ...entry,
+              summary: { ...entry.summary, deviationId: '00000000-0000-4000-8000-000000000098' },
+            },
+          ],
+        },
+      };
+    if (name === 'workspace.detail') return { ok: false, reasons: ['SOURCE_UNAVAILABLE'] };
+    throw new Error('Unexpected test call');
+  });
+  await act(async () => {
+    mounted.root = create(
+      createElement(ui.Product, {
+        initialProject: d.record.projectId,
+        parent: d.record.parentIssueId,
+      }),
+    );
+  });
+  assert.ok(mounted.root);
+  assert.doesNotMatch(text(mounted.root), /PREVIOUSLY-READ-SCOPE/);
+  assert.match(text(mounted.root), /source/i);
+  mounted.root.unmount();
 });
 
 test('CONTROLLED native preview explains evidence drift even with enough units, and removes an old confirmation after a changed revision', async () => {
