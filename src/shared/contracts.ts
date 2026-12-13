@@ -5,11 +5,23 @@ import type {
   Deviation,
   Evaluation,
   Evidence,
+  Permission,
   ProjectPolicy,
+  Proposal,
   Reason,
   Summary,
   Transition,
 } from '../domain/types';
+import type { DemoState } from './demo';
+import type {
+  Catalog,
+  Detail,
+  IssueRef,
+  ProjectRef,
+  ProtectiveDetail,
+  SourceObservation,
+  Workspace,
+} from './workspace';
 
 export type BackendCode =
   | Reason
@@ -64,42 +76,38 @@ export interface FoundationStatus {
 export type Definitions = {
   'workspace.projects': (
     request: Record<string, never>,
-  ) => Promise<ApiResult<readonly import('./workspace').ProjectRef[]>>;
-  'workspace.open': (request: {
-    readonly project: string;
-  }) => Promise<ApiResult<import('./workspace').Workspace>>;
+  ) => Promise<ApiResult<readonly ProjectRef[]>>;
+  'workspace.open': (request: { readonly project: string }) => Promise<ApiResult<Workspace>>;
   'workspace.catalog': (request: {
     readonly projectId: string;
     readonly parentIssueId?: string;
-  }) => Promise<ApiResult<import('./workspace').Catalog>>;
-  'workspace.detail': (
-    request: IdRequest,
-  ) => Promise<ApiResult<import('./workspace').Detail | import('./workspace').ProtectiveDetail>>;
+  }) => Promise<ApiResult<Catalog>>;
+  'workspace.detail': (request: IdRequest) => Promise<ApiResult<Detail | ProtectiveDetail>>;
   'workspace.source': (request: {
     readonly reference: string;
     readonly projectId: string;
-  }) => Promise<ApiResult<import('./workspace').SourceObservation>>;
+  }) => Promise<ApiResult<SourceObservation>>;
   'workspace.parent': (request: {
     readonly reference: string;
     readonly projectId: string;
   }) => Promise<
     ApiResult<{
-      readonly issue: import('./workspace').IssueRef;
-      readonly edit: import('../domain/types').Permission;
+      readonly issue: IssueRef;
+      readonly edit: Permission;
     }>
   >;
   'demo.preview': (request: { readonly projectId: string }) => Promise<
     ApiResult<{
-      readonly project: import('./workspace').ProjectRef;
+      readonly project: ProjectRef;
       readonly plan: string;
       readonly confirmation: string;
-      readonly state: import('./demo').DemoState | null;
+      readonly state: DemoState | null;
     }>
   >;
   'demo.step': (request: {
     readonly projectId: string;
     readonly confirmation: string;
-  }) => Promise<ApiResult<import('./demo').DemoState>>;
+  }) => Promise<ApiResult<DemoState>>;
   'phase03.ackLoss': (request: Record<string, never>) => Promise<ApiResult<Mutation>>;
   'phase03.negative': (
     request: Record<string, never>,
@@ -111,12 +119,10 @@ export type Definitions = {
       readonly project: { id: string; key: string };
       readonly plan: string;
       readonly confirmation: string;
-      readonly state: import('./demo').DemoState | null;
+      readonly state: DemoState | null;
     }>
   >;
-  'phase03.seed': (request: {
-    readonly confirmation: string;
-  }) => Promise<ApiResult<import('./demo').DemoState>>;
+  'phase03.seed': (request: { readonly confirmation: string }) => Promise<ApiResult<DemoState>>;
   'phase03.change': (request: {
     readonly role: 'source' | 'otherSource';
     readonly mode: 'CHANGED' | 'UNAVAILABLE';
@@ -160,7 +166,7 @@ export type Definitions = {
     request: IdRequest,
   ) => Promise<ApiResult<{ readonly reviewedEnvelopeDigest: string; readonly source: Evidence }>>;
   'deviation.preview': (
-    request: IdRequest & { readonly proposal: import('../domain/types').Proposal },
+    request: IdRequest & { readonly proposal: Proposal },
   ) => Promise<ApiResult<AllocationPreview>>;
   'deviation.approve': (request: OperationRequest<'APPROVE'>) => Promise<ApiResult<Mutation>>;
   'deviation.allocate': (request: OperationRequest<'ALLOCATE'>) => Promise<ApiResult<Mutation>>;

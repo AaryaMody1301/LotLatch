@@ -11,6 +11,7 @@ export interface DemoState {
     readonly startsAtUtc: string;
     readonly expiresAtUtc: string;
     readonly issues: Partial<Record<DemoRole, { readonly id: string; readonly key: string }>>;
+    readonly retryAtMs?: number;
     readonly pendingIssue: DemoRole | null;
     readonly commands: readonly {
       readonly deviationId: string;

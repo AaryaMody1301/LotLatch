@@ -10,6 +10,7 @@ import {
 import {
   accountId,
   bytes,
+  currentObservation,
   digest,
   integer,
   issueId,
@@ -41,8 +42,7 @@ export function authorization(
       ctx.source.issueId !== record.sourceIssueId ||
       !digest(ctx.source.descriptionDigest) ||
       ctx.source.canonicalizationVersion !== 1 ||
-      !utc(ctx.source.observedAtUtc) ||
-      (utc(ctx.source.observedAtUtc) ?? '') > (utc(ctx.nowUtc) ?? '')
+      !currentObservation(ctx.source.observedAtUtc, ctx.nowUtc)
     )
       return ['SOURCE_UNAVAILABLE'];
   } else if (!terminal || !['UNKNOWN', 'DENIED'].includes(ctx.source.status))

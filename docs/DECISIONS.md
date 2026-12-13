@@ -149,3 +149,13 @@ Official rules and platform evidence control factual requirements. PRODUCT_REQUI
 | D91 | Bind a fresh CLOSE to the restoration digest actually reviewed. | A new or missing digest on recheck requires another review. Keep the original semantic payload for legacy exact UUID replay after authorization. The persisted entity schema stays unchanged. |
 | D92 | Show the stopped predecessor as fixed on the linked path. Require fresh limits, rationale and review. | No allowance transfers. The live check stopped at the empty form to conserve lifetime slots. |
 | D93 | Omit Rovo for this build and claim no agent bonus. | Site administration showed Jira Free and enabled feature policy. Remaining Rovo credits, agent execution authority and a lasting entitlement could not be established. The core ran without an agent. |
+
+## Phase 06 · 13 December 2026
+
+| ID | Decision | Reason and evidence |
+|---|---|---|
+| D94 | Bind each direct observation to its project and reject age outside [0, 12 s). | Match the existing adapter deadline, including late bodies and replay. Jira reads and Forge commits remain separate. |
+| D95 | Reject interleaved catalog versions and clear stale UI after denied or downgraded access. | A newly closed record can introduce restoration evidence missing from an older projection. |
+| D96 | Persist the earliest retry after definite demo throttling. Reconcile unknown outcomes. | Respect Retry-After across user actions without automatically repeating non-idempotent writes. |
+| D97 | Refresh selected detail after mutation and budget full record reads for the catalog. | The former worst-case 250-list forecast exceeded the read allowance. [Updated budget](COST_BUDGET.md#phase-06-measurements). |
+| D98 | Keep the locked SDK pending compatible transitive fixes. | No product input path to affected glob or CSS selectors identified. Recheck before distribution. [Risk register](evidence/PHASE_06.md#ranked-residual-risks). |

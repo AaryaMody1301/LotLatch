@@ -126,3 +126,59 @@ test('CONTROLLED preview ties the current digest and arithmetic to one authorize
   });
   assert.deepEqual(await f.repository.record(f.record.deviationId), f.record);
 });
+
+test('Scoped observations: a moved source cannot authorize reads or writes and a moved restoration cannot close', async () => {
+  const f = await backendFixture(),
+    key = f.record.deviationId;
+  const read = f.jira.readIssue.bind(f.jira);
+  f.jira.readIssue = async (id) => {
+    const result = await read(id);
+    return id === '20000' && result.status === 'READABLE'
+      ? { ...result, projectId: '200' }
+      : result;
+  };
+  // Use the same gateway for the workbench and service.
+  const s = new Service(f.actor, f.jira, f.repository, f.now);
+  const original = await safe(() => s.view(key));
+  assert.deepEqual(original, { ok: false, reasons: ['SOURCE_UNAVAILABLE'] });
+  const list = await s.list('100');
+  assert.ok(list.ok && list.value.visible.length === 0);
+  const current = await workbench(f).detail(key);
+  assert.ok(current.ok && 'sourceStatus' in current.value && !('record' in current.value));
+  assert.deepEqual(
+    await s.mutate(key, {
+      operationId: id(820),
+      type: 'ALLOCATE',
+      partId: 'PART-1',
+      siteId: 'PLANT-1',
+      quantity: 1,
+      lot: 'SYN',
+    }),
+    { ok: false, reasons: ['SOURCE_UNAVAILABLE'] },
+  );
+  assert.deepEqual(
+    await s.mutate(key, {
+      operationId: id(821),
+      type: 'CLOSE',
+      assertion: 'Test',
+      restorationIssueId: '20000',
+      reviewedRestorationDigest: 'a'.repeat(64),
+    }),
+    { ok: false, reasons: ['RESTORATION_UNAVAILABLE'] },
+  );
+  assert.equal(f.requests.length, 0);
+});
+
+test('Catalog refuses to combine a stale summary with a later record or a different evidence identity', async () => {
+  const f = await backendFixture(),
+    w = workbench(f);
+  const first = await f.repository.summary(f.record.deviationId);
+  assert.ok(first);
+  f.repository.summary = async () => ({ ...first, revision: first.revision - 1 });
+  assert.deepEqual(await safe(() => w.catalog('100')), {
+    ok: false,
+    reasons: ['VERSION_CONFLICT'],
+  });
+  f.repository.summary = async () => ({ ...first, sourceIssueId: '777' });
+  assert.deepEqual(await safe(() => w.catalog('100')), { ok: false, reasons: ['INVALID_RECORD'] });
+});

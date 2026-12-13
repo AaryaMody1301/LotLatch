@@ -1,6 +1,6 @@
 import api, { type APIResponse, type RequestProductMethod, route } from '@forge/api';
 import { fingerprintDescription } from '../domain/canonicalize';
-import type { Evidence, Permission } from '../domain/types';
+import { type Evidence, LIMITS, type Permission } from '../domain/types';
 import { issueId, object } from '../domain/validation';
 import { BackendFault } from './errors';
 
@@ -48,11 +48,18 @@ export class Jira implements JiraGateway {
       new Promise((resolve) => setTimeout(resolve, ms)),
     random: () => number = Math.random,
   ) {
-    this.deadline = now() + 12_000;
+    this.deadline = now() + LIMITS.observationMs;
     this.request = request;
     this.now = now;
     this.sleep = sleep;
     this.random = random;
+  }
+
+  retryAfter(response: APIResponse): number {
+    const h = response.headers.get('Retry-After')?.trim();
+    if (!h) return 0;
+    const ms = /^\d+(\.\d+)?$/.test(h) ? Number(h) * 1000 : Date.parse(h) - this.now();
+    return Number.isNaN(ms) ? 0 : Math.min(Number.MAX_SAFE_INTEGER / 2, Math.max(0, Math.ceil(ms)));
   }
 
   async get(path: Parameters<RequestProductMethod>[0]): Promise<APIResponse> {
@@ -70,17 +77,10 @@ export class Jira implements JiraGateway {
         await this.pause(200 * 2 ** attempt);
         continue;
       }
+      if (this.now() >= this.deadline) throw new BackendFault('PLATFORM_UNAVAILABLE');
       if (response.status !== 429 && response.status < 500) return response;
-      const header = response.headers.get('Retry-After');
-      const minimum =
-        header === null
-          ? 0
-          : /^\d+(\.\d+)?$/.test(header)
-            ? Number(header) * 1000
-            : Math.max(0, Date.parse(header) - this.now());
-      const wait =
-        Math.max(Number.isFinite(minimum) ? minimum : 0, 250 * 2 ** attempt) +
-        Math.floor(this.random() * 100);
+      const minimum = this.retryAfter(response);
+      const wait = Math.max(minimum, 250 * 2 ** attempt) + Math.floor(this.random() * 100);
       if (attempt === 2 || wait > 2000 || this.now() + wait + 250 >= this.deadline)
         throw new BackendFault(
           response.status === 429 ? 'RATE_LIMITED' : 'PLATFORM_UNAVAILABLE',
@@ -102,6 +102,7 @@ export class Jira implements JiraGateway {
     try {
       const text = await response.text();
       if (Buffer.byteLength(text, 'utf8') > 131_072) throw new Error('BODY_LIMIT');
+      if (this.now() >= this.deadline) throw new BackendFault('PLATFORM_UNAVAILABLE');
       return JSON.parse(text);
     } catch {
       throw new BackendFault('PLATFORM_UNAVAILABLE');

@@ -280,3 +280,30 @@ test('MOCKED CES type restrictions: absent approval/predecessor and optional bla
   assert.equal(stored.journal.length, 1);
   assert.equal(stored.allocatedUnits, 0);
 });
+
+test('MOCKED SDK: two first-time policy requests race for slot ten without an orphan policy', async () => {
+  const f = await backendFixture();
+  const s = new Service(
+    f.actor,
+    { ...f.jira, project: async (projectId) => ({ id: projectId, key: 'SYN' }) },
+    f.repository,
+    f.now,
+  );
+  const configure = (projectId: string) =>
+    s.configure({ projectId, expectedRevision: null, reviewerAccountIds: ['reviewer'] });
+  for (let n = 101; n <= 108; n++) assert.ok((await configure(String(n))).ok);
+  assert.equal((await f.repository.registry()).projectPolicyCount, 9);
+  const projects = ['109', '110'];
+  const results = await Promise.all(projects.map(configure));
+  assert.equal(results.filter((r) => r.ok).length, 1);
+  assert.deepEqual(
+    results.find((r) => !r.ok),
+    { ok: false, reasons: ['PROJECT_CAPACITY'] },
+  );
+  const registry = await f.repository.registry();
+  assert.equal(registry.projectPolicyCount, 10);
+  for (const project of projects) {
+    const policy = await f.repository.policy(project);
+    assert.equal(Boolean(policy), registry.projectIds.includes(project));
+  }
+});

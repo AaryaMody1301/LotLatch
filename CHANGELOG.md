@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 06 — 13 December 2026 · PASS
+
+- Bound source and restoration reads to project and time, rejected mixed catalog revisions and cleared stale views after access changes.
+- Persisted the demo creation retry time after throttling. Removed a redundant catalog read and revised the full-list cost forecast.
+- Passed 76 local checks and CI. Verified competing 60-unit allocations, exact replay, 420 → 480, duplicate refusal and source drift on Jira Free. Restored regular development 2.5.0. [Review, audit gaps and risks](docs/evidence/PHASE_06.md).
+
 ## Phase 05 — 12 December 2026 · PASS
 
 - Display approved and observed source fingerprints, decision time, reason codes and quantity arithmetic. Reauthorize historical receipts and clear stale evidence on failure.

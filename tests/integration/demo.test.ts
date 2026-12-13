@@ -13,6 +13,8 @@ for (const product of [false, true]) {
     process.env.PHASE03_ENABLED = 'true';
     process.env.PHASE03_OPERATOR_ACCOUNT_ID = 'reviewer';
     process.env.PHASE03_PROJECT_ID = '100';
+    let throttled = true;
+    let clock = f.now().getTime();
     let posts = 0,
       loseAck = true;
     const issues = new Map<
@@ -45,6 +47,10 @@ for (const product of [false, true]) {
         if (p.includes('/createmeta/100/issuetypes'))
           return reply(200, { issueTypes: [{ id: '10003', name: 'Task', subtask: false }] });
         if (p === '/rest/api/3/issue' && init?.method === 'POST') {
+          if (throttled) {
+            throttled = false;
+            return new Response('', { status: 429, headers: { 'Retry-After': '30' } });
+          }
           posts++;
           const data = JSON.parse(String(init.body));
           const id = String(30000 + posts),
@@ -74,26 +80,44 @@ for (const product of [false, true]) {
           });
         return reply(404, {});
       },
-      () => f.now().getTime(),
+      () => clock,
       async () => {},
       () => 0,
     );
-    const service = new Service(f.actor, jira, f.repository, f.now),
+    const service = new Service(f.actor, jira, f.repository, () => new Date(clock)),
       demo = new Demo(service, jira, f.repository, product ? '100' : undefined);
     assert.ok((await demo.step(DEMO_CONFIRMATION)).ok);
-    assert.deepEqual(await safe(() => demo.step(DEMO_CONFIRMATION)), {
+    for (let i = 0; i < 2; i++) {
+      assert.deepEqual(await safe(() => demo.step(DEMO_CONFIRMATION)), {
+        ok: false,
+        reasons: ['RATE_LIMITED'],
+        retryAfterMs: 30000,
+      });
+      assert.equal(posts, 0);
+    }
+    clock += 30000;
+    // Each resolver gets a new Jira work budget, while retry state is durable.
+    const resumedJira = new Jira(jira.request, () => clock);
+    const resumedService = new Service(f.actor, resumedJira, f.repository, () => new Date(clock));
+    const afterWait = new Demo(
+      resumedService,
+      resumedJira,
+      f.repository,
+      product ? '100' : undefined,
+    );
+    assert.deepEqual(await safe(() => afterWait.step(DEMO_CONFIRMATION)), {
       ok: false,
       reasons: ['OUTCOME_UNKNOWN'],
     });
     assert.equal(posts, 1);
-    assert.equal((await demo.state())?.body.pendingIssue, 'parent');
-    const recovered = await demo.step(DEMO_CONFIRMATION);
+    assert.equal((await afterWait.state())?.body.pendingIssue, 'parent');
+    const recovered = await afterWait.step(DEMO_CONFIRMATION);
     assert.ok(recovered.ok);
     assert.equal(recovered.value.body.issues.parent?.id, '30001');
     assert.equal(posts, 1);
     let last: Awaited<ReturnType<Demo['step']>> = recovered;
     for (let i = 0; i < 11 && last.ok && last.value.body.progress < (product ? 3 : 7); i++)
-      last = await demo.step(DEMO_CONFIRMATION);
+      last = await afterWait.step(DEMO_CONFIRMATION);
     assert.ok(last.ok && last.value.body.progress === (product ? 3 : 7));
     assert.equal(posts, 4);
     assert.equal((await f.repository.registry()).deviationCount, product ? 2 : 4);
@@ -103,13 +127,13 @@ for (const product of [false, true]) {
     assert.equal(record?.allocatedUnits, 420);
     assert.equal(record?.journal.filter((e) => e.type === 'ALLOCATE').length, 1);
     // Simulate losing progress acknowledgement after an accepted APPROVE. Resume must replay its original digest.
-    const s = await demo.state();
+    const s = await afterWait.state();
     assert.ok(s);
-    await demo.save(
+    await afterWait.save(
       { ...s, revision: s.revision + 1, body: { ...s.body, progress: 1 } },
       s.revision,
     );
-    const resumed = await demo.step(DEMO_CONFIRMATION);
+    const resumed = await afterWait.step(DEMO_CONFIRMATION);
     assert.ok(resumed.ok);
     assert.equal(resumed.value.body.progress, 2);
     assert.equal((await f.repository.record(first.deviationId))?.allocatedUnits, 420);

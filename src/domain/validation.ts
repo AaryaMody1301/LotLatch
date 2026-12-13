@@ -53,6 +53,11 @@ export function normalizeLot(v: unknown, length = 40): DomainResult<string> {
     ? success(value)
     : fail('INVALID_INPUT');
 }
+// Match the Jira adapter's bounded read window. Do not extend it across attempts.
+export function currentObservation(observed: string, now: string): boolean {
+  const age = Date.parse(utc(now) ?? '') - Date.parse(utc(observed) ?? '');
+  return age >= 0 && age < LIMITS.observationMs;
+}
 export function utc(v: unknown): string | undefined {
   if (typeof v !== 'string') return undefined;
   const m =

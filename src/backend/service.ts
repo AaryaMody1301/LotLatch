@@ -97,10 +97,19 @@ export class Service {
       if (parent.status !== 'READABLE' || parent.projectId !== projectId) continue;
       const source =
         s.sourceIssueId === parent.issueId ? parent : await this.jira.readIssue(s.sourceIssueId);
-      if (source.status !== 'READABLE' || source.evidence.status !== 'READABLE') continue;
+      if (
+        source.status !== 'READABLE' ||
+        source.projectId !== projectId ||
+        source.evidence.status !== 'READABLE'
+      )
+        continue;
       if (s.restorationIssueId) {
         const restoration = await this.jira.readIssue(s.restorationIssueId);
-        if (restoration.status !== 'READABLE' || restoration.evidence.status !== 'READABLE')
+        if (
+          restoration.status !== 'READABLE' ||
+          restoration.projectId !== projectId ||
+          restoration.evidence.status !== 'READABLE'
+        )
           continue;
       }
       const { sourceIssueId: _source, restorationIssueId: _restoration, ...summary } = s;
