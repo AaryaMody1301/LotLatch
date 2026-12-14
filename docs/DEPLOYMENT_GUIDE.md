@@ -11,6 +11,8 @@
 | Production version | **2.0.0** · deployment created 05:52:49.573 UTC, version recorded 05:53:05.273 UTC |
 | Runtime | Node.js 24, arm64, 256 MiB, native Jira project page and issue context, one resolver |
 | Storage | Eight declared Custom Entity types, all 16 indexes ACTIVE. Separate installation data. |
+| Distribution | **Sharing with anyone**, Jira only. [Install LotLatch and follow the judge walkthrough](JUDGE_INSTALLATION_GUIDE.md). |
+| Verified installation | Jira on `one-atlas-hasr.atlassian.net` · `35b5f9e6-5e7a-4c6e-a36f-026dd66225cb` · 2 (Latest) · Up-to-date |
 | Access | `storage:app`, `read:jira-work` and `write:jira-work`. No license, remote, egress or Rovo dependency. |
 
 Use the [judge guide](JUDGE_INSTALLATION_GUIDE.md) for installation and the [Phase 07 report](evidence/PHASE_07.md) for distribution and site-specific proof. The original empty production major 1 contained no app modules. Neither development installation needs an upgrade to use a separate production installation.
@@ -47,6 +49,8 @@ Filter deployment history by `environmentKey` in the returned data. CLI 16 rejec
 ## Distribution and operations
 
 Open [Distribution](https://developer.atlassian.com/console/myapps/400d2e6b-d33d-46a2-8864-6c7850abfd2a/manage/distribution). Choose **Edit → Sharing with anyone** for external evaluators. Review vendor, public support and privacy details, save and select **Jira** alone. Use the generated install link on a second site. An eligible site administrator must consent. Confirm the new production row with `install list` and exercise the UI from a fresh project. Organization-only access cannot establish external eligibility. Keep licensing off and do not list on Marketplace.
+
+The public vendor label is **LotLatch (independent project)**. Keep [support](https://github.com/AaryaMody1301/LotLatch/issues) and the [published privacy notice](https://github.com/AaryaMody1301/LotLatch/blob/c13bad5032409f3bbf109e7ee4a2372972461b5d/PRIVACY.md) reachable. The console declaration covers stored personal data, including account IDs. Use the existing link in the guide. The production test site expires **14 March 2027**. Its closed LJT record is evidence only. Judges install into their own Jira sites with separate storage.
 
 Keep the link unchanged through judging. Do not regenerate it, switch sharing off, remove the app or change the production version casually. Check the [billing watch](COST_BUDGET.md) before January and before judging. Retain the release through 15 February 2027 with the February announcement as a buffer. Check the current event rules before any post-deadline changes.
 
