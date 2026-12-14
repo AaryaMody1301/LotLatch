@@ -50,24 +50,24 @@ The entry needs a working Forge app integrated with an eligible Atlassian capabi
 
 ### Compliance matrix
 
-“Verified” below refers to the observed published rule, not the entrant's compliance or completion. Every execution item remains pending.
+“Verified” below refers to the observed published rule, not the entrant's compliance or completion. Dated execution evidence below covers the installed release. Entry and media checks remain separate.
 
 | Rule | Official source | Requirement | Mandatory or optional | Proposed compliance method | Verification status |
 |---|---|---|---|---|---|
 | Eligibility | [Rules §3](https://codegeist2026.devpost.com/rules) | Eligible adult; permitted residence; no listed conflict/exclusion | Mandatory | Sole entrant checks actual age/residence, employer and affiliations | Rule verified; personal declarations/account uninspected |
 | Entry fee | [Rules opening](https://codegeist2026.devpost.com/rules) | No purchase/payment necessary | No fee required | Free Devpost entry; separate usage budget | Rule verified; registration pending |
 | Submission timing | [Rules §1](https://codegeist2026.devpost.com/rules), [dates](https://codegeist2026.devpost.com/details/dates) | Complete by 23 December 2026, 01:30 IST | Mandatory | Target 20 December, 18:00 IST; retain actual confirmation | Deadline verified; submission pending |
-| Forge platform | [Rules §4](https://codegeist2026.devpost.com/rules) | Working Forge application | Mandatory | Actual supported manifest, deployment and installed modules | Planned; no deployment proof |
-| Atlassian integration | [Requirements](https://codegeist2026.devpost.com/) | Integrate an eligible product/capability | Mandatory | Jira issueContext/projectPage, user-scoped APIs and Forge storage | Planned; live API proof pending |
-| New/rebuilt code | [Rules §4](https://codegeist2026.devpost.com/rules) | Eligible new work or Forge update/rebuild after opening | Mandatory | Dated source history; identify reused foundations | Rule verified; implementation pending |
+| Forge platform | [Rules §4](https://codegeist2026.devpost.com/rules) | Working Forge application | Mandatory | Actual supported manifest, deployment and installed modules | [Production 2.0.0](DEPLOYMENT_GUIDE.md) |
+| Atlassian integration | [Requirements](https://codegeist2026.devpost.com/) | Integrate an eligible product/capability | Mandatory | Jira issueContext/projectPage, user-scoped APIs and Forge storage | [Both native Jira modules verified](evidence/PHASE_07.md) |
+| New/rebuilt code | [Rules §4](https://codegeist2026.devpost.com/rules) | Eligible new work or Forge update/rebuild after opening | Mandatory | Dated source history; identify reused foundations | Dated implementation history available for final review |
 | Ownership/IP | [Rules §§4,7](https://codegeist2026.devpost.com/rules) | Rights to original/reused assets; licenses; organizer permissions | Mandatory | Provenance/license inventory, synthetic data, human review | Policy planned; final rights review pending |
 | AI/source disclosure | [Rules §4](https://codegeist2026.devpost.com/rules) | No express AI ban/public-source mandate found; rights still apply; obey actual form | Rights mandatory; form-specific fields uninspected | Truthful assistance note, inspect every final field, clean source access as required | Public rules reviewed; authenticated form pending |
 | Demonstration video | [Submission requirements](https://codegeist2026.devpost.com/), [rules §4](https://codegeist2026.devpost.com/rules) | Public YouTube demonstration; under-five-minute guidance | Video/public access mandatory; use 4:15 target | Record actual installed release; verify clean-viewer playback | Script only; no upload |
 | English | [Rules §4](https://codegeist2026.devpost.com/rules) | English materials or supplied translation | Mandatory | English UI guide, text, narration/captions | Planned |
-| Sharing link | [Rules §4](https://codegeist2026.devpost.com/rules), [Forge sharing](https://developer.atlassian.com/platform/forge/distribute-your-apps/) | Working independent installation access | Mandatory | Production Sharing; no Marketplace/licensing conflict | No live link yet |
-| Setup instructions | [Submission requirements](https://codegeist2026.devpost.com/) | All configuration/integration steps supplied | Mandatory | Complete `JUDGE_INSTALLATION_GUIDE.md` from fresh-site test | Future template; untested |
-| Functional truth | [Rules §4](https://codegeist2026.devpost.com/rules) | App functions as described/demonstrated | Mandatory | Claim-to-test evidence; exclude unbuilt optional features | All implementation/test gates pending |
-| Judging availability | [Rules §§1,4](https://codegeist2026.devpost.com/rules), [dates](https://codegeist2026.devpost.com/details/dates) | Working project accessible for judging | Mandatory access; 15 February retention is our buffer | Maintain tested release/link through expected announcement | Operating plan only |
+| Sharing link | [Rules §4](https://codegeist2026.devpost.com/rules), [Forge sharing](https://developer.atlassian.com/platform/forge/distribute-your-apps/) | Working independent installation access | Mandatory | Production Sharing; no Marketplace/licensing conflict | [Jira installer used on a second site](JUDGE_INSTALLATION_GUIDE.md) |
+| Setup instructions | [Submission requirements](https://codegeist2026.devpost.com/) | All configuration/integration steps supplied | Mandatory | Complete `JUDGE_INSTALLATION_GUIDE.md` from fresh-site test | Verified in a new Kanban project |
+| Functional truth | [Rules §4](https://codegeist2026.devpost.com/rules) | App functions as described/demonstrated | Mandatory | Claim-to-test evidence; exclude unbuilt optional features | [Real synthetic workflow](evidence/PHASE_07.md), single administrator |
+| Judging availability | [Rules §§1,4](https://codegeist2026.devpost.com/rules), [dates](https://codegeist2026.devpost.com/details/dates) | Working project accessible for judging | Mandatory access; 15 February retention is our buffer | Maintain tested release/link through expected announcement | Sharing active on 14 December. Recheck before January and judging. |
 | Five judging criteria | [Official criteria](https://codegeist2026.devpost.com/) | Five dimensions, 20% each | Evaluation basis | Evidence map in `JUDGING_EVIDENCE.md` | Criteria verified; product evidence pending |
 | Main category | [Requirements](https://codegeist2026.devpost.com/) | Select fitting category | Mandatory | Apps for Specialized Industries/manufacturing | Proposed; form selection pending |
 | Best Agents bonus | [Bonus update](https://codegeist2026.devpost.com/updates/47933-24-bonus-prizes-is-your-app-eligible) | Eligible agent/module and supporting evidence | Optional | Omitted in Phase 05 | No eligibility evidence or claim |
@@ -117,7 +117,7 @@ Entry is free. Operating the app at ₹0 is conditional on actual usage staying 
 
 Reopen the rules, schedule, organizer updates and actual form before submitting. Official rules govern conflicts and may change. Preserve the submitted commit/version and avoid substantive post-deadline changes without an applicable organizer permission. [Rules §§5,11](https://codegeist2026.devpost.com/rules)
 
-Still unverified: registration; exact final form fields; entrant conflict declarations; account ownership; secure Forge authentication; billing-console behavior; actual app scopes; installed runtime/modules; production sharing link; video URL; test results; final submission confirmation. Every one belongs to a future execution gate, not a research completion claim.
+Open checks include registration, the exact submission form, eligibility and rights declarations, public video, service continuity and final submission confirmation. See the [January billing warning](COST_BUDGET.md#phase-07-continuity-check).
 
 ## Source register
 
@@ -127,4 +127,4 @@ All URLs above were observed on **2 December 2026**. The event/rules were reopen
 
 On 14 December 2026, retrieved the [official rules](https://codegeist2026.devpost.com/rules) and [schedule](https://codegeist2026.devpost.com/details/dates) over HTTPS. The rules still give 22 December 2026 noon Pacific for submission and 5 January 2027 at 13:00 through 3 February at 17:00 Pacific for judging. In India, submission closes **23 December at 01:30 IST** and judging runs **6 January at 02:30 through 4 February at 06:30 IST**. Preserve access through the expected 15 February announcement. These dates supersede no prior deadline.
 
-The [Phase 07 evidence](evidence/PHASE_07.md) supersedes the original planning matrix for deployment and access. A production release alone cannot establish independent judge access. No submission, Marketplace listing or bonus claim was made.
+The [Phase 07 evidence](evidence/PHASE_07.md) supersedes the original planning matrix for deployment and access. On 14 December the generated link installed the production app into a separate Jira site with empty storage. The same administrator used both sites. There was no developer setup in the judge workflow. No submission, Marketplace listing or bonus claim was made.

@@ -1,10 +1,11 @@
 # Changelog
 
-## Phase 07 — 14 December 2026 · BLOCKED
+## Phase 07 — 14 December 2026 · PASS
 
 - Deployed the reviewed Phase 06 merge as **2.0.0** in production. All 16 storage indexes are active. No application code, dependency, scope or schema change from the tested source.
 - Replaced obsolete setup and release templates, prepared a privacy notice and verified the January billing warning and judging dates.
-- External sharing and the independent Jira installation remain open. See [Phase 07 evidence](docs/evidence/PHASE_07.md).
+- Enabled external sharing with an approved support route and [privacy notice](PRIVACY.md). Published the [Jira installer and judge walkthrough](docs/JUDGE_INSTALLATION_GUIDE.md).
+- Installed through the generated link on a second site. Verified both Jira views, safe retry after a real timeout, duplicate refusal, source drift, suspension and closure with the 480/500 history retained. [Phase 07 evidence](docs/evidence/PHASE_07.md).
 
 ## Phase 06 — 13 December 2026 · PASS
 

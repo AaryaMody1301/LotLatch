@@ -2,7 +2,7 @@
 
 ## Target and feasibility gate
 
-**14 December 2026 IST · Phases 00–06 PASS.** [Phase 07](evidence/PHASE_07.md) reached production 2.0.0 before the 18 December target. External sharing and the second-site test are still pending. Keep January billing continuity under review.
+**14 December 2026 IST · Phases 00–07 PASS.** [Phase 07](evidence/PHASE_07.md) verified production 2.0.0, external sharing and the full second-site workflow before the 18 December target. Keep January billing continuity under review.
 
 **Replan, 8 December IST:** Phase 01 actually started today on the merged Phase 00 base. Remaining dates below are revised forecasts, not completed work. The same internal deadline leaves about twelve calendar days; roughly 42–65 focused hours remain after the foundation. Optional Rovo/polish are first cuts. Subsequent phases still require their own prompts and all exit gates.
 
@@ -21,7 +21,7 @@ Competition source: [Codegeist 2026 official rules](https://codegeist2026.devpos
 | 04 Product UX | Actual start11 Dec; target11–13 Dec | 7–11 h | Issue context and project page, onboarding/forms, readable evidence/reason states and accessibility |
 | 05 Differentiator | 16 Dec; optional scope cut first | 4–7 h | Convincing drift/limit/restoration story; optional Rovo only if already accessible and reliable |
 | 06 Quality | 17–18 Dec | 6–9 h | Focused code/security/live acceptance review, fixes, documented cost and platform limits |
-| 07 Judge readiness | 19 Dec | 3–5 h | Production sharing, second-installation proof, independent setup instructions and rollback |
+| 07 Judge readiness | 18 Dec (passed 14 Dec) | 3–5 h | Production sharing, second-installation proof, independent setup instructions and rollback |
 | 08 Assets | 19–20 Dec | 4–6 h | 4–4.5 minute working demo, screenshots, Devpost drafts and final checklist |
 | 09 Final audit | 20 Dec, by 18:00 | 2–3 h | Final reviewed artifacts, authorized submission, actual confirmation and availability plan |
 

@@ -1,6 +1,6 @@
 # LotLatch verification plan
 
-**Execution update, 9 December 2026:** Phase 02 pure tests and non-live CI passed; see [evidence](evidence/PHASE_02.md). Product deployed/security/judge gates below remain pending unless separately evidenced. Original plan prepared 2 December; each executed result needs its exact commit, command and evidence.
+**14 December 2026** · [Production installation and workflow](evidence/PHASE_07.md) passed on a new site. See the dated sections below for the exact scope of local, development and production checks. The original plan was prepared on 2 December.
 
 ## 1. Test strategy and evidence levels
 
@@ -161,7 +161,7 @@ For each gate record:
 
 `Test ID | UTC/IST time | commit | environment/site plan | actor role | actual command/action | observed result | artifact | pending limitation`
 
-All release decisions are currently **PENDING**. Block release for quota oversubscription, replay double allocation, unauthorized data access/mutation, false evidence freshness, broken independent installation, unbounded paid usage or misrepresented submission behavior. Minor cosmetic issues can remain with explicit documentation. If deployed concurrency cannot be proven, switch to the documented **Restoration Receipt** fallback and remove allocation-enforcement claims; do not mark the failed gate as passed.
+See [phase status](PHASE_STATUS.md) and the dated results below for each release decision. Block release for quota oversubscription, replay double allocation, unauthorized data access/mutation, false evidence freshness, broken independent installation, unbounded paid usage or misrepresented submission behavior. Minor cosmetic issues can remain with explicit documentation. If deployed concurrency cannot be proven, switch to the documented **Restoration Receipt** fallback and remove allocation-enforcement claims; do not mark the failed gate as passed.
 
 Final submission target: **20 December 2026, 18:00 IST**. Official deadline: **23 December, 01:30 IST**. Retain release availability through at least **15 February 2027** as the operating target. Verify current official dates again before submission: [Codegeist rules](https://codegeist2026.devpost.com/rules).
 
@@ -225,3 +225,15 @@ Measured previews fit the 3 s goal. Successful write journeys exceeded it. No fr
 The [14 December release report](evidence/PHASE_07.md) identifies the tested source and live production version. Keep the existing development-only `npm run test:live` allowlist unchanged. Use console-generated sharing, a separate eligible Jira site and an administrator’s regular browser flow. Verify the production installation row independently from the deployment.
 
 Follow the [judge procedure](JUDGE_INSTALLATION_GUIDE.md). Record setup time, consent, empty state, reviewer policy, four synthetic Task keys, three setup events and both native modules. Verify refusal, success, pending same-ID retry, separate duplicate, edited source, suspension, restoration and closed-slot retention. A fresh form after success cannot prove idempotent replay. Preserve test history. Label earlier development evidence separately.
+
+### Production results · 14 December 2026
+
+[Production 2.0.0 walkthrough](evidence/PHASE_07.md#production-walkthrough) on the second Jira site with a single administrator and synthetic data.
+
+| Check | Observed |
+|---|---|
+| L08 installation | PASS. Jira-only sharing link, ordinary administrator consent, new Kanban project, unconfigured policy, empty catalog, synthetic setup and both native modules. |
+| L04 replay | PASS. With the confirmation dialog already open, delay responses in that browser tab by 32 seconds and confirm once. In another tab inspect receipt 4. After the 25-second pending state, restore normal speed, compare the ID and retry from the original tab. Same operation and time, 480 units and four events. Remove the temporary browser profile. |
+| Independent duplicate | PASS. A separately prepared confirmation for the normalized lot generated a new UUID. The server returned ALREADY_ALLOCATED and VERSION_CONFLICT. A fresh 10-unit preview also refused the duplicate. |
+| L06 drift and closure | PASS. Changing the synthetic source description blocked a new 10. Suspension and closure added 396 and 642 bytes. The closed record and historical receipt remained readable. |
+| Scope of proof | Current authorized reads succeeded. No second-person revocation drill, entitlement toggle or capacity exhaustion on production. Keep denial, cap and concurrency evidence at the levels recorded in [Phase 06](evidence/PHASE_06.md). No Rovo module. |
