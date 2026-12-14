@@ -1,6 +1,6 @@
 # LotLatch phase status
 
-Updated **13 December 2026 IST**. **Phases 00–06 PASS.** Phase 07 has not started. Rovo was omitted.
+Updated **14 December 2026 IST**. **Phases 00–06 PASS. Phase 07 BLOCKED.** Production 2.0.0 deployed. External sharing and fresh installation remain open. Rovo was omitted.
 
 | Phase | Status | Evidence |
 |---|---|---|
@@ -12,20 +12,26 @@ Updated **13 December 2026 IST**. **Phases 00–06 PASS.** Phase 07 has not star
 | 04 — Product UX | PASS, 12 Dec | [Native onboarding and forms](evidence/PHASE_04.md) · [Recovery and drift follow-up](evidence/PHASE_05.md) |
 | 05 — Differentiator | PASS, 12 Dec | [Live journey](evidence/PHASE_05.md) · [Evidence index](evidence/phase05-live-2026-12-12.json) · [Demo script](DEMO_SCRIPT.md) |
 | 06 — Quality | PASS, 13 Dec | [Release review and ranked risks](evidence/PHASE_06.md) · [Live evidence](evidence/phase06-live-2026-12-13.json) |
-| 07 — Judge readiness | NOT STARTED | Production sharing, independent installation, January billing continuity and rollback |
+| 07 — Judge readiness | BLOCKED | [Production deployment](evidence/PHASE_07.md) · [Judge procedure](JUDGE_INSTALLATION_GUIDE.md) · [Rollback](DEPLOYMENT_GUIDE.md#recovery) |
 | 08 — Submission assets | NOT STARTED | Video, public playback and required artifacts |
 | 09 — Submission | NOT STARTED | Authorized final entry and confirmation |
 
 ## Current source and deployment
 
-- [Draft PR #7](https://github.com/AaryaMody1301/LotLatch/pull/7) on `phase/06-quality`, based on merged Phase 05 `2e092e972322f631d8e3db450882f96e506cd426`. Deployed source `c1281abb279d4f4d4f42e54451f63323baa46cc9`. Final test revision `730144f2d82a79d30eeb7163a9011facacc12d12` passed [Validate 49078967139](https://github.com/AaryaMody1301/LotLatch/actions/runs/49078967139) and 76 local tests. No runtime change in the test or evidence commits.
+- [Merged PR #7](https://github.com/AaryaMody1301/LotLatch/pull/7) on `phase/06-quality`, based on merged Phase 05 `2e092e972322f631d8e3db450882f96e506cd426`. Deployed source `c1281abb279d4f4d4f42e54451f63323baa46cc9`. Final test revision `730144f2d82a79d30eeb7163a9011facacc12d12` passed [Validate 49078967139](https://github.com/AaryaMody1301/LotLatch/actions/runs/49078967139) and 76 local tests. No runtime change in the test or evidence commits.
 - App `400d2e6b-d33d-46a2-8864-6c7850abfd2a` on Jira Free `aaryamody0113.atlassian.net` project KAN (10000). Custom DEVELOPMENT `phase04-ux`, environment `7e9ef94e-ab79-4303-8466-08448802359a`, **2.5.0** deployed 13 Dec 06:48:19.241 UTC. Installation `f805bb49-9b0f-4f3c-a12f-20ecab931403` verified on major 2. No new installation, scope, schema, dependency or site.
-- Original `development` 3.4.0, environment `f0bc6d98-81ad-4fe2-9087-cc6077114f9d` and installation `dd2cf62c-3216-4429-9a64-c98c585aad80` retain ten lifetime records. No production deployment, sharing or submission.
+- Original `development` 3.4.0, environment `f0bc6d98-81ad-4fe2-9087-cc6077114f9d` and installation `dd2cf62c-3216-4429-9a64-c98c585aad80` retain ten lifetime records. Both development installations remain separate from production.
 
-## What changed
+## Production and remaining gates
+
+[Main e28b3dc](https://github.com/AaryaMody1301/LotLatch/commit/e28b3dc6b617ce0abce5583a63004624fb9c68ae) passed [CI](https://github.com/AaryaMody1301/LotLatch/actions/runs/49079737554), a clean install, 76 tests and Forge lint. Deployed to production `b128e589-5269-4af7-b1fe-c950abf4c0c3` as **2.0.0** on 14 December at 05:52:49 UTC. All 16 indexes ACTIVE. Jira only, no external egress, Marketplace listing, app license or Rovo. No production installation yet.
+
+Awaiting the public contact and privacy details for external sharing and an authorized second Jira site. Verify the generated link, fresh-site walkthrough and replay on this release. The [January cost watch](COST_BUDGET.md#phase-07-continuity-check) remains open. No Phase 08 work or submission.
+
+## Phase 06 development evidence
 
 The temporary verification client 2.4.0 ran two competing 60-unit confirmations against 100. An independent read showed one receipt before recovery. Identical retry kept 60. Normal 2.5.0 confirmed that result and a new synthetic 420/500 ledger, 120 denied 40 short, 60 to 480, duplicate refused and changed source blocking two 10-unit decisions. Four lifetime slots are occupied. The synthetic KAN-7 edit means both new allowances require review.
 
 ## Limits and handoff
 
-[Ranked risks](evidence/PHASE_06.md#ranked-residual-risks) include separate Jira reads and Forge commits, single-user permission evidence, moderate dependency advisories, FSRT coverage and recovery latency. Additional purchases **₹0**. [App usage](COST_BUDGET.md#phase-06-measurements) showed $0 extra and $0 forecast, subject to rounding and lag. Recheck January billing continuity, independent installation and sharing in [Phase 07](../prompts/PHASE_07.md).
+[Ranked risks](evidence/PHASE_06.md#ranked-residual-risks) include separate Jira reads and Forge commits, single-user permission evidence, moderate dependency advisories, FSRT coverage and recovery latency. Additional purchases **₹0**. [App usage](COST_BUDGET.md#phase-06-measurements) showed $0 extra and $0 forecast, subject to rounding and lag. See the [Phase 07 release findings](evidence/PHASE_07.md) for current proof.

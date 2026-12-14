@@ -1,58 +1,60 @@
-# Deployment and access guide — future execution procedure
+# LotLatch release operations
 
-No app exists yet. Commands below describe the intended path and must be checked against the installed CLI help and current official docs. They are not evidence that any deployment succeeded.
+## Verified production deployment · 14 December 2026
 
-## Established environment
+| Coordinate | Value |
+|---|---|
+| Developer Space | LotLatch · `0d072640-c92c-4258-9851-c5083d276046` |
+| Forge app | LotLatch · `400d2e6b-d33d-46a2-8864-6c7850abfd2a` |
+| Environment | PRODUCTION · `b128e589-5269-4af7-b1fe-c950abf4c0c3` |
+| Release source | [`e28b3dc6b617ce0abce5583a63004624fb9c68ae`](https://github.com/AaryaMody1301/LotLatch/commit/e28b3dc6b617ce0abce5583a63004624fb9c68ae) · [main CI](https://github.com/AaryaMody1301/LotLatch/actions/runs/49079737554) |
+| Production version | **2.0.0** · deployment created 05:52:49.573 UTC, version recorded 05:53:05.273 UTC |
+| Runtime | Node.js 24, arm64, 256 MiB, native Jira project page and issue context, one resolver |
+| Storage | Eight declared Custom Entity types, all 16 indexes ACTIVE. Separate installation data. |
+| Access | `storage:app`, `read:jira-work` and `write:jira-work`. No license, remote, egress or Rovo dependency. |
 
-This research session installed @forge/cli 16.0.0 in an isolated tooling directory and verified its version. Node.js 24.22.3, npm 11.19.1, Git, Python and FFmpeg are present. Runtime files are not a permanent account environment and may need reconstruction later.
+Use the [judge guide](JUDGE_INSTALLATION_GUIDE.md) for installation and the [Phase 07 report](evidence/PHASE_07.md) for distribution and site-specific proof. The original empty production major 1 contained no app modules. Neither development installation needs an upgrade to use a separate production installation.
 
-Current package/CLI source: [official setup resources](https://codegeist2026.devpost.com/resources) and [Forge CLI](https://developer.atlassian.com/platform/forge/cli-reference/).
+## Reproduce and verify a release
 
-## Authentication and ownership gate
+Use a clean checkout of the reviewed commit, Node 24.22.3, npm 11.19.1 and the verified Forge CLI 16.0.0. Use protected Forge authentication as an authorized contributor. The project launcher forwards each argument with `shell: false`. Set `LOTLATCH_FORGE_CLI` to the installed executable and `LOTLATCH_FORGE_STATE` to the existing protected state directory where necessary. Never pass a token as an argument. Do not register another app.
 
-1. Inventory existing authorized repository/site/app identities; do not guess one.
-2. Use the correct personal Atlassian account and an owned test site. Employer tenants are out of scope.
-3. Authenticate Forge through a secure terminal or secret-input mechanism. Never paste tokens into ordinary chat, PRs, screenshots or command history.
-4. Confirm whoami, target Developer Space and current billing/usage configuration. Browser sign-in does not authenticate the CLI.
-5. If secure credential entry is unavailable in the current chat, use an explicitly authorized Codex/Work terminal handoff for this step only. This is a capability blocker, not a reason to pretend deployment happened.
+```sh
+git status --short --branch
+git rev-parse HEAD
+sha256sum package-lock.json manifest.yml
+npm ci
+npm run verify
+node scripts/forge.mjs whoami
+node scripts/forge.mjs environments list
+node scripts/forge.mjs version list -e production --json
+node scripts/forge.mjs install list
+node scripts/forge.mjs lint
+```
 
-Record the verified account/site/app identifiers in private operational notes, not public sample fixtures.
+Compare installed versions, app ID, environment ID, scopes, storage and install impact before a change. Keep account and site details private. CI only validates. Do not deploy just to inspect a version. With authorization for the specific release, the deployed command and follow-up checks are
 
-## Register and prove the minimal app
+```sh
+node scripts/forge.mjs deploy -e production --non-interactive
+node scripts/forge.mjs deploy list --json
+node scripts/forge.mjs version list -e production --json
+node scripts/forge.mjs storage entities indexes list -e production
+node scripts/forge.mjs install list
+```
 
-Use supported forge create, select a documented Jira/UI Kit template and register a real app identity. Specify Node.js24 runtime only after validating exact current manifest syntax. Add issueContext/projectPage and Custom Entity schema incrementally.
+Filter deployment history by `environmentKey` in the returned data. CLI 16 rejects `-e` on `deploy list`. Check the version returned by deploy, latest successful production entry, actual scope count and every index. A scope or egress notice warrants checking the version metadata and installations before considering an upgrade.
 
-Run type checks, unit tests and forge lint. Deploy development and install into the verified owned Jira site. Exercise a real asUser issue read and conditional storage update through the app. Prove the concurrency gate before building the full UI.
+## Distribution and operations
 
-The official optional demo-site path is forge site provision and forge install --demo-site. It is a 90-day entitlement, not perpetual free Enterprise. Capture actual expiry; do not assume a new provisioning command creates a second site. [Demo sites](https://developer.atlassian.com/platform/forge/provision-a-demo-development-site/)
+Open [Distribution](https://developer.atlassian.com/console/myapps/400d2e6b-d33d-46a2-8864-6c7850abfd2a/manage/distribution). Choose **Edit → Sharing with anyone** for external evaluators. Review vendor, public support and privacy details, save and select **Jira** alone. Use the generated install link on a second site. An eligible site administrator must consent. Confirm the new production row with `install list` and exercise the UI from a fresh project. Organization-only access cannot establish external eligibility. Keep licensing off and do not list on Marketplace.
 
-## Commands and evidence
+Keep the link unchanged through judging. Do not regenerate it, switch sharing off, remove the app or change the production version casually. Check the [billing watch](COST_BUDGET.md) before January and before judging. Retain the release through 15 February 2027 with the February announcement as a buffer. Check the current event rules before any post-deadline changes.
 
-Typical command families after authorization: forge whoami, forge lint, forge deploy --environment development, forge install, then production deploy/install with the verified exact target. Use command help to choose required current flags and product/site names. Do not invent an app ID or undocumented --site option.
+## Recovery
 
-Use direct CLI calls with structured argv. Do not run the reviewed upstream deploy_forge_app.py wrapper; its shell construction is not part of our application.
+1. Stop additional test writes on a regression. Record environment, installed major, exact failing operation ID, time and sanitized reason. Recover uncertain allocations with the same pending command after verifying the journal. Do not issue a replacement allocation to repair the display.
+2. For a later regression, use the known tested source `e28b3dc6b617ce0abce5583a63004624fb9c68ae`. For a packaging discrepancy in 2.0.0 the [tested development source](https://github.com/AaryaMody1301/LotLatch/commit/c1281abb279d4f4d4f42e54451f63323baa46cc9) has the same runtime. It cannot fix an inherent defect in identical code. There is no earlier functional production build. Fix such defects forward on a reviewed branch.
+3. Compare schema, index, permission, license and storage-reader compatibility with all live records. Rehearse the candidate on an authorized development target. Rerun the validation commands above. Never revert to a build that lacks current authorization fixes or cannot read later receipts.
+4. With release authorization, deploy the compatible verified checkout using the standard production command above. Record the **new** version. Check required administrator approvals for any new major. Verify indexes, installation status, existing receipts and redaction. Neither a major-version backport nor uninstall/reinstall is a data rollback. Preserve every accepted event and slot.
 
-A successful command exit is one evidence layer. Also record live app opening, authorized workflow result, installed app version and actual store state. Mock tests cannot establish platform authentication or permissions.
-
-## Judge release
-
-- Make the reviewed main commit deployable and tag the submitted release.
-- Leave app licensing disabled; deploy production.
-- Enable Sharing, not only internal organization sharing.
-- Retrieve and test the actual installation link; never substitute the repository URL.
-- Install into an independent eligible Jira site with a fresh user flow.
-- Verify no hard-coded source site/cloudId/project IDs, no author token requirement and no external data connection.
-- Run synthetic onboarding, successful allocation, refusal, source change and closure.
-- Validate optional Rovo without making the core dependent on it.
-- Preserve all setup instructions, actual scoped permissions and cleanup boundaries.
-
-Do not submit this app for Marketplace listing as part of the selected build: listing/licensing can disable normal installation-link sharing. [Official distribution](https://developer.atlassian.com/platform/forge/distribute-your-apps/)
-
-## Operations and rollback
-
-Keep the app/install path available through judging and plan a buffer to 15 February 2027. Check actual usage after representative tests and before release; do not enable billable features.
-
-On a regression, inspect the submitted version and schema. Deploy a reviewed compatible prior commit only when authorized and document the change. Do not delete retained allocations to make a rollback work. After the competition deadline, respect organizer restrictions on material submission changes and obtain clarification if necessary; no message is sent without the participant's instruction.
-
-No app deployment, installation link or submission receipt is included in this research package.
-
+[Deployment](https://developer.atlassian.com/platform/forge/cli-reference/deploy/) · [Environments](https://developer.atlassian.com/platform/forge/environments-and-versions/) · [Versions](https://developer.atlassian.com/platform/forge/versions/) · [Distribution](https://developer.atlassian.com/platform/forge/distribute-your-apps/) · [Storage lifecycle](https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/)
