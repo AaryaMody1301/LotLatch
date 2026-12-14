@@ -219,3 +219,9 @@ Local checks passed at `4e7646f` with 30 domain, 21 unit and 20 controlled integ
 | Live native Jira | Two 60s from 0/100, verify one acceptance independently before replay. Then use the ordinary client for 420/500, 120 short by 40, 60 to 480, duplicate and edited-source refusals. Preserve records. |
 
 Measured previews fit the 3 s goal. Successful write journeys exceeded it. No fresh-install timing, second-user revocation, load test or physical outage claim. Reuse recorded evidence unless testing a relevant change.
+
+## Phase 07 · Production installation gate
+
+The [14 December release report](evidence/PHASE_07.md) identifies the tested source and live production version. Keep the existing development-only `npm run test:live` allowlist unchanged. Use console-generated sharing, a separate eligible Jira site and an administrator’s regular browser flow. Verify the production installation row independently from the deployment.
+
+Follow the [judge procedure](JUDGE_INSTALLATION_GUIDE.md). Record setup time, consent, empty state, reviewer policy, four synthetic Task keys, three setup events and both native modules. Verify refusal, success, pending same-ID retry, separate duplicate, edited source, suspension, restoration and closed-slot retention. A fresh form after success cannot prove idempotent replay. Preserve test history. Label earlier development evidence separately.

@@ -2,7 +2,7 @@
 
 ## Target and feasibility gate
 
-**13 December 2026 IST · Phases 00–06 PASS.** [Release review](evidence/PHASE_06.md) completed ahead of 16–17 December. Phase 07 remains planned for 18 December, subject to separate authorization. Verify January billing continuity and independent installation before judge access.
+**14 December 2026 IST · Phases 00–06 PASS.** [Phase 07](evidence/PHASE_07.md) reached production 2.0.0 before the 18 December target. External sharing and the second-site test are still pending. Keep January billing continuity under review.
 
 **Replan, 8 December IST:** Phase 01 actually started today on the merged Phase 00 base. Remaining dates below are revised forecasts, not completed work. The same internal deadline leaves about twelve calendar days; roughly 42–65 focused hours remain after the foundation. Optional Rovo/polish are first cuts. Subsequent phases still require their own prompts and all exit gates.
 

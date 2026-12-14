@@ -122,3 +122,9 @@ Still unverified: registration; exact final form fields; entrant conflict declar
 ## Source register
 
 All URLs above were observed on **2 December 2026**. The event/rules were reopened while completing this document. Pricing was marked updated 17 November 2026; distribution updated 30 October 2026; the organizer's bonus update was observed as 24 November 2026. See `RESEARCH_SOURCES.md` for the broader research register. An observed source date is not a guarantee that it cannot change before submission.
+
+## Phase 07 schedule recheck
+
+On 14 December 2026, retrieved the [official rules](https://codegeist2026.devpost.com/rules) and [schedule](https://codegeist2026.devpost.com/details/dates) over HTTPS. The rules still give 22 December 2026 noon Pacific for submission and 5 January 2027 at 13:00 through 3 February at 17:00 Pacific for judging. In India, submission closes **23 December at 01:30 IST** and judging runs **6 January at 02:30 through 4 February at 06:30 IST**. Preserve access through the expected 15 February announcement. These dates supersede no prior deadline.
+
+The [Phase 07 evidence](evidence/PHASE_07.md) supersedes the original planning matrix for deployment and access. A production release alone cannot establish independent judge access. No submission, Marketplace listing or bonus claim was made.

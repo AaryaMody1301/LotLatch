@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 07 — 14 December 2026 · BLOCKED
+
+- Deployed the reviewed Phase 06 merge as **2.0.0** in production. All 16 storage indexes are active. No application code, dependency, scope or schema change from the tested source.
+- Replaced obsolete setup and release templates, prepared a privacy notice and verified the January billing warning and judging dates.
+- External sharing and the independent Jira installation remain open. See [Phase 07 evidence](docs/evidence/PHASE_07.md).
+
 ## Phase 06 — 13 December 2026 · PASS
 
 - Bound source and restoration reads to project and time, rejected mixed catalog revisions and cleared stale views after access changes.

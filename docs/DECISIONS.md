@@ -159,3 +159,12 @@ Official rules and platform evidence control factual requirements. PRODUCT_REQUI
 | D96 | Persist the earliest retry after definite demo throttling. Reconcile unknown outcomes. | Respect Retry-After across user actions without automatically repeating non-idempotent writes. |
 | D97 | Refresh selected detail after mutation and budget full record reads for the catalog. | The former worst-case 250-list forecast exceeded the read allowance. [Updated budget](COST_BUDGET.md#phase-06-measurements). |
 | D98 | Keep the locked SDK pending compatible transitive fixes. | No product input path to affected glob or CSS selectors identified. Recheck before distribution. [Risk register](evidence/PHASE_06.md#ranked-residual-risks). |
+
+## Phase 07 · 14 December 2026
+
+| ID | Decision | Reason and evidence |
+|---|---|---|
+| D99 | Deploy the exact Phase 06 merge after clean verification. | Main and PR trees match. Production 2.0.0 has two native Jira surfaces and 16 active indexes. [Mapping](DEPLOYMENT_GUIDE.md). |
+| D100 | Use Jira-only external sharing with a reviewed support route and factual privacy disclosure. | Forge requires these public details. Never publish the account login as a support address by inference. |
+| D101 | Require a second eligible site for the fresh installation proof. | The two existing development installations share one Jira site. No claim of independence from switching environments. |
+| D102 | Use a compatible reviewed source release for recovery. | Empty major 1 cannot restore functionality. Keep stored records and receipts intact. No automatic downgrades, resets or uninstall. |
