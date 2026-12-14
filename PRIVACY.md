@@ -1,6 +1,6 @@
 # LotLatch privacy notice
 
-Proposed for review · 14 December 2026 · LotLatch 2.0.0 for Jira Cloud · Independent project by Aarya Mody
+Effective 14 December 2026 · LotLatch 2.0.0 for Jira Cloud · Independent project by Aarya Mody
 
 LotLatch is an evaluation app for recording approved temporary allowances and proposed lot allocations. Use a test project and synthetic examples. Keep names, employee numbers, contact details, private specifications, secrets and sensitive information out of free-text fields, work items and lot references.
 
@@ -21,4 +21,4 @@ After uninstall, Atlassian currently retains Forge-hosted data for 28 days. Rein
 
 ## Questions and requests
 
-For access, correction or deletion requests, contact your Jira site administrator privately so they can verify the affected installation and coordinate with the app owner. The proposed public route for general, non-sensitive questions is [LotLatch Issues](https://github.com/AaryaMody1301/LotLatch/issues). GitHub issues are public. Never post account IDs, site names, screenshots of private data, issue contents, credentials or security details there. GitHub handles information you choose to submit under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+For access, correction or deletion requests, contact your Jira site administrator privately so they can verify the affected installation and coordinate with the app owner. For general, non-sensitive questions use [LotLatch Issues](https://github.com/AaryaMody1301/LotLatch/issues). GitHub issues are public. Never post account IDs, site names, screenshots of private data, issue contents, credentials or security details there. GitHub handles information you choose to submit under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
