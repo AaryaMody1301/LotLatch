@@ -1,0 +1,294 @@
+1
+00:00:00,603 --> 00:00:04,889
+A materials team has a temporary
+approval for 500 units.
+
+2
+00:00:05,252 --> 00:00:07,933
+420 are already allocated.
+
+3
+00:00:08,296 --> 00:00:11,537
+A new lot needs 120. Can it fit?
+
+4
+00:00:12,477 --> 00:00:14,948
+The Jira issue can still say approved.
+
+5
+00:00:15,185 --> 00:00:20,133
+LotLatch checks the remaining allowance
+before a coordinator commits the next lot.
+
+6
+00:00:20,371 --> 00:00:22,663
+Here, just 80 units remain.
+
+7
+00:00:23,272 --> 00:00:26,374
+These are real Jira screens
+from a synthetic test.
+
+8
+00:00:26,461 --> 00:00:29,605
+One account demonstrates
+both author and reviewer.
+
+9
+00:00:29,692 --> 00:00:33,814
+The ledger tracks proposals. It
+cannot measure factory consumption.
+
+10
+00:00:34,769 --> 00:00:38,459
+Approval covers one part,
+one site, and a time window.
+
+11
+00:00:38,988 --> 00:00:42,109
+The reviewer also checks a
+specific Jira description.
+
+12
+00:00:42,639 --> 00:00:46,371
+LotLatch saves its fingerprint
+and the time it was observed.
+
+13
+00:00:47,600 --> 00:00:51,375
+Enter the lot reference and request 120 units.
+
+14
+00:00:51,735 --> 00:00:56,321
+The preview shows the shortfall. We're
+40 units over the remaining allowance.
+
+15
+00:00:56,681 --> 00:00:58,540
+A preview reserves nothing.
+
+16
+00:00:59,698 --> 00:01:01,958
+Now take a different lot for 60.
+
+17
+00:01:02,416 --> 00:01:05,487
+It fits the remaining 80. We confirm it once.
+
+18
+00:01:05,945 --> 00:01:09,442
+Then the page times out. Did
+the allocation go through?
+
+19
+00:01:10,756 --> 00:01:14,168
+For this test, we deliberately
+shortened the first wait.
+
+20
+00:01:14,683 --> 00:01:18,684
+The app says the result is
+unknown and keeps the request ID.
+
+21
+00:01:19,200 --> 00:01:21,384
+Starting over could cause confusion.
+
+22
+00:01:22,610 --> 00:01:25,936
+In another tab, the journal
+already has receipt four.
+
+23
+00:01:26,306 --> 00:01:31,425
+Look at the accepted quantity.
+It went from 420 to 480.
+
+24
+00:01:31,795 --> 00:01:33,530
+The new balance is 20.
+
+25
+00:01:34,500 --> 00:01:37,518
+Back on the pending page, use the safe retry.
+
+26
+00:01:37,778 --> 00:01:41,489
+The original receipt comes
+back with the same ID and time.
+
+27
+00:01:41,749 --> 00:01:44,640
+Still four events. Still 480.
+
+28
+00:01:45,317 --> 00:01:49,956
+A second tab tried the same lot with
+spaces and different capitalization.
+
+29
+00:01:50,065 --> 00:01:51,940
+It had a new request ID.
+
+30
+00:01:52,048 --> 00:01:55,791
+LotLatch recognized the lot
+and declined the duplicate.
+
+31
+00:01:56,616 --> 00:01:58,935
+What about a new lot of just ten units?
+
+32
+00:01:59,310 --> 00:02:04,792
+Its preview fits. Before confirmation, we
+edited the selected description in Jira.
+
+33
+00:02:05,168 --> 00:02:07,524
+We added a synthetic revision B.
+
+34
+00:02:08,548 --> 00:02:11,213
+Confirmation checks the evidence again.
+
+35
+00:02:11,521 --> 00:02:13,699
+The earlier preview is now stale.
+
+36
+00:02:14,007 --> 00:02:18,592
+LotLatch refuses the allocation,
+even though the quantity still fits.
+
+37
+00:02:20,045 --> 00:02:22,064
+A fresh preview tells us why.
+
+38
+00:02:22,869 --> 00:02:27,665
+Compare the approved fingerprint with the
+one observed at ten oh two, India time.
+
+39
+00:02:28,470 --> 00:02:32,095
+The description changed. A
+reviewer needs to investigate.
+
+40
+00:02:33,604 --> 00:02:36,203
+The reviewer suspends the
+allowance with a reason.
+
+41
+00:02:36,568 --> 00:02:38,991
+No new allocations can be accepted.
+
+42
+00:02:39,356 --> 00:02:43,536
+Even when the time window ends,
+restoration still needs evidence.
+
+43
+00:02:44,452 --> 00:02:48,675
+The reviewer reads a separate
+restoration item and records a statement.
+
+44
+00:02:48,887 --> 00:02:52,320
+LotLatch checks that description
+again on confirmation.
+
+45
+00:02:52,532 --> 00:02:55,688
+This is a human declaration about the evidence.
+
+46
+00:02:56,773 --> 00:02:58,520
+The allowance is closed.
+
+47
+00:02:59,053 --> 00:03:03,190
+You can still open receipt four
+and see the original 60 units.
+
+48
+00:03:03,723 --> 00:03:06,367
+The unused 20 cannot be reassigned.
+
+49
+00:03:07,469 --> 00:03:11,222
+To make a correction, link a new
+request to the stopped record.
+
+50
+00:03:11,451 --> 00:03:14,500
+Justify a fresh limit and get another review.
+
+51
+00:03:14,729 --> 00:03:17,671
+There is no automatic refund or extension.
+
+52
+00:03:18,485 --> 00:03:21,213
+Both Jira views call a Forge resolver.
+
+53
+00:03:21,458 --> 00:03:25,745
+It checks the signed-in user's access
+and reads the source as that user.
+
+54
+00:03:25,990 --> 00:03:30,655
+A deterministic evaluator checks
+scope, time, evidence, and quantity.
+
+55
+00:03:31,254 --> 00:03:37,334
+Forge checks the record and reviewer policy versions
+before writing the ledger and summary together.
+
+56
+00:03:37,411 --> 00:03:39,397
+Jira reads happen separately.
+
+57
+00:03:39,474 --> 00:03:42,823
+An observation is only
+current as of its timestamp.
+
+58
+00:03:43,569 --> 00:03:48,794
+In a separate test, two lots each
+requested 60 against a limit of 100.
+
+59
+00:03:49,123 --> 00:03:50,792
+Only one succeeded.
+
+60
+00:03:51,121 --> 00:03:53,571
+Retrying it left the total at 60.
+
+61
+00:03:54,660 --> 00:03:58,282
+We also tested the public
+installer on a second Jira site.
+
+62
+00:03:58,702 --> 00:04:03,522
+The released app recovered a real
+timed-out request and kept the same total.
+
+63
+00:04:03,943 --> 00:04:06,480
+Both runs closed at 480.
+
+64
+00:04:08,004 --> 00:04:13,102
+A coordinator can see what was approved,
+what changed, and how the exception ended.
+
+65
+00:04:13,866 --> 00:04:17,136
+LotLatch. Keep temporary exceptions temporary.

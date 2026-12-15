@@ -1,6 +1,6 @@
 # LotLatch phase status
 
-Updated **14 December 2026 IST**. **Phases 00–07 PASS.** Production 2.0.0 is shared for Jira. The second-site installation and workflow passed. Rovo was omitted.
+Updated **15 December 2026 IST**. **Phases 00–07 PASS. Phase 08 BLOCKED.** Production 2.0.0 is shared for Jira. The second-site installation and workflow passed. Rovo was omitted.
 
 | Phase | Status | Evidence |
 |---|---|---|
@@ -13,7 +13,7 @@ Updated **14 December 2026 IST**. **Phases 00–07 PASS.** Production 2.0.0 is s
 | 05 — Differentiator | PASS, 12 Dec | [Live journey](evidence/PHASE_05.md) · [Evidence index](evidence/phase05-live-2026-12-12.json) · [Demo script](DEMO_SCRIPT.md) |
 | 06 — Quality | PASS, 13 Dec | [Release review and ranked risks](evidence/PHASE_06.md) · [Live evidence](evidence/phase06-live-2026-12-13.json) |
 | 07 — Judge readiness | PASS, 14 Dec | [Production and fresh installation](evidence/PHASE_07.md) · [Install and evaluate](JUDGE_INSTALLATION_GUIDE.md) · [Rollback](DEPLOYMENT_GUIDE.md#recovery) |
-| 08 — Submission assets | NOT STARTED | Video, public playback and required artifacts |
+| 08 — Submission assets | BLOCKED | [04:18 review cut checks and remaining gates](evidence/PHASE_08.md) · [Entry draft](SUBMISSION_DRAFT.md) · [Storyboard](DEMO_STORYBOARD.md) |
 | 09 — Submission | NOT STARTED | Authorized final entry and confirmation |
 
 ## Development installations
@@ -28,7 +28,11 @@ Updated **14 December 2026 IST**. **Phases 00–07 PASS.** Production 2.0.0 is s
 
 **Sharing with anyone** is on. The [Jira link](JUDGE_INSTALLATION_GUIDE.md) installed production on `one-atlas-hasr.atlassian.net` (installation `35b5f9e6-5e7a-4c6e-a36f-026dd66225cb`, demo site expires 14 March 2027). One administrator used a fresh project and storage. The synthetic LJT example reached 420/500, refused 120 by 40, accepted 60 once, replayed the receipt, refused a second UUID and required review for 10 after the source edit. Suspension and restoration closed the record at 480 with all six events retained.
 
-A different administrator and revoked access were not exercised on this site. Judges install on their own site. The app sets the demonstration dates when they seed a project. The [January cost watch](COST_BUDGET.md#phase-07-continuity-check) remains open. No Phase 08 work or submission.
+A different administrator and revoked access were not exercised on this site. Judges install on their own site. The app sets the demonstration dates when they seed a project. The [January cost watch](COST_BUDGET.md#phase-07-continuity-check) remains open. No submission has occurred.
+
+## Phase 08 media and publication
+
+The [Phase 07 merge](https://github.com/AaryaMody1301/LotLatch/commit/2e52ebf2c73e02f6339ce9ccb9a74c1cb9757dba) passed [CI](https://github.com/AaryaMody1301/LotLatch/actions/runs/49283150696). Production and installation metadata still match. The 1080p English review cut, [transcript](DEMO_SCRIPT.md), [captions, stills and credits](../media/README.md), storyboard and [checklist](SUBMISSION_CHECKLIST.md) are prepared. The cut uses dated Jira stills and original diagrams. The moving production clip, intended channel, public video URL and authenticated form verification remain outstanding. No further phase has started.
 
 ## Phase 06 development evidence
 

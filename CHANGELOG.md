@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 08 — 15 December 2026 · BLOCKED
+
+- Prepared a 04:18 narrated review cut, 65 English captions, a transcript, original explanatory graphics, cover, thumbnail and four dated gallery images. The local MP4 stays outside Git.
+- Drafted the specialized-industries entry, technology explanation, installation and publication copy. Checked current contest rules and release coordinates.
+- [Open gates](docs/evidence/PHASE_08.md) include moving Jira footage, the intended channel, public playback and authenticated form verification. No runtime change, upload or submission.
+
 ## Phase 07 — 14 December 2026 · PASS
 
 - Deployed the reviewed Phase 06 merge as **2.0.0** in production. All 16 storage indexes are active. No application code, dependency, scope or schema change from the tested source.

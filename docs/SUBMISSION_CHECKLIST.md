@@ -1,6 +1,8 @@
 # LotLatch — submission and availability checklist
 
-**Status: research-only release checklist. All execution items are pending.** No box below is evidence of completed registration, code, deployment, installation, testing, public upload or submission. Record actual evidence, commit and date before checking an item. Prepared 2 December 2026.
+**15 December 2026 · Phase 08 BLOCKED.** [Review export checks](evidence/PHASE_08.md) · [Project copy](SUBMISSION_DRAFT.md) · [Judge guide](JUDGE_INSTALLATION_GUIDE.md). The 04:18 cut uses genuine stills and diagrams. A moving production capture, YouTube target and public playback, and comparison with the authenticated form remain open. **Public video URL unavailable.** No submission has occurred.
+
+Checks below refer to the dated [quality review](evidence/PHASE_06.md) and [production installation](evidence/PHASE_07.md). The production walkthrough used a second Jira site with the same owner. Security and cap checks include local tests and separate development evidence. There was no second-user permission test.
 
 ## 1. Dates and operating target
 
@@ -19,9 +21,9 @@ The rules govern if event materials conflict. Recheck the official rules, schedu
 - [ ] Signed-in Devpost registration is actually complete and shows the correct sole entrant.
 - [ ] Participant meets age/residency requirements and has checked the listed sponsor, administrator, judge, employer and conflict exclusions.
 - [ ] Actual submission-category choices match the implemented app.
-- [ ] Forge development occurred within the eligible development window; any reused or pre-existing work and dated changes are documented.
+- [x] Forge development occurred within the eligible development window; any reused or pre-existing work and dated changes are documented.
 - [ ] Entrant has rights to code, branding, screenshots, data and video assets; employer/confidential material is excluded.
-- [ ] Dependency and asset licenses are inventoried; required attribution is included.
+- [x] Dependency and asset licenses are inventoried; required attribution is included.
 - [ ] AI assistance is described honestly wherever the form requests it; generated work was reviewed for rights and functionality.
 - [ ] Actual form fields have been inspected; any source-access requirement in that form is satisfied. Do not infer a universal public-source requirement from this planning document.
 - [ ] Final declarations and organizer judging/promotional permissions are understood and accepted by the entrant.
@@ -30,86 +32,80 @@ Solo participation and no-purchase entry are supported by the rules. The reviewe
 
 ## 3. Product and engineering release gates
 
-- [ ] Submitted scope is the implemented LotLatch allocation workflow or the explicitly chosen Restoration Receipt fallback; descriptions do not mix their capabilities.
-- [ ] UI Kit React/TypeScript app deploys on the verified Forge runtime; actual manifest uses `jira:issueContext` and `jira:projectPage`.
-- [ ] Ordinary Jira Free deterministic core is observed working without Rovo or any external model/service.
-- [ ] Server-side current Jira access checks apply before all data returns, exports and mutations.
-- [ ] Source-unavailable protective path requires current parent access+EditIssues+reviewer; closure additionally needs readable restoration evidence; terminal receipt is source UNKNOWN and contains no cached source data.
-- [ ] Author/editor and reviewer/admin authority checks are distinct; solo self-review is disclosed without a segregation-of-duties claim.
-- [ ] Authoritative Custom Entity Store record and ≤1-KiB summary update in one revision-conditioned transaction.
-- [ ] Real deployed concurrency test: cap100, two different60 requests, exactly one accepted; final total60.
-- [ ] Real deployed uncertain-response retry preserves the same UUID/digest, one accepted event and one quantity change.
-- [ ] Same UUID/different meaning is refused; `expectedRevision` and retry metadata do not alter semantic identity.
-- [ ] One allocation per normalized lot per deviation: new UUID/same normalized lot returns `ALREADY_ALLOCATED`.
-- [ ] Lot normalization trims, rejects non-ASCII, uppercases ASCII and validates initial alphanumeric plus `A–Z0–9._-`, total length1–40.
-- [ ] Whole-unit bounds, date bounds, mismatch, source drift and missing evidence fail correctly.
-- [ ] Source observations record selected-description digest, human revision label and observation time; no cross-system atomicity claim.
-- [ ] Irreversible allocation behavior is explicit; cancellation, refund, amendment, extension, splitting and reallocation are absent.
-- [ ] Correction workflow links the earlier record and requires human review of any remaining allowance; no automatic limit reset.
-- [ ] Ten-total-record registry counts closed records; 50-event/32-KiB record bounds retain two terminal slots and sufficient bytes.
-- [ ] Separate ten-configured-project-policy cap is protected by registry CAS, including concurrent creation at nine policies.
-- [ ] Suspension and closure remain possible at the planned ordinary-event cap.
-- [ ] History and restoration evidence are described as app records/human declarations, never physical-production truth or certified compliance.
-- [ ] Meaningful tests in `TEST_PLAN.md` have real artifacts; local mocks are not represented as deployed proofs.
-- [ ] Actual package scripts, commit, build results, Forge lint/deploy/install results and final test evidence are recorded in `PHASE_STATUS.md`.
+- [x] The draft describes the implemented LotLatch allocation workflow only.
+- [x] UI Kit React/TypeScript app deploys on the verified Forge runtime; actual manifest uses `jira:issueContext` and `jira:projectPage`.
+- [x] The core worked on Jira Free without using Rovo or an external model.
+- [x] The reviewed resolvers enforce current Jira access before returning protected data or mutating allowance records.
+- [x] When the source is unavailable, protective actions require current parent access, Edit Issues and reviewer authority. Closure also needs readable restoration evidence. The redacted receipt shows UNKNOWN.
+- [x] Author/editor and reviewer/admin authority checks are distinct; solo self-review is disclosed without a segregation-of-duties claim.
+- [x] Authoritative Custom Entity Store record and ≤1-KiB summary update in one revision-conditioned transaction.
+- [x] The separate development race accepted one of two 60-unit proposals against 100. The final total was 60.
+- [x] Real deployed uncertain-response retry preserves the same UUID/digest, one accepted event and one quantity change.
+- [x] Same UUID/different meaning is refused; `expectedRevision` and retry metadata do not alter semantic identity.
+- [x] A new UUID for a previously allocated normalized lot returns `ALREADY_ALLOCATED` within the deviation.
+- [x] Lot normalization trims, rejects non-ASCII, uppercases ASCII and validates initial alphanumeric plus `A–Z0–9._-`, total length1–40.
+- [x] Whole-unit bounds, date bounds, mismatch, source drift and missing evidence fail correctly.
+- [x] Source observations record selected-description digest, human revision label and observation time; no cross-system atomicity claim.
+- [x] Irreversible allocation behavior is explicit; cancellation, refund, amendment, extension, splitting and reallocation are absent.
+- [x] Correction workflow links the earlier record and requires human review of any remaining allowance; no automatic limit reset.
+- [x] Ten-total-record registry counts closed records; 50-event/32-KiB record bounds retain two terminal slots and sufficient bytes.
+- [x] Separate ten-configured-project-policy cap is protected by registry CAS, including concurrent creation at nine policies.
+- [x] Suspension and closure remain possible at the planned ordinary-event cap.
+- [x] History and restoration evidence are described as app records/human declarations, never physical-production truth or certified compliance.
+- [x] Meaningful tests in `TEST_PLAN.md` have real artifacts; local mocks are not represented as deployed proofs.
+- [x] Release source, validation results, deployment and installation are recorded in [phase status](PHASE_STATUS.md) and the linked evidence.
 
 If live concurrency/authorization/integrity cannot be demonstrated in time, apply the fallback decision. Remove quota-enforcement claims and allocation scenes from Restoration Receipt. A passed UI demo does not overrule a failed integrity test. [S4]
 
 ## 4. ₹0 operation and environment readiness
 
-- [ ] Current pricing, billing conditions and exact free allowances were rechecked against the console and official documents.
+- [x] The 14 December console and published allowances are recorded in [the billing review](COST_BUDGET.md#phase-07-continuity-check).
 - [ ] Actual no-card/within-free-threshold behavior is known; no hypothetical billing promise appears in the submission.
-- [ ] No Forge LLM, Containers, external paid inference, paid hosting, Marketplace subscription or purchased asset is required.
-- [ ] No payment method, paid plan or pay-as-you-go was added for this project without separate explicit authorization.
+- [x] No Forge LLM, Containers, external paid inference, paid hosting, Marketplace subscription or purchased asset is required.
+- [x] No payment method, paid plan or pay-as-you-go was added for this project without separate explicit authorization.
 - [ ] `COST_BUDGET.md` includes development, staging, production, fixtures, repeated tests, conflicts/retries, video retakes and all judge installations.
-- [ ] Measured record/summary sizes and representative usage replace planning assumptions before release.
+- [x] Measured record/summary sizes and representative usage replace planning assumptions before release.
 - [ ] Actual usage notifications and review procedure exist; alerts are not described as hard spending caps.
-- [ ] No unbounded polling, broad project scans, large log payloads or repeated fixture creation threatens the free budget.
+- [x] No unbounded polling, broad project scans, large log payloads or repeated fixture creation threatens the free budget.
 - [ ] Developer Space-wide balance/availability risk has been checked; another app's billing state is not ignored.
-- [ ] Development-site expiry is recorded; judge installability does not depend on sharing entrant credentials or preserving one temporary developer site.
+- [x] The independent demo site expires 14 March 2027. Judges can install on their own sites without entrant credentials.
 
 Forge's detailed billing policy allows operation within free thresholds without a payment method, but overage can accrue and lead to suspension. “No card” is not a zero-spend enforcement mechanism. All environments count toward usage. [S5–S7]
 
 ## 5. Optional bonus decision
 
-- [ ] **Agents bonus only if verified:** native read-only `rovo:agent` is in the submitted release, installed and demonstrated on an entitled site.
-- [ ] Agent uses authorized structured results; cannot approve/allocate/suspend/close; permission denial is tested.
-- [ ] Rovo entitlement and installing-site credit limits are disclosed; the deterministic core remains complete without it.
-- [ ] No paid Forge LLM is used for the optional agent.
-- [ ] If Rovo is dropped, remove its unsupported demo/module/bonus claims and use the alternative demo scene.
-- [ ] No MCP, Teamwork Graph or Marketplace bonus is claimed for this planned scope.
-- [ ] Bonus description matches the current organizer category requirements; one grand prize plus at most one bonus per submission is understood.
+- [x] Rovo omitted. No bonus prize selected. The app needs no external inference or AI entitlement.
 
-The optional feature must earn its place after the core release gates. Organizer bonus eligibility does not prove that a particular API, preview feature or account entitlement is available. [S1, S8]
+No optional-feature test or bonus write-up is required for the chosen scope. [S1, S8]
 
 ## 6. Installation and judge access
 
-- [ ] Production deployment and app identity match the recorded submission commit/version.
-- [ ] Normal **Sharing** is enabled for external judges; “within organization” is not used as the independent access path.
-- [ ] No Marketplace/licensing setting has disabled the intended installation link.
-- [ ] Actual production installation URL is inserted into `JUDGE_INSTALLATION_GUIDE.md` and the Devpost form.
-- [ ] Fresh installation on an independent authorized Jira test site succeeds without entrant contributor credentials.
-- [ ] Minimal required scopes and permission purposes are documented from the actual manifest.
-- [ ] First-run reviewer setup verifies the admin; no hidden implicit reviewer assumption.
-- [ ] Synthetic setup has a chosen-project preview and creates only its disclosed fixtures.
-- [ ] Actual UI navigation, example issue keys, core walkthrough and error states replace future placeholders.
-- [ ] Public guide and installation link work from a clean viewer context.
-- [ ] Judges have enough instructions to understand irreversible allocation and the installation's ten-record cap.
+- [x] Production deployment and app identity match the recorded submission commit/version.
+- [x] Normal **Sharing** is enabled for external judges; “within organization” is not used as the independent access path.
+- [x] No Marketplace/licensing setting has disabled the intended installation link.
+- [ ] Copy the exact production installation URL from the judge guide into the authorized entry form at submission time.
+- [x] A second site installed through the public link with normal Jira administrator consent. No CLI, developer key or existing app data was requested in the flow.
+- [x] Minimal required scopes and permission purposes are documented from the actual manifest.
+- [x] First-run reviewer setup verifies the admin; no hidden implicit reviewer assumption.
+- [x] Synthetic setup has a chosen-project preview and creates only its disclosed fixtures.
+- [x] Actual UI navigation, example issue keys, core walkthrough and error states replace future placeholders.
+- [ ] Reconfirm the interactive installer in a clean judge context. Both the public guide and installer shell returned HTTP 200 on 15 December.
+- [x] Judges have enough instructions to understand irreversible allocation and the installation's ten-record cap.
 
 Use the official sharing mechanism and verify its current behavior; documentation alone is not evidence that our future link works. [S9]
 
 ## 7. Demonstration, narrative and proof
 
-- [ ] `DEMO_SCRIPT.md` is adapted to the actual release and the 4:15 recording shows real installed behavior.
-- [ ] Main arithmetic is correct: 500limit, 420allocated, 120request refused40short; valid60 gives480; same-UUID retry remains480.
-- [ ] Concurrency scene uses a different100-cap allowance with two distinct60 requests; real results visible.
-- [ ] Developer verification harness, if shown, is labelled and calls the deployed release; no fake backend results.
-- [ ] Source-drift scene names observation time and the Jira-read/storage-commit limitation accurately.
-- [ ] User/customer impact is framed as a hypothesis or measured synthetic task result; no invented adoption or savings metric.
-- [ ] Existing deviation/quality products are acknowledged; no “first,” “only,” guaranteed-win or proven-market-demand claim.
-- [ ] Demo consistently says **allocation**, never actual factory consumption/accounting.
+- [ ] Add actual moving Jira footage at 03:54 and review the final cut. The 04:18 local preview uses labeled stills.
+- [x] Limit 500, allocated 420. Refuse 120 by 40. Accept 60 to 480. An identical retry preserves 480.
+- [x] Separate 100-unit concurrency result shown with two distinct lots of 60. One was accepted. This scene is a results diagram.
+- [x] The first wait was shortened in development. The production timeout used a delayed response on the standard client.
+- [x] Source-drift scene names observation time and the Jira-read/storage-commit limitation accurately.
+- [x] User/customer impact is framed as a hypothesis or measured synthetic task result; no invented adoption or savings metric.
+- [x] Existing deviation/quality products are acknowledged; no “first,” “only,” guaranteed-win or proven-market-demand claim.
+- [x] Demo consistently says **allocation**, never actual factory consumption/accounting.
 - [ ] Five equal judging dimensions are supported: technology, design, potential impact, innovation and presentation.
-- [ ] English captions, narration, screenshots and written explanation are clear and consistent.
+- [x] English captions, narration, screenshots and written explanation are clear and consistent.
 - [ ] Public YouTube video works, stays under the recommended five minutes and has no secrets/private content.
 - [ ] Final public links and text are checked against the actual build, not the aspirational roadmap.
 

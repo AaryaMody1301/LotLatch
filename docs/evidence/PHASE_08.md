@@ -1,0 +1,38 @@
+# Phase 08 · Review export and submission materials
+
+**BLOCKED · 15 December 2026 IST.** The local review cut and public-requirement draft are ready. No moving browser capture, verified public YouTube link or authenticated form inspection. No Devpost submission.
+
+## Source and rule checks
+
+- Fetched main. [PR #9](https://github.com/AaryaMody1301/LotLatch/pull/9) had merged at [2e52ebf](https://github.com/AaryaMody1301/LotLatch/commit/2e52ebf2c73e02f6339ce9ccb9a74c1cb9757dba) and [Validate 49283150696](https://github.com/AaryaMody1301/LotLatch/actions/runs/49283150696) succeeded. Started `phase/08-submission-assets` there. `git diff --exit-code e28b3dc origin/main -- ':!*.md'` found no non-documentation differences from the deployed commit.
+- Reviewed [production 2.0.0](PHASE_07.md), source `e28b3dc6b617ce0abce5583a63004624fb9c68ae`. Read-only `forge version list -e production --json`, `forge deploy list --json` and `forge install list --json` through the protected launcher still show the same successful major 2 deployment at 05:52:49.573 UTC on 14 December, three scopes, and the LJT installation on 2 (Latest), Up-to-date. No new deployment, installation, record or Jira write.
+- An unauthenticated HTTPS GET of the [published guide](https://github.com/AaryaMody1301/LotLatch/blob/2e52ebf2c73e02f6339ce9ccb9a74c1cb9757dba/docs/JUDGE_INSTALLATION_GUIDE.md) returned 200. The rendered href matched all 1,444 characters of the stored Jira link. That link returned 200 at the same URL with the Developer console HTML shell. This checks transport and link integrity only. The interactive installer and fresh-site proof are dated 14 December. No new signed-in confirmation on 15 December.
+- Read the [rules](https://codegeist2026.devpost.com/rules), [overview](https://codegeist2026.devpost.com/), [dates](https://codegeist2026.devpost.com/details/dates) and [organizer video guidance](https://codegeist2026.devpost.com/updates/47934-lights-camera-context-tips-for-your-demo-video) over HTTPS. The rules call for functioning app footage and a public YouTube URL on the form. Aim under five minutes. The judges need the installation link and all setup instructions. Include features, Forge implementation, category and applicable bonus material. Use English and permitted original or licensed assets. No bonus selected. Submission closes 23 December at 01:30 IST. No new account or billing action.
+
+## Review export
+
+| Property | Verified value |
+|---|---|
+| File | `media/lotlatch-demo.mp4` · 19,794,041 bytes · kept outside Git |
+| SHA-256 | `f3687ba8ad38e38c480924fb46026e98d749a6fbde633bbf9eb624923f8e6266` |
+| Video | 258.000 s · 1920 × 1080 · 25 fps · 6,450 frames · H.264 yuv420p |
+| Audio | AAC stereo · 48 kHz · 258.000 s · −16.2 LUFS integrated · −4.8 dBFS true peak |
+| Accessibility | English voice, visible captions, [65 timed cues](../../media/lotlatch-demo.en.srt) and [transcript](../DEMO_SCRIPT.md) |
+| Visual materials | [Cover, thumbnail, four gallery crops and credits](../../media/README.md) · [storyboard](../DEMO_STORYBOARD.md) |
+| Form content | [Project story, technical explanation, judge instructions and proposed YouTube metadata](../SUBMISSION_DRAFT.md) |
+
+## Verification performed
+
+1. Matched SHA-256 for all 14 Phase 05 screenshots against the [capture index](phase05-live-2026-12-12.json). Used actual stills from the deployed native Jira experience. The KAN-7 edit is documented by its before/after decisions and a change note. The race and production outcomes are summaries of [Phase 06](PHASE_06.md) and [Phase 07](PHASE_07.md). No mocked UI, simulated clicks or newly filmed interaction.
+2. Built 22 timed scenes with original graphics, dated captures and a local Kokoro voice. Used FFmpeg 7.1.5 with libx264 and AAC, then `ffprobe -show_entries format=duration,size:stream=width,height,codec_name,bit_rate,nb_frames,r_frame_rate,sample_rate,channels,duration,pix_fmt -of json` and `ffmpeg -v error -xerror -i media/lotlatch-demo.mp4 -f null -`. Full decode passed. The MP4 and captions are separate files. The MP4 also has visible captions.
+3. Inspected the opening, closing and principal transitions using 22 decoded frames from 0 through 257.88 seconds plus individual layout previews. Corrected spacing above the fingerprint comparison and balanced the SRT lines. Verified the 65 cues are in order, nonoverlapping, within the export and match the script. All cues had audio. Used local Whisper transcription to check the narration mix and FFmpeg EBU R128 to measure the final track. No listening-panel or device-playback claim.
+4. Checked published references in the draft, checklist, judge guide, credits, script, storyboard and report. The 25 distinct HTTPS destinations returned 200. Checked local file targets separately. A status code alone cannot establish authenticated access.
+5. The additional production expense was ₹0. Editing and speech synthesis ran locally. No music, paid API, hosting purchase or new app dependency. The [January Forge billing watch](../COST_BUDGET.md#phase-07-continuity-check) remains open.
+
+## Unresolved gates
+
+- **Capture.** FFmpeg supports X11 capture but the managed browser failed to initialize even after reset. A historical screenshot sequence cannot establish moving footage. Insert the [short production recording](../DEMO_STORYBOARD.md#production-recording-pickup) at 03:54, preserve the dates and source labels, then review and remeasure the exact cut.
+- **Public demo.** No intended channel handle or URL was recorded. Confirm the channel, use secure sign-in and upload the reviewed cut as Public. Verify unrestricted playback in a signed-out session and enter the actual watch URL in the draft and checklist. Do not treat upload completion alone as public access.
+- **Form.** The published fields are drafted. Compare them with the authenticated Devpost form and check any additional fields without submitting. Personal eligibility, permissions and declarations remain with the entrant.
+
+The next phase remains unstarted.
