@@ -25,7 +25,8 @@ The rules govern if event materials conflict. Recheck the official rules, schedu
 - [ ] Entrant has rights to code, branding, screenshots, data and video assets; employer/confidential material is excluded.
 - [x] Dependency and asset licenses are inventoried; required attribution is included.
 - [ ] AI assistance is described honestly wherever the form requests it; generated work was reviewed for rights and functionality.
-- [ ] Actual form fields have been inspected; any source-access requirement in that form is satisfied. Do not infer a universal public-source requirement from this planning document.
+- [x] Drafted both required General info fields supplied by the entrant. LotLatch uses 8 of 60 characters for the project name.
+- [ ] Remaining form fields have been inspected; any source-access requirement in that form is satisfied. Do not infer a universal public-source requirement from this planning document.
 - [ ] Final declarations and organizer judging/promotional permissions are understood and accepted by the entrant.
 
 Solo participation and no-purchase entry are supported by the rules. The reviewed rules contain no express AI-coding prohibition, but ownership and permission obligations still apply. This is not a promise that every generated asset is cleared. [S1]

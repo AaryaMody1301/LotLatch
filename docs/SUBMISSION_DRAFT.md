@@ -1,6 +1,6 @@
 # LotLatch · Codegeist 2026 entry draft
 
-**Internal review status, 15 December 2026.** Public requirements mapped. The entrant confirmed public access and signed-out playback. Check the published cut for live Jira footage and compare these fields with the signed-in Devpost form. No entry has been submitted.
+**Internal review status, 15 December 2026.** Public requirements mapped. The entrant confirmed public access and signed-out playback. The entrant supplied the General info fields. Check the published cut for live Jira footage and compare the remaining fields with the signed-in Devpost form. No entry has been submitted.
 
 ## Project fields
 
@@ -8,7 +8,7 @@
 |---|---|
 | Project name | LotLatch |
 | Tagline | Keep temporary exceptions temporary. |
-| Short pitch | Check each proposed lot against the units, dates, scope and Jira evidence a reviewer approved. Keep one receipt for every accepted allocation. |
+| Elevator pitch | Keep temporary exceptions temporary. LotLatch checks whether the next manufacturing lot fits the approved quantity, scope and time window in Jira, and flags changes to the source description. |
 | Main category | Apps for Specialized Industries |
 | Industry | Manufacturing · quality engineering and production coordination |
 | Bonus prizes | None |
