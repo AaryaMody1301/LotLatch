@@ -6,6 +6,15 @@ The local review export is `media/lotlatch-demo.mp4` (04:18). The MP4 is deliver
 - [Project cover](lotlatch-cover.png) is 1170 × 780. [Video thumbnail](lotlatch-thumbnail.png) is 1280 × 720.
 - The local cut uses dated still images of installed Jira pages, original explanatory graphics and narrated test results. It does not include a moving browser capture. Recheck screen content, captions, measurements and hashes after adding footage.
 
+## Devpost gallery
+
+Upload the [cover](lotlatch-cover.png) followed by the four pages below. Each page presents the corresponding Jira capture from the gallery with an explanatory heading. All five PNGs are 3:2 and below 300 KB each.
+
+1. [40 units short](devpost/01-shortfall.png)
+2. [The original receipt after a timeout](devpost/02-recovery.png)
+3. [Review required after a source edit](devpost/03-source-change.png)
+4. [Human confirmation of restoration](devpost/04-restoration.png)
+
 ## Gallery captions
 
 | Image | Description |

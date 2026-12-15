@@ -4,6 +4,7 @@
 
 - Prepared a 04:18 narrated review cut, 65 English captions, a transcript, original explanatory graphics, cover, thumbnail and four dated gallery images. The local MP4 stays outside Git.
 - Drafted the specialized-industries entry, technology explanation, installation and publication copy. Checked current contest rules and release coordinates.
+- Prepared Devpost Project Story and Project Media copy with five [3:2 gallery images](media/README.md#devpost-gallery) based on the synthetic Jira walkthrough.
 - Recorded the [YouTube URL](https://youtu.be/yOBwCyJAjyk) and entrant confirmation of Public visibility and signed-out playback. [Open checks](docs/evidence/PHASE_08.md) cover the uploaded footage and signed-in form. No deployment or submission.
 
 ## Phase 07 — 14 December 2026 · PASS

@@ -1,6 +1,6 @@
 # LotLatch · Codegeist 2026 entry draft
 
-**Internal review status, 15 December 2026.** Public requirements mapped. The entrant confirmed public access and signed-out playback. The entrant supplied the General info fields. Check the published cut for live Jira footage and compare the remaining fields with the signed-in Devpost form. No entry has been submitted.
+**Internal review status, 15 December 2026.** Public requirements mapped. The entrant confirmed public access and signed-out playback. The entrant supplied General info, Project Story and Project Media. Check the published cut for live Jira footage and compare the remaining fields with the signed-in Devpost form. No entry has been submitted.
 
 ## Project fields
 
@@ -13,7 +13,7 @@
 | Industry | Manufacturing · quality engineering and production coordination |
 | Bonus prizes | None |
 | Platform | Atlassian Forge for Jira Cloud |
-| Built with | TypeScript, React, Forge UI Kit, Forge Bridge, Forge Resolver, Node.js 24, Jira Cloud REST API, Forge Custom Entity Store |
+| Built with | Atlassian Forge, Jira Cloud, TypeScript, React, Forge UI Kit, Node.js, Forge Bridge, Forge Resolver, Jira Cloud REST API, Forge Custom Entity Store |
 | App ID | `400d2e6b-d33d-46a2-8864-6c7850abfd2a` |
 | Public repository | [AaryaMody1301/LotLatch](https://github.com/AaryaMody1301/LotLatch) |
 | Release | [Production 2.0.0 source](https://github.com/AaryaMody1301/LotLatch/tree/e28b3dc6b617ce0abce5583a63004624fb9c68ae) |
@@ -22,45 +22,60 @@
 | YouTube demo | <https://youtu.be/yOBwCyJAjyk> |
 | Visuals | [Cover](../media/lotlatch-cover.png) · [Gallery and credits](../media/README.md) |
 
-## Project story
+## Project Story · About the project
 
-### Inspiration
+Copy the Markdown inside this block.
 
-A quality engineer approves a temporary material exception for 500 units at one plant. The Jira work item still says approved when the next coordinator arrives with a lot of 120. The missing fact is that earlier lots already have 420 units allocated. The next request is 40 units too large.
+```markdown
+## Inspiration
 
-That gap between an approval and the next decision inspired LotLatch. I wanted the coordinator to see what remains and which evidence the reviewer saw, right where the team discusses the work.
+A quality engineer approves a temporary material exception for 500 units at one plant. The Jira work item still says **Approved** when a coordinator proposes a lot of 120. Earlier lots already account for 420 units. Only 80 remain.
 
-### What it does
+**Does this lot still fit what we approved?** I built LotLatch so a coordinator can answer that question inside Jira.
 
-Open LotLatch on a Jira work item to see the observed allowance, expiry and source status. Follow it to the project page to preview a proposed lot. A preview reserves nothing. At confirmation the app checks the exact part and site, whole units, time window, current permission and selected description. A successful request creates a receipt with the before and after totals.
+## What LotLatch does
 
-Within one deviation, the same lot cannot claim the allowance twice. If the response is lost, retrying the same request can recover its receipt. If the selected Jira description changes, new allocations require review even when there is room. A reviewer can suspend the record and close it with a separate restoration item and a deliberate statement. A correction needs a linked successor with justified limits and a fresh review.
+LotLatch shows the remaining allowance, expiry and source evidence on the Jira work item. On the project page, a coordinator can preview a lot without reserving units.
 
-### How I built it and met the technology requirement
+In a synthetic example on a fresh Jira installation, the 120-unit preview came up **40 units short**. A different lot of 60 brought the total to **480 of 500**. I then edited the approved Jira description. The next 10 units fit the remaining allowance, but LotLatch required review because the evidence had changed.
 
-I built two native Forge UI Kit views in Jira Cloud, an issue context and a project page. Both use one TypeScript policy engine through authorized Forge resolvers. The server identifies the actor, checks the reviewer policy and reads selected Jira work items with `asUser()`. It compares the approved SHA-256 fingerprint with a fresh observation of the description. It preserves the order of text and content in the Jira document. It makes no judgment about the engineering meaning of that text.
+A reviewer can suspend the exception and close it with restoration evidence. Closing preserves the history and returns no units. LotLatch tracks proposed allocations. It cannot measure factory consumption or control production.
 
-Forge Custom Entity Store checks record and reviewer-policy versions while committing the ledger and summary together. Operation IDs and a digest of the requested allocation let the server recognize an identical retry. A separate uniqueness check catches a new request for the same normalized lot. The app runs entirely on Forge and Jira. It needs no external hosting or AI entitlement.
+## How I built it
 
-### Challenges
+I built two native Jira views with React and Atlassian Forge UI Kit. Both use the same TypeScript rules. Forge resolvers check permissions, read Jira as the signed-in user and compare the current description with the fingerprint recorded at approval. A conditional transaction in Forge Custom Entity Store saves the allocation and its summary together.
 
-A browser timeout can mean either that the request failed or that the receipt is already stored. Treating either outcome as certain would mislead a coordinator. The interface keeps the pending request and offers safe recovery. Another challenge was reserving enough history for suspension and closure even when a record is nearly full. Ordinary operations stop before the last two events and the last two KiB.
+I built LotLatch as a solo developer with help from ChatGPT and Codex. In the synthetic demo I played both author and reviewer.
 
-### Accomplishments
+## The hardest challenge
 
-On a fresh Jira installation, a real synthetic journal entry allocated 420 of 500 units. The app refused 120, accepted a different 60, recovered the same receipt after a controlled timeout and refused a duplicate. After a description edit, it required review on a request for ten. The closed record retained 480 allocated units and all six events. A separate development test sent two competing requests for 60 against 100. One succeeded and the accepted total stayed at 60.
+What happens when the browser times out after the server accepts a lot? I gave each request an ID so the server can recognize an identical retry. To test it, I delayed the response for the 60-unit allocation until the browser timed out. Retrying recovered the original receipt. **The total stayed at 480.** A separate request for the same lot was rejected.
 
-### What I learned
+## What I learned
 
-A receipt answers what happened. The next lot needs a new decision. Showing the timestamp and source version alongside each decision made that distinction visible. Jira evidence is observed before Forge commits the allocation, so a change can occur between the two operations.
+A receipt answers what happened earlier. The next lot needs a fresh decision. Jira can change between the evidence check and the storage write, so LotLatch shows when it observed the source.
 
-### Potential impact and limits
+## What's next
 
-Quality teams already working in Jira could spend less time reconciling approvals and allocation lists. That is a hypothesis for user testing. The examples are synthetic and provide no measurement of customer savings. Dedicated quality systems already manage deviations. LotLatch focuses on deciding whether one more lot fits an existing allowance inside Jira. It tracks proposed allocations only. It cannot measure physical use, stop a line, verify restoration in the field or certify compliance.
+I want to test the workflow with quality engineers and measure how quickly and accurately they can decide whether the next lot fits.
+```
 
-### What’s next
+## Built with
 
-Run the same task with quality engineers using their current process and LotLatch. Compare time, lookup count and decision accuracy. Test independently permissioned reviewers and revoked access on a suitable site, and review privacy and retention needs before any broader deployment.
+Enter each as a separate tag.
+
+Atlassian Forge, Jira Cloud, TypeScript, React, Forge UI Kit, Node.js, Forge Bridge, Forge Resolver, Jira Cloud REST API, Forge Custom Entity Store
+
+## Try it out
+
+1. [Install LotLatch and run the synthetic example](https://github.com/AaryaMody1301/LotLatch/blob/main/docs/JUDGE_INSTALLATION_GUIDE.md)
+2. [Source code](https://github.com/AaryaMody1301/LotLatch)
+
+The guide opens with the full signed Atlassian installation link. Use that link directly if a separate installation field asks for it.
+
+## Project Media
+
+Use the [cover](../media/lotlatch-cover.png) first, followed by [shortfall](../media/devpost/01-shortfall.png), [recovery](../media/devpost/02-recovery.png), [source change](../media/devpost/03-source-change.png) and [restoration](../media/devpost/04-restoration.png). Each PNG is 3:2 and below 5 MB. Use the YouTube demo URL in the project fields above. Devpost reviews only the first five minutes.
 
 ## Judge installation and test instructions
 

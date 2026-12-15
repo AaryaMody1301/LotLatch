@@ -26,6 +26,7 @@ The rules govern if event materials conflict. Recheck the official rules, schedu
 - [x] Dependency and asset licenses are inventoried; required attribution is included.
 - [ ] AI assistance is described honestly wherever the form requests it; generated work was reviewed for rights and functionality.
 - [x] Drafted both required General info fields supplied by the entrant. LotLatch uses 8 of 60 characters for the project name.
+- [x] Prepared About the project in Markdown, ten technology tags, two Try it out links, five 3:2 PNGs and the YouTube URL for Project Story and Project Media.
 - [ ] Remaining form fields have been inspected; any source-access requirement in that form is satisfied. Do not infer a universal public-source requirement from this planning document.
 - [ ] Final declarations and organizer judging/promotional permissions are understood and accepted by the entrant.
 

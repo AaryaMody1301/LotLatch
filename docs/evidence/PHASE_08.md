@@ -29,6 +29,12 @@
 4. Checked published references in the draft, checklist, judge guide, credits, script, storyboard and report. The 25 distinct HTTPS destinations returned 200. Checked local file targets separately. A status code alone cannot establish authenticated access.
 5. The additional production expense was ₹0. Editing and speech synthesis ran locally. No music, paid API, hosting purchase or new app dependency. The [January Forge billing watch](../COST_BUDGET.md#phase-07-continuity-check) remains open.
 
+## Devpost fields supplied by the entrant · 15 December 2026
+
+The entrant provided the General info, Project Story and Project Media prompts. The [draft](../SUBMISSION_DRAFT.md) includes an eight-character name, elevator pitch, Markdown story, ten tags under 64 characters each, judge guide, repository and YouTube URL. The form requires Public YouTube visibility and limits review to the first five minutes.
+
+The [gallery](../../media/README.md#devpost-gallery) uses the existing 1170 × 780 cover and four 1350 × 900 presentation pages with the original synthetic Jira screenshots. Checked all five visually, including the receipt total, source warning and restoration statement. Each PNG is below 300 KB. Devpost allows 15 images up to 5 MB each and recommends 3:2. The entrant supplied form text only. No signed-in changes were made.
+
 ## Public demo · 15 December 2026
 
 The entrant supplied [the YouTube demo](https://youtu.be/yOBwCyJAjyk) and confirmed that YouTube Studio shows **Public** and that the video played in an incognito window without signing in. These are two separate checks because an unlisted link can also play signed out.
