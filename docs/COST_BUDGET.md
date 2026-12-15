@@ -179,3 +179,7 @@ After installation and the synthetic run, the app meter at 11:46 UTC showed **90
 The linked monthly Forge App Hosting subscription showed **USD 0.00 estimated for 1 January 2027**, no payment method and no tax invoices yet. It still displayed a deactivation warning if payment details are missing by 1 January. The [Developer Space billing policy](https://developer.atlassian.com/platform/forge/developer-space/billing-for-developer-spaces/) says apps within the free threshold with no outstanding balance face no enforcement. An empty invoice view cannot guarantee that condition or future continuity.
 
 Keep the warning open. Check the subscription, outstanding balance, [usage thresholds](https://developer.atlassian.com/platform/forge/forge-platform-pricing/) and live link before 1 January and again before judging. Escalate any actual enforcement notice to the owner. No card, payment or plan change is authorized. Production and any new installations share the existing per-app usage budget. No recurring work added.
+
+## Phase 08 media · 15 December 2026
+
+The review cut used local FFmpeg, typography, a free local synthetic voice and existing Jira screenshots. No paid inference, purchased assets, new Forge fixtures or deployment. The CLI only read release and installation metadata. No new invoice or console reading is claimed. Additional purchases ₹0. Preserve the January billing check above. For the missing recording use the existing closed LJT-1 and its receipt, with no new ledger slot.

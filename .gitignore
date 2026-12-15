@@ -18,3 +18,7 @@ test-results/
 .cache/
 *.tsbuildinfo
 security-audit-artifacts/
+
+# Keep rendered video and local review bundles out of source control.
+/media/*.mp4
+/media/*.zip

@@ -6,6 +6,8 @@
 
 [Deployment and recovery](docs/DEPLOYMENT_GUIDE.md) · [Privacy](PRIVACY.md) · [Support for non-sensitive questions](https://github.com/AaryaMody1301/LotLatch/issues)
 
+**Phase 08 review materials** · [Submission draft](docs/SUBMISSION_DRAFT.md) · [Storyboard](docs/DEMO_STORYBOARD.md) · [Media and credits](media/README.md) · [Publication gates](docs/evidence/PHASE_08.md). The local preview has no public YouTube URL.
+
 **Phases 00–07 passed.** LotLatch ran in native Jira on the development site and a fresh production installation. A 120-unit proposal was 40 short. A different lot moved the accepted total from 420 to 480 of 500 exactly once. A changed source required review even though 10 more units fit. A reviewer then suspended and closed the synthetic allowance. [Phase 05 closure](docs/evidence/PHASE_05.md) · [Phase 06 live review and residual risks](docs/evidence/PHASE_06.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Phase status](docs/PHASE_STATUS.md).
 
 

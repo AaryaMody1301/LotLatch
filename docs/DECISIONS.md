@@ -172,3 +172,12 @@ Official rules and platform evidence control factual requirements. PRODUCT_REQUI
 | D104 | Test production on one authorized 90-day Forge demo site, using the normal site-admin flow. | The site and storage are independent of development. One account played both synthetic roles. Judges need their own site, never access to LJT. |
 | D105 | Verify response recovery by delaying one tab on the shipped client. | A separate read found revision 4 before replay. A second confirmation generated a different UUID and was refused. No test-only release or production data reset. [Live results](evidence/PHASE_07.md#production-walkthrough). |
 | D106 | Retain the tested release and link through judging with a 15 February buffer. | The 1 January subscription warning still needs review despite a zero forecast. Do not add payment details or assume an uptime guarantee. |
+
+## Phase 08 · 15 December 2026
+
+| ID | Decision | Reason and evidence |
+|---|---|---|
+| D107 | Draft for Apps for Specialized Industries, manufacturing, with no bonus selection. | This is the implemented allocation workflow. No optional agent or marketplace dependency. |
+| D108 | Separate the dated development captures, the 100-unit race, and the new-site production test. | The test build shortened one browser wait. The production test used the ordinary deadline. The [storyboard](DEMO_STORYBOARD.md) identifies the moving footage still needed. |
+| D109 | Deliver the local 04:18 review export outside Git. Track only small assets and documentation. | [Measurements and checksum](evidence/PHASE_08.md) identify the exact reviewed cut. Narration and editing used free local tools. |
+| D110 | Keep publication blocked. | The intended channel is unspecified, the managed browser could not start, and the authenticated form has not been checked. A public playback test must precede any claim of a working video URL. |
