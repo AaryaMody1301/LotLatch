@@ -35,6 +35,8 @@ The entrant provided the General info, Project Story and Project Media prompts. 
 
 The [gallery](../../media/README.md#devpost-gallery) uses the existing 1170 × 780 cover and four 1350 × 900 presentation pages with the original synthetic Jira screenshots. Checked all five visually, including the receipt total, source warning and restoration statement. Each PNG is below 300 KB. Devpost allows 15 images up to 5 MB each and recommends 3:2. The entrant supplied form text only. No signed-in changes were made.
 
+The entrant also supplied the date, installation, technology, category, bonus, feedback, AI tools and survey prompts. The [changelog](../../CHANGELOG.md) records research on 2 December and development on 3 December. The draft copies the 1,444-character public sharing URL from the judge guide. The local and public guides matched on that URL, the embedded app ID matched the manifest and the installer returned HTTP 200 at the same address. This was an HTTP check only. The fresh-install walkthrough remains dated 14 December. The feedback uses the [storage error and recovery](PHASE_03.md) and [concurrency test](PHASE_06.md). Personal ratings remain for the entrant.
+
 ## Public demo · 15 December 2026
 
 The entrant supplied [the YouTube demo](https://youtu.be/yOBwCyJAjyk) and confirmed that YouTube Studio shows **Public** and that the video played in an incognito window without signing in. These are two separate checks because an unlisted link can also play signed out.

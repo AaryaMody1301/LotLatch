@@ -27,6 +27,8 @@ The rules govern if event materials conflict. Recheck the official rules, schedu
 - [ ] AI assistance is described honestly wherever the form requests it; generated work was reviewed for rights and functionality.
 - [x] Drafted both required General info fields supplied by the entrant. LotLatch uses 8 of 60 characters for the project name.
 - [x] Prepared About the project in Markdown, ten technology tags, two Try it out links, five 3:2 PNGs and the YouTube URL for Project Story and Project Media.
+- [x] Matched the installation link and App ID against the judge guide and manifest. Drafted testing steps, Forge and Jira roles, category rationale, developer feedback and AI disclosures. No bonus claimed.
+- [ ] Entrant has reviewed first-person statements and chosen both personal survey ratings.
 - [ ] Remaining form fields have been inspected; any source-access requirement in that form is satisfied. Do not infer a universal public-source requirement from this planning document.
 - [ ] Final declarations and organizer judging/promotional permissions are understood and accepted by the entrant.
 
