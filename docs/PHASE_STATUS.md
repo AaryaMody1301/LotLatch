@@ -32,7 +32,7 @@ A different administrator and revoked access were not exercised on this site. Ju
 
 ## Phase 08 media and publication
 
-The [Phase 07 merge](https://github.com/AaryaMody1301/LotLatch/commit/2e52ebf2c73e02f6339ce9ccb9a74c1cb9757dba) passed [CI](https://github.com/AaryaMody1301/LotLatch/actions/runs/49283150696). Production and installation metadata still match. The 1080p English review cut, [transcript](DEMO_SCRIPT.md), [captions, stills and credits](../media/README.md), storyboard and [checklist](SUBMISSION_CHECKLIST.md) are prepared. The cut uses dated Jira stills and original diagrams. The moving production clip, intended channel, public video URL and authenticated form verification remain outstanding. No further phase has started.
+The [Phase 07 merge](https://github.com/AaryaMody1301/LotLatch/commit/2e52ebf2c73e02f6339ce9ccb9a74c1cb9757dba) passed [CI](https://github.com/AaryaMody1301/LotLatch/actions/runs/49283150696). Production and installation metadata still match. The 1080p English review cut, [transcript](DEMO_SCRIPT.md), [captions, stills and credits](../media/README.md), storyboard and [checklist](SUBMISSION_CHECKLIST.md) are prepared. The cut uses dated Jira stills and original diagrams. The entrant confirmed that the [YouTube demo](https://youtu.be/yOBwCyJAjyk) is Public and plays in an incognito window without sign-in. The uploaded cut and signed-in Devpost fields still need review. No further phase has started.
 
 ## Phase 06 development evidence
 

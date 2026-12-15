@@ -1,10 +1,10 @@
 # LotLatch · Demo assets
 
-The local review export is `media/lotlatch-demo.mp4` (04:18). The MP4 is delivered with the review package and excluded from Git. No public video has been verified. See the [transcript](../docs/DEMO_SCRIPT.md), [storyboard and recording instructions](../docs/DEMO_STORYBOARD.md), [submission copy](../docs/SUBMISSION_DRAFT.md) and [verification record](../docs/evidence/PHASE_08.md).
+The local review export is `media/lotlatch-demo.mp4` (04:18). The MP4 is delivered with the review package and excluded from Git. The entrant confirmed public, signed-out playback of the [YouTube demo](https://youtu.be/yOBwCyJAjyk). The measurements here apply to the local cut. See the [transcript](../docs/DEMO_SCRIPT.md), [storyboard and recording instructions](../docs/DEMO_STORYBOARD.md), [submission copy](../docs/SUBMISSION_DRAFT.md) and [verification record](../docs/evidence/PHASE_08.md).
 
 - [English SRT](lotlatch-demo.en.srt) has 65 cues. The export includes visible captions. Avoid displaying both layers simultaneously when checking playback.
 - [Project cover](lotlatch-cover.png) is 1170 × 780. [Video thumbnail](lotlatch-thumbnail.png) is 1280 × 720.
-- The video uses dated still images of installed Jira pages, original explanatory graphics and narrated test results. It does not include a moving browser capture. Recheck screen content, captions, measurements and hashes after adding footage.
+- The local cut uses dated still images of installed Jira pages, original explanatory graphics and narrated test results. It does not include a moving browser capture. Recheck screen content, captions, measurements and hashes after adding footage.
 
 ## Gallery captions
 

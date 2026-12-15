@@ -1,6 +1,6 @@
 # LotLatch · Codegeist 2026 entry draft
 
-**Internal review status, 15 December 2026.** Public requirements mapped. The authenticated form, moving Jira footage, intended YouTube channel and public playback remain unverified. No entry has been submitted.
+**Internal review status, 15 December 2026.** Public requirements mapped. The entrant confirmed public access and signed-out playback. Check the published cut for live Jira footage and compare these fields with the signed-in Devpost form. No entry has been submitted.
 
 ## Project fields
 
@@ -19,7 +19,7 @@
 | Release | [Production 2.0.0 source](https://github.com/AaryaMody1301/LotLatch/tree/e28b3dc6b617ce0abce5583a63004624fb9c68ae) |
 | Installation link | Use the URL behind **Install LotLatch for Jira** at the top of the [verified judge guide](https://github.com/AaryaMody1301/LotLatch/blob/2e52ebf2c73e02f6339ce9ccb9a74c1cb9757dba/docs/JUDGE_INSTALLATION_GUIDE.md). Copy the complete Atlassian URL including its signature into the installation field. |
 | Setup instructions | [Install, configure and run the synthetic example](https://github.com/AaryaMody1301/LotLatch/blob/2e52ebf2c73e02f6339ce9ccb9a74c1cb9757dba/docs/JUDGE_INSTALLATION_GUIDE.md) |
-| Public YouTube URL | **BLOCKED.** No video has been uploaded. Do not enter a local, private or unlisted link. |
+| YouTube demo | <https://youtu.be/yOBwCyJAjyk> |
 | Visuals | [Cover](../media/lotlatch-cover.png) · [Gallery and credits](../media/README.md) |
 
 ## Project story
