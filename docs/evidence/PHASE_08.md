@@ -1,6 +1,6 @@
 # Phase 08 · Review export and submission materials
 
-**BLOCKED · 15 December 2026 IST.** The local review cut and public-requirement draft are ready. No moving browser capture, verified public YouTube link or authenticated form inspection. No Devpost submission.
+**BLOCKED · 15 December 2026 IST.** The local review cut and public-requirement draft are ready. The entrant confirmed public video access. Review of the published footage and the authenticated entry form remains open. No Devpost submission.
 
 ## Source and rule checks
 
@@ -29,10 +29,23 @@
 4. Checked published references in the draft, checklist, judge guide, credits, script, storyboard and report. The 25 distinct HTTPS destinations returned 200. Checked local file targets separately. A status code alone cannot establish authenticated access.
 5. The additional production expense was ₹0. Editing and speech synthesis ran locally. No music, paid API, hosting purchase or new app dependency. The [January Forge billing watch](../COST_BUDGET.md#phase-07-continuity-check) remains open.
 
+## Devpost fields supplied by the entrant · 15 December 2026
+
+The entrant provided the General info, Project Story and Project Media prompts. The [draft](../SUBMISSION_DRAFT.md) includes an eight-character name, elevator pitch, Markdown story, ten tags under 64 characters each, judge guide, repository and YouTube URL. The form requires Public YouTube visibility and limits review to the first five minutes.
+
+The [gallery](../../media/README.md#devpost-gallery) uses the existing 1170 × 780 cover and four 1350 × 900 presentation pages with the original synthetic Jira screenshots. Checked all five visually, including the receipt total, source warning and restoration statement. Each PNG is below 300 KB. Devpost allows 15 images up to 5 MB each and recommends 3:2. The entrant supplied form text only. No signed-in changes were made.
+
+The entrant also supplied the date, installation, technology, category, bonus, feedback, AI tools and survey prompts. The [changelog](../../CHANGELOG.md) records research on 2 December and development on 3 December. The draft copies the 1,444-character public sharing URL from the judge guide. The local and public guides matched on that URL, the embedded app ID matched the manifest and the installer returned HTTP 200 at the same address. This was an HTTP check only. The fresh-install walkthrough remains dated 14 December. The feedback uses the [storage error and recovery](PHASE_03.md) and [concurrency test](PHASE_06.md). Personal ratings remain for the entrant.
+
+## Public demo · 15 December 2026
+
+The entrant supplied [the YouTube demo](https://youtu.be/yOBwCyJAjyk) and confirmed that YouTube Studio shows **Public** and that the video played in an incognito window without signing in. These are two separate checks because an unlisted link can also play signed out.
+
+The cloud browser failed to initialize. Direct requests returned HTTP 403 from the network proxy during CONNECT, before a YouTube player response. The access confirmation comes from the entrant. The duration, checksum and content review above apply only to the local file. No duplicate upload was made.
+
 ## Unresolved gates
 
-- **Capture.** FFmpeg supports X11 capture but the managed browser failed to initialize even after reset. A historical screenshot sequence cannot establish moving footage. Insert the [short production recording](../DEMO_STORYBOARD.md#production-recording-pickup) at 03:54, preserve the dates and source labels, then review and remeasure the exact cut.
-- **Public demo.** No intended channel handle or URL was recorded. Confirm the channel, use secure sign-in and upload the reviewed cut as Public. Verify unrestricted playback in a signed-out session and enter the actual watch URL in the draft and checklist. Do not treat upload completion alone as public access.
-- **Form.** The published fields are drafted. Compare them with the authenticated Devpost form and check any additional fields without submitting. Personal eligibility, permissions and declarations remain with the entrant.
+- **Published cut.** Check the uploaded file for functioning Jira footage, duration, captions and privacy. If it is the unchanged local preview, use the [short production recording plan](../DEMO_STORYBOARD.md#production-recording-pickup) and recheck the revised export and its public URL.
+- **Form.** Compare the drafted fields with the signed-in Devpost form and prepare any additional required answers without submitting. Personal eligibility, permissions and declarations remain with the entrant.
 
 The next phase remains unstarted.

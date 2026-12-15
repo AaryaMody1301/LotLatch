@@ -1,6 +1,6 @@
 # LotLatch — submission and availability checklist
 
-**15 December 2026 · Phase 08 BLOCKED.** [Review export checks](evidence/PHASE_08.md) · [Project copy](SUBMISSION_DRAFT.md) · [Judge guide](JUDGE_INSTALLATION_GUIDE.md). The 04:18 cut uses genuine stills and diagrams. A moving production capture, YouTube target and public playback, and comparison with the authenticated form remain open. **Public video URL unavailable.** No submission has occurred.
+**15 December 2026 · Phase 08 BLOCKED.** [Review export checks](evidence/PHASE_08.md) · [Project copy](SUBMISSION_DRAFT.md) · [Judge guide](JUDGE_INSTALLATION_GUIDE.md). The 04:18 cut uses genuine stills and diagrams. The entrant confirmed [the demo](https://youtu.be/yOBwCyJAjyk) is Public and plays signed out. Review the published footage and check the authenticated form. No submission has occurred.
 
 Checks below refer to the dated [quality review](evidence/PHASE_06.md) and [production installation](evidence/PHASE_07.md). The production walkthrough used a second Jira site with the same owner. Security and cap checks include local tests and separate development evidence. There was no second-user permission test.
 
@@ -25,7 +25,11 @@ The rules govern if event materials conflict. Recheck the official rules, schedu
 - [ ] Entrant has rights to code, branding, screenshots, data and video assets; employer/confidential material is excluded.
 - [x] Dependency and asset licenses are inventoried; required attribution is included.
 - [ ] AI assistance is described honestly wherever the form requests it; generated work was reviewed for rights and functionality.
-- [ ] Actual form fields have been inspected; any source-access requirement in that form is satisfied. Do not infer a universal public-source requirement from this planning document.
+- [x] Drafted both required General info fields supplied by the entrant. LotLatch uses 8 of 60 characters for the project name.
+- [x] Prepared About the project in Markdown, ten technology tags, two Try it out links, five 3:2 PNGs and the YouTube URL for Project Story and Project Media.
+- [x] Matched the installation link and App ID against the judge guide and manifest. Drafted testing steps, Forge and Jira roles, category rationale, developer feedback and AI disclosures. No bonus claimed.
+- [ ] Entrant has reviewed first-person statements and chosen both personal survey ratings.
+- [ ] Remaining form fields have been inspected; any source-access requirement in that form is satisfied. Do not infer a universal public-source requirement from this planning document.
 - [ ] Final declarations and organizer judging/promotional permissions are understood and accepted by the entrant.
 
 Solo participation and no-purchase entry are supported by the rules. The reviewed rules contain no express AI-coding prohibition, but ownership and permission obligations still apply. This is not a promise that every generated asset is cleared. [S1]
@@ -96,7 +100,7 @@ Use the official sharing mechanism and verify its current behavior; documentatio
 
 ## 7. Demonstration, narrative and proof
 
-- [ ] Add actual moving Jira footage at 03:54 and review the final cut. The 04:18 local preview uses labeled stills.
+- [ ] If the published cut uses only the local preview’s stills, include a recording of the app in Jira and review the revised cut. The storyboard reserves 03:54–04:07 for this.
 - [x] Limit 500, allocated 420. Refuse 120 by 40. Accept 60 to 480. An identical retry preserves 480.
 - [x] Separate 100-unit concurrency result shown with two distinct lots of 60. One was accepted. This scene is a results diagram.
 - [x] The first wait was shortened in development. The production timeout used a delayed response on the standard client.
@@ -106,7 +110,9 @@ Use the official sharing mechanism and verify its current behavior; documentatio
 - [x] Demo consistently says **allocation**, never actual factory consumption/accounting.
 - [ ] Five equal judging dimensions are supported: technology, design, potential impact, innovation and presentation.
 - [x] English captions, narration, screenshots and written explanation are clear and consistent.
-- [ ] Public YouTube video works, stays under the recommended five minutes and has no secrets/private content.
+- [x] Entrant confirmed YouTube Studio shows **Public** on 15 December 2026.
+- [x] Entrant confirmed the video plays in an incognito window without signing in.
+- [ ] Check the uploaded cut for LotLatch, running time under five minutes, functioning Jira footage, readable captions and absence of private information.
 - [ ] Final public links and text are checked against the actual build, not the aspirational roadmap.
 
 The five equally weighted criteria support an internal 20-points-each review; internal scores are not organizer predictions. [S1–S2]
